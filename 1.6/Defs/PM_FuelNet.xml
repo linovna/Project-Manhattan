@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<Defs>
+
+    <!-- ======== Nuclear Fuel Pipe Network ======== -->
+    <PipeSystem.PipeNetDef>
+        <defName>PM_NuclearFuelNet</defName>
+        <!-- Tanks marked for transfer will output the bellow amount each net tick (each 100 game ticks)-->
+        <transferAmount>1</transferAmount>
+        <!-- Maximum converted at once by CompThingToResource (default to -1: no limits) -->
+        <convertAmount>1</convertAmount>
+        <resource>
+            <!-- This is the name used in all the comps inspect panels -->
+            <name>PM_EnrichedUranium</name>
+            <!-- This is the unit, also used in all comps inspect panels -->
+            <unit>fuel assemblies</unit>
+            <!-- This is the resource color, it will be used by all storages of this net -->
+            <color>(0.58, 0.43, 0.19)</color>
+            <!-- If this is true, all things connected to net will have this line:
+                    {name} stored in network: {storedAmount} {unit} 
+                Else: {name} excess (stored) in network: {production} {unit}/d ({storedAmount} {unit})
+                The latter should only be used if you plan to use CompResourceTrader.
+            -->
+            <onlyShowStored>True</onlyShowStored>
+            <!-- This is the texture that will be used to indicate a building is missing resource -->
+            <offTexPath>Things/Item/Resource/Chemfuel</offTexPath>
+        </resource>
+        <!-- All the pipe defs that can be part of this net -->
+        <pipeDefs>
+            <li>PM_NuclearFuelPipe</li>
+        </pipeDefs>
+        <!-- Automatically create a designator that will only deconstructs net pipe(s) -->
+        <designator>
+            <!-- Texture-->
+            <deconstructIconPath>UI/Gizmos/ChemfuelPipes_Deconstruct</deconstructIconPath>
+            <!-- Designation category -->
+            <designationCategoryDef>VCHE_PipeNetworks</designationCategoryDef>
+        </designator>
+        <!-- The overlay show up when you select any building that connect to the net -->
+        <overlayOptions>
+            <!-- <transmitterAtlas></transmitterAtlas> If you don't want to use the premade atlas -->
+            <!-- The color of the overlay -->
+            <overlayColor>(0.68, 0.43, 0.19)</overlayColor>
+        </overlayOptions>
+        <!-- If you want the net to automatically connect and refuel other buildings -->
+        <linkToRefuelables>
+            <!-- You can add as many as you want -->
+            <li>
+                <!-- Connect to all chemfuel building -->
+                <thing>Chemfuel</thing>
+                <!-- 1 in pipenet: 1 when refueling -->
+                <ratio>1</ratio>
+            </li>
+        </linkToRefuelables>
+        <!-- By default, if a non-pipe building is built next to a pipe, the pipe graphic will be rendered under such building -->
+        <!-- Any building on this list won't render pipes under them -->
+        <noLinkedGraphicDefs>
+            <li>VCHE_ChemfuelTap</li>
+        </noLinkedGraphicDefs>
+    </PipeSystem.PipeNetDef>
+
+    <ThingDef ParentName="BuildingBase">
+        <defName>PM_NuclearFuelPipe</defName>
+        <label>nuclear fuel pipe</label>
+        <description>...</description>
+        <thingClass>PipeSystem.Building_Pipe</thingClass>
+        <category>Building</category>
+        <tickerType>Rare</tickerType>
+        <graphicData>
+            <texPath>Things/Building/Linked/DeepchemPipes_Atlas</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+            <linkType>Basic</linkType>
+            <!-- Any of the custom link flags. Only used so blueprint connect to buildings -->
+            <linkFlags>
+                <li>Custom7</li>
+            </linkFlags>
+            <damageData>
+                <rect>(0,0.35,1,0.3)</rect>
+            </damageData>
+        </graphicData>
+        <uiIconPath>Things/Building/Linked/ChemfuelPipes_MenuIcon</uiIconPath>
+        <uiIconScale>0.7</uiIconScale>
+        <building>
+            <ai_chillDestination>false</ai_chillDestination>
+            <isInert>true</isInert>
+            <isEdifice>false</isEdifice>
+            <blueprintGraphicData>
+                <texPath>Things/Building/Linked/ChemfuelPipes_Blueprint_Atlas</texPath>
+            </blueprintGraphicData>
+            <ai_neverTrashThis>true</ai_neverTrashThis>
+            <isTargetable>false</isTargetable>
+            <expandHomeArea>false</expandHomeArea>
+            <canBeDamagedByAttacks>false</canBeDamagedByAttacks>
+        </building>
+        <drawerType>MapMeshOnly</drawerType>
+        <altitudeLayer>Conduits</altitudeLayer>
+        <passability>Standable</passability>
+        <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+        <statBases>
+            <MaxHitPoints>400</MaxHitPoints> <!-- TEST c etait 40 -->
+            <WorkToBuild>320</WorkToBuild>
+            <Flammability>1.0</Flammability>
+        </statBases>
+        <drawStyleCategory>Conduits</drawStyleCategory>
+        <costList>
+            <Steel>8</Steel>
+        </costList>
+        <comps>
+            <li Class="PipeSystem.CompProperties_Resource">
+            <pipeNet>PM_NuclearFuelNet</pipeNet>
+            </li>
+        </comps>
+        <placeWorkers>
+            <li>PipeSystem.PlaceWorker_Pipe</li>
+        </placeWorkers>
+        <rotatable>false</rotatable>
+        <selectable>true</selectable>
+        <neverMultiSelect>true</neverMultiSelect>
+        <soundImpactDefault>BulletImpact_Metal</soundImpactDefault>
+        <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+        <designationCategory>Power</designationCategory> <!-- Se souvenir ! pas le chercher dans pipe networks -->
+        <constructEffect>ConstructMetal</constructEffect>
+        <clearBuildingArea>false</clearBuildingArea>
+    </ThingDef>
+
+    <!-- ======== Used Nuclear Fuel Pipe Network ======== -->
+    <PipeSystem.PipeNetDef>
+        <defName>PM_UsedNuclearFuelNet</defName>
+        <!-- Tanks marked for transfer will output the bellow amount each net tick (each 100 game ticks)-->
+        <transferAmount>1</transferAmount>
+        <!-- Maximum converted at once by CompThingToResource (default to -1: no limits) -->
+        <convertAmount>1</convertAmount>
+        <resource>
+            <!-- This is the name used in all the comps inspect panels -->
+            <name>PM_Yellowcake</name> <!-- TODO, de tte maniere tout est a faire ici, ,,,, ,... -->
+            <!-- This is the unit, also used in all comps inspect panels -->
+            <unit>fuel assemblies</unit>
+            <!-- This is the resource color, it will be used by all storages of this net -->
+            <color>(0.58, 0.43, 0.19)</color>
+            <!-- If this is true, all things connected to net will have this line:
+                    {name} stored in network: {storedAmount} {unit} 
+                Else: {name} excess (stored) in network: {production} {unit}/d ({storedAmount} {unit})
+                The latter should only be used if you plan to use CompResourceTrader.
+            -->
+            <onlyShowStored>True</onlyShowStored>
+            <!-- This is the texture that will be used to indicate a building is missing resource -->
+            <offTexPath>Things/Item/Resource/Chemfuel</offTexPath>
+        </resource>
+        <!-- All the pipe defs that can be part of this net -->
+        <pipeDefs>
+            <li>PM_UsedNuclearFuelPipe</li>
+        </pipeDefs>
+        <!-- Automatically create a designator that will only deconstructs net pipe(s) -->
+        <designator>
+            <!-- Texture-->
+            <deconstructIconPath>UI/Gizmos/ChemfuelPipes_Deconstruct</deconstructIconPath>
+            <!-- Designation category -->
+            <designationCategoryDef>VCHE_PipeNetworks</designationCategoryDef>
+        </designator>
+        <!-- The overlay show up when you select any building that connect to the net -->
+        <overlayOptions>
+            <!-- <transmitterAtlas></transmitterAtlas> If you don't want to use the premade atlas -->
+            <!-- The color of the overlay -->
+            <overlayColor>(0.68, 0.43, 0.19)</overlayColor>
+        </overlayOptions>
+        <!-- If you want the net to automatically connect and refuel other buildings -->
+        <linkToRefuelables>
+            <!-- You can add as many as you want -->
+            <li>
+                <!-- Connect to all chemfuel building -->
+                <thing>Chemfuel</thing>
+                <!-- 1 in pipenet: 1 when refueling -->
+                <ratio>1</ratio>
+            </li>
+        </linkToRefuelables>
+        <!-- By default, if a non-pipe building is built next to a pipe, the pipe graphic will be rendered under such building -->
+        <!-- Any building on this list won't render pipes under them -->
+        <noLinkedGraphicDefs>
+            <li>VCHE_ChemfuelTap</li>
+        </noLinkedGraphicDefs>
+    </PipeSystem.PipeNetDef>
+
+    <ThingDef ParentName="BuildingBase">
+        <defName>PM_UsedNuclearFuelPipe</defName>
+        <label>used nuclear fuel pipe</label>
+        <description>...</description>
+        <thingClass>PipeSystem.Building_Pipe</thingClass>
+        <category>Building</category>
+        <tickerType>Rare</tickerType>
+        <graphicData>
+            <texPath>Things/Building/Linked/DeepchemPipes_Atlas</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+            <linkType>Basic</linkType>
+            <!-- Any of the custom link flags. Only used so blueprint connect to buildings -->
+            <linkFlags>
+                <li>Custom7</li>
+            </linkFlags>
+            <damageData>
+                <rect>(0,0.35,1,0.3)</rect>
+            </damageData>
+        </graphicData>
+        <uiIconPath>Things/Building/Linked/ChemfuelPipes_MenuIcon</uiIconPath>
+        <uiIconScale>0.7</uiIconScale>
+        <building>
+            <ai_chillDestination>false</ai_chillDestination>
+            <isInert>true</isInert>
+            <isEdifice>false</isEdifice>
+            <blueprintGraphicData>
+                <texPath>Things/Building/Linked/ChemfuelPipes_Blueprint_Atlas</texPath>
+            </blueprintGraphicData>
+            <ai_neverTrashThis>true</ai_neverTrashThis>
+            <isTargetable>false</isTargetable>
+            <expandHomeArea>false</expandHomeArea>
+            <canBeDamagedByAttacks>false</canBeDamagedByAttacks>
+        </building>
+        <drawerType>MapMeshOnly</drawerType>
+        <altitudeLayer>Conduits</altitudeLayer>
+        <passability>Standable</passability>
+        <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+        <statBases>
+            <MaxHitPoints>400</MaxHitPoints> <!-- TEST c etait 40 -->
+            <WorkToBuild>320</WorkToBuild>
+            <Flammability>1.0</Flammability>
+        </statBases>
+        <drawStyleCategory>Conduits</drawStyleCategory>
+        <costList>
+            <Steel>8</Steel>
+        </costList>
+        <comps>
+            <li Class="PipeSystem.CompProperties_Resource">
+            <pipeNet>PM_NuclearFuelNet</pipeNet>
+            </li>
+        </comps>
+        <placeWorkers>
+            <li>PipeSystem.PlaceWorker_Pipe</li>
+        </placeWorkers>
+        <rotatable>false</rotatable>
+        <selectable>true</selectable>
+        <neverMultiSelect>true</neverMultiSelect>
+        <soundImpactDefault>BulletImpact_Metal</soundImpactDefault>
+        <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+        <designationCategory>Power</designationCategory> <!-- Se souvenir ! pas le chercher dans pipe networks -->
+        <constructEffect>ConstructMetal</constructEffect>
+        <clearBuildingArea>false</clearBuildingArea>
+    </ThingDef>
+
+</Defs>

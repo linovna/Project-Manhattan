@@ -1,0 +1,92 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <ResearchTabDef>
+    <defName>PM_NuclearResearch</defName>
+    <label>Nuclear</label>
+    <generalTitle>Atomic energy research projects</generalTitle>
+    <generalDescription>TODO</generalDescription>  <!-- TODO -->
+  </ResearchTabDef>
+
+  <ResearchProjectDef>
+    <defName>PM_UraniumProcessing</defName>
+    <label>uranium processing</label>
+    <description>TODO</description>  <!-- TODO -->
+    <baseCost>1500</baseCost>
+    <!--<discoveredLetterTitle>Data Disk: Nuclear Dawn</discoveredLetterTitle> TODO Good for immersion
+    <discoveredLetterText>
+      [Interstellar Industries Complex Nara Terminal]
+      [ version="1.6"] [ encoding="UTF-8" ]
+      Loading....
+      [Data decryption completed]
+      The enrichment and separation of naturally-occurring uranium metal into high-concentration enriched uranium and depleted uranium...
+    please note: the company is not responsible for the results of nuclear materials usage___Nara Industries
+
+      [To user]
+      Being able to build ENIAC and read this information means that you or your civilization already has the minimum requirements for the realization of the technology in the disc.
+      We look forward to further cooperation with you to create a beautiful industrialized society in the rimworld.
+      OS>:_</discoveredLetterText>-->
+    <techLevel>Industrial</techLevel>
+    <tab>PM_NuclearResearch</tab>
+    <prerequisites>
+      <li>MultiAnalyzer</li>
+    </prerequisites>
+    <researchViewX>1.0</researchViewX>
+    <researchViewY>2.0</researchViewY>
+    <requiredResearchFacilities>
+      <li>MultiAnalyzer</li>
+    </requiredResearchFacilities>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>PM_UraniumEnrichment</defName>
+    <label>uranium enrichment</label>
+    <description>TODO</description>  <!-- TODO -->
+    <baseCost>3000</baseCost>
+    <techLevel>Industrial</techLevel>
+    <tab>PM_NuclearResearch</tab>
+    <prerequisites>
+      <li>PM_UraniumProcessing</li>
+    </prerequisites>
+    <researchViewX>2.0</researchViewX>
+    <researchViewY>2.0</researchViewY>
+    <requiredResearchFacilities>
+      <li>MultiAnalyzer</li>
+    </requiredResearchFacilities>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>PM_NuclearEnergy</defName>
+    <label>nuclear energy</label>
+    <description>TODO</description>  <!-- TODO -->
+    <baseCost>4000</baseCost>
+    <techLevel>Industrial</techLevel>
+    <tab>PM_NuclearResearch</tab>
+    <prerequisites>
+      <li>PM_UraniumEnrichment</li>
+    </prerequisites>
+    <researchViewX>3.0</researchViewX>
+    <researchViewY>2.0</researchViewY>
+    <requiredResearchFacilities>
+      <li>MultiAnalyzer</li>
+    </requiredResearchFacilities>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>PM_RTG</defName>
+    <label>decay heat power</label>
+    <description>TODO</description>  <!-- TODO -->
+    <baseCost>1500</baseCost>
+    <techLevel>Industrial</techLevel>
+    <tab>PM_NuclearResearch</tab>
+    <prerequisites>
+      <li>PM_UraniumEnrichment</li>
+    </prerequisites>
+    <researchViewX>3.0</researchViewX>
+    <researchViewY>3.0</researchViewY>
+    <requiredResearchFacilities>
+      <li>MultiAnalyzer</li>
+    </requiredResearchFacilities>
+  </ResearchProjectDef>
+
+</Defs>

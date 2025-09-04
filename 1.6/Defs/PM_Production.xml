@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<Defs>
+	
+	<!-- ======== Bench ======== -->
+	<ThingDef ParentName="BenchBase" Name="PM_BenchBase" Abstract="True">
+        <thingClass>Building_WorkTable</thingClass>
+        <castEdgeShadows>true</castEdgeShadows>
+        <staticSunShadowHeight>0.20</staticSunShadowHeight>
+        <altitudeLayer>Building</altitudeLayer>
+        <fillPercent>0.75</fillPercent> <!-- cover effectiveness-->
+        <useHitPoints>True</useHitPoints>
+        <designationCategory>Production</designationCategory>
+        <passability>PassThroughOnly</passability>
+        <pathCost>80</pathCost>
+        <hasInteractionCell>True</hasInteractionCell>
+        <surfaceType>Item</surfaceType>
+        <inspectorTabs>
+            <li>ITab_Bills</li>
+        </inspectorTabs>
+        <building>
+            <spawnedConceptLearnOpportunity>BillsTab</spawnedConceptLearnOpportunity>
+        </building>
+        <constructEffect>ConstructMetal</constructEffect>
+        <comps>
+            <li Class="CompProperties_Breakdownable" />
+            <li Class="CompProperties_Flickable" />
+        </comps>
+    </ThingDef>
+
+	<!-- ======== Lathe ======== -->
+    <ThingDef ParentName="PM_BenchBase">
+        <defName>PM_TableLathe</defName> <!-- TODO: rename, trouver une place pour et des fonctionnalités -->
+        <label>Lathe</label>
+        <description>A machine that rotates a workpiece about an axis of rotation to perform various operations.</description> <!-- TODO -->
+		<fillPercent>0.5</fillPercent>
+        <graphicData>
+            <texPath>ProjectManhattan/Building/Lathe/Lathe</texPath>
+            <graphicClass>Graphic_Multi</graphicClass>
+            <drawSize>(5,3)</drawSize>
+            <damageData>
+                <cornerTL>Damage/Corner</cornerTL>
+                <cornerTR>Damage/Corner</cornerTR>
+                <cornerBL>Damage/Corner</cornerBL>
+                <cornerBR>Damage/Corner</cornerBR>
+            </damageData>
+        </graphicData>
+        <costList>
+            <Steel>150</Steel>
+            <ComponentIndustrial>2</ComponentIndustrial>
+            <ComponentSpacer>1</ComponentSpacer> <!-- TODO equilibrer le prix -->
+        </costList>
+        <statBases>
+            <WorkToBuild>3000</WorkToBuild>
+            <MaxHitPoints>180</MaxHitPoints>
+            <Flammability>0</Flammability>
+            <Cleanliness>-2</Cleanliness>
+        </statBases>
+        <size>(3,1)</size>
+        <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+        <constructionSkillPrerequisite>4</constructionSkillPrerequisite>
+        <!--<recipes> TODO add recipies
+            <li>FT_Make_ComponentIndustrial</li>
+            <li>FT_Make_ReinforcedBarrel</li>
+        </recipes>-->
+        <comps>
+			<!-- TODO inherit bien de flickable et breakable ? -->
+            <li Class="CompProperties_Power">
+                <compClass>CompPowerTrader</compClass>
+                <shortCircuitInRain>true</shortCircuitInRain>
+                <basePowerConsumption>800</basePowerConsumption> <!-- TODO -->
+            </li>
+        </comps>
+        <!--<researchPrerequisites> TODO
+            <li>FT_Lathe</li>
+        </researchPrerequisites>-->
+        <!--<modExtensions> TODO
+            <li
+                MayRequireAnyOf="oskarpotocki.vanillafactionsexpanded.core,oskarpotocki.vanillafactionsexpanded.core_steam"
+                Class="VEF.Buildings.RecipeInheritanceExtension">
+                <inheritRecipesFrom>
+                    <li>TableSculpting</li>
+                </inheritRecipesFrom>
+            </li>
+        </modExtensions>-->
+    </ThingDef>
+
+	<!-- ======== Processing Plant ======== -->
+	<WorkGiverDef>
+		<defName>PM_OperateProcessingPlant</defName>
+		<label>operate uranium processing plant</label>
+		<giverClass>WorkGiver_DoBill</giverClass>
+		<workType>Crafting</workType>
+		<priorityInType>110</priorityInType> <!-- TODO: value ? -->
+		<fixedBillGiverDefs>
+			<li>PM_ProcessingPlant</li>
+		</fixedBillGiverDefs>
+		<verb>operate</verb>
+		<gerund>operating at</gerund>
+		<requiredCapacities>
+			<li>Manipulation</li>
+		</requiredCapacities>
+		<prioritizeSustains>true</prioritizeSustains>
+	</WorkGiverDef>
+
+	<ThingDef ParentName="PM_BenchBase">
+		<defName>PM_ProcessingPlant</defName>
+		<label>uranium ore processing plant</label>
+		<description>TODO</description> <!-- TODO -->
+		<thingClass>Building_WorkTable</thingClass>
+		<tickerType>Normal</tickerType>
+		<graphicData>
+			<texPath>ProjectManhattan/Building/ProcessingPlant</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<shaderType>CutoutComplex</shaderType>
+			<drawSize>(5,5)</drawSize>
+			<damageData>
+				<cornerTL>Damage/Corner</cornerTL>
+				<cornerTR>Damage/Corner</cornerTR>
+				<cornerBL>Damage/Corner</cornerBL>
+				<cornerBR>Damage/Corner</cornerBR>
+			</damageData>
+		</graphicData>
+		<statBases>
+			<Mass>2000</Mass>
+			<WorkToBuild>30000</WorkToBuild>
+			<MaxHitPoints>700</MaxHitPoints>
+			<Flammability>0.7</Flammability>
+		</statBases>
+		<costList>
+			<Steel>300</Steel>
+			<ComponentIndustrial>12</ComponentIndustrial>
+		</costList>
+		<size>(4,4)</size>
+		<interactionCellOffset>(0,0,-2)</interactionCellOffset>
+		<rotatable>false</rotatable>
+		<neverMultiSelect>true</neverMultiSelect>
+		<uiIconScale>0.8</uiIconScale>
+		<researchPrerequisites>
+			<li>PM_UraniumProcessing</li>
+		</researchPrerequisites>
+		<building>
+			<buildingTags>
+				<li>Production</li>
+			</buildingTags>
+		</building>
+		<minifiedDef /> <!-- Not minifiable -->
+		<thingCategories Inherit="false" /> <!-- No minified category -->
+		<constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+		<comps>
+			<li Class="CompProperties_HeatPusher">
+				<compClass>CompHeatPusherPowered</compClass>
+				<heatPerSecond>10</heatPerSecond>
+			</li>
+			<li Class="CompProperties_Glower">
+				<glowRadius>7</glowRadius>
+				<glowColor>(255,150,100,0)</glowColor>
+			</li>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<shortCircuitInRain>false</shortCircuitInRain>
+				<basePowerConsumption>2000</basePowerConsumption>
+				<idlePowerDraw>250</idlePowerDraw>
+			</li>
+		</comps>
+	</ThingDef>
+
+	<!-- ======== Calutron ======== -->
+	<WorkGiverDef>
+		<defName>PM_OperateAutonomous</defName>
+		<label>Operate Machine</label>
+		<giverClass>Fortified.WorkGiver_DoAutonomousBill</giverClass>
+		<workType>Crafting</workType>
+		<priorityInType>140</priorityInType> <!-- TODO: what value? 140 is from the mod -->
+		<fixedBillGiverDefs>
+			<li>PM_Calutron</li>
+		</fixedBillGiverDefs>
+		<verb>operate</verb>
+		<gerund>operating at</gerund>
+		<requiredCapacities>
+			<li>Manipulation</li>
+		</requiredCapacities>
+		<prioritizeSustains>true</prioritizeSustains>
+	</WorkGiverDef>
+
+	<ThingDef ParentName="PM_BenchBase">
+		<defName>PM_Calutron</defName>
+		<label>calutron</label>
+		<description>Calutron, A large Sector mass spectrometer which requires electricity from a whole colony to drive, uses an electric field to accelerate particle impact and deflection extract natural uranium to enriched uranium and by-product depleted uranium.</description>
+		<thingClass>Fortified.Building_WorkTableAutonomous</thingClass>
+		<tickerType>Normal</tickerType>
+		<graphicData>
+			<texPath>ProjectManhattan/Building/Calutron/Calutron</texPath>
+			<graphicClass>Graphic_Multi</graphicClass>
+			<drawSize>(6,6)</drawSize>
+			<shaderType>CutoutComplex</shaderType>
+			<damageData>
+				<cornerTL>Damage/Corner</cornerTL>
+				<cornerTR>Damage/Corner</cornerTR>
+				<cornerBL>Damage/Corner</cornerBL>
+				<cornerBR>Damage/Corner</cornerBR>
+			</damageData>
+		</graphicData>
+		<thingCategories Inherit="false" />
+		<costList> <!-- TODO équilibrer le prix -->
+			<Steel>320</Steel>
+			<Plasteel>40</Plasteel>
+			<ComponentIndustrial>12</ComponentIndustrial>
+			<ComponentSpacer>2</ComponentSpacer>
+		</costList>
+		<rotatable>true</rotatable>
+		<neverMultiSelect>true</neverMultiSelect>
+		<uiIconScale>0.8</uiIconScale>
+		<statBases>
+			<Mass>1500</Mass>
+			<WorkToBuild>30000</WorkToBuild> <!-- maybe equilibrer ?, ou osef ? j'ai l'impression que tous les batiments ont 30 000 -->
+			<MaxHitPoints>500</MaxHitPoints>
+			<Flammability>0.5</Flammability>
+		</statBases>
+		<size>(4,4)</size>
+		<interactionCellOffset>(0,0,-2)</interactionCellOffset>
+		<researchPrerequisites>
+			<li>PM_UraniumEnrichment</li>
+		</researchPrerequisites>
+		<building>
+			<buildingTags>
+				<li>Production</li>
+			</buildingTags>
+		</building>
+		<minifiedDef />
+		<constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+		<comps>
+			<li Class="CompProperties_HeatPusher"> <!-- TODO same -->
+				<compClass>CompHeatPusherPowered</compClass>
+				<heatPerSecond>10</heatPerSecond>
+			</li>
+			<li Class="CompProperties_Glower">
+				<glowRadius>7</glowRadius>
+				<glowColor>(255,150,100,0)</glowColor>
+			</li>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<shortCircuitInRain>true</shortCircuitInRain>
+				<basePowerConsumption>5000</basePowerConsumption>
+				<idlePowerDraw>250</idlePowerDraw>
+			</li>
+		</comps>
+		<modExtensions>
+			<li Class="Fortified.ModExtension_AutoWorkTable">
+				<workAmountPerStage>20000</workAmountPerStage> <!-- Each recipe's work amount will be split into as many stages as needed depending on the work amount per stage -->
+				<skills>
+					<li>
+						<key>Crafting</key>
+						<value>10</value>
+					</li>
+				</skills>
+			</li>
+		</modExtensions>
+	</ThingDef>
+
+</Defs>	

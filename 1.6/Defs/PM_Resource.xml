@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<Defs>
+
+  <!-- ======== Depleted Uranium ======== -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>PM_DepletedUranium</defName>
+    <label>Depleted Uranium</label>
+    <description>A dark, very heavy metal which is the by-product of uranium enrichment. Often used as a shell material in common Mid-World Warfare, its extreme density and hardness make it a good material for making blades, armors, and ammunitions.</description> <!-- TODO improve-->
+    <graphicData>
+      <texPath>ProjectManhattan/Resource/DepletedUranium</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+    <useHitPoints>false</useHitPoints>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Metal_Drop</soundDrop>
+    <statBases> <!-- TODO Equilibrage -->
+      <MarketValue>14</MarketValue>
+      <Mass>2</Mass>
+      <StuffPower_Armor_Sharp>1.28</StuffPower_Armor_Sharp>
+      <StuffPower_Armor_Blunt>0.74</StuffPower_Armor_Blunt>
+      <StuffPower_Armor_Heat>0.65</StuffPower_Armor_Heat>
+      <StuffPower_Insulation_Cold>3</StuffPower_Insulation_Cold>
+      <StuffPower_Insulation_Heat>0</StuffPower_Insulation_Heat>
+      <SharpDamageMultiplier>1.2</SharpDamageMultiplier>
+      <BluntDamageMultiplier>1.8</BluntDamageMultiplier>
+    </statBases>
+    <thingCategories>
+      <li>ResourcesRaw</li>
+    </thingCategories>
+    <burnableByRecipe>true</burnableByRecipe>
+    <smeltable>true</smeltable>
+    <minRewardCount>100</minRewardCount>
+    <stuffProps>
+      <categories>
+        <li>Metallic</li>
+      </categories>
+      <appearance>Metal</appearance>
+      <commonality>0.005</commonality>
+      <color>(80,80,80)</color>
+      <constructEffect>ConstructMetal</constructEffect>
+      <isAirtight>true</isAirtight>
+      <soundImpactBullet>BulletImpact_Metal</soundImpactBullet>
+      <soundMeleeHitSharp>MeleeHit_Metal_Sharp</soundMeleeHitSharp>
+      <soundMeleeHitBlunt>MeleeHit_Metal_Blunt</soundMeleeHitBlunt>
+      <soundImpactMelee>Pawn_Melee_Punch_HitBuilding_Metal</soundImpactMelee>
+      <statFactors>
+        <MaxHitPoints>3.2</MaxHitPoints>
+        <WorkToMake>3.0</WorkToMake>
+        <WorkToBuild>3.0</WorkToBuild>
+        <Beauty>0.5</Beauty>
+        <Flammability>0.0</Flammability>
+        <DoorOpenSpeed>0.5</DoorOpenSpeed>
+        <MeleeWeapon_CooldownMultiplier>1.2</MeleeWeapon_CooldownMultiplier>
+      </statFactors>
+    </stuffProps>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+  </ThingDef>
+
+  <!-- ======== Yellowcake ======== -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>PM_Yellowcake</defName>
+    <label>yellowcake</label>
+    <description>A type of uranium concentrate powder obtained from leach solutions, yellowcake is an intermediate step in the processing of uranium ores. It is a key material in the production of nuclear fuel, other than that it is not very useful.</description>
+    <graphicData>
+      <texPath>ProjectManhattan/Resource/Yellowcake</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+    <tickerType>Never</tickerType>
+    <stackLimit>40</stackLimit>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <useHitPoints>false</useHitPoints>
+    <statBases>
+      <MarketValue>36</MarketValue>
+      <Mass>2</Mass>
+      <Flammability>0.0</Flammability>
+    </statBases>
+    <intricate>true</intricate> <!-- Not returned to player when product made of this is smelted. -->
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- ======== Enriched Uranium ======== -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>PM_EnrichedUranium</defName>
+    <label>enriched uranium</label>
+    <description>A small amount of highly enriched nuclear-weapon-grade uranium that can be made into a nuclear warhead, a common weapon in Mid-world comparable to an anti-gram warhead.</description> <!-- TODO improve, pas nuclear weapon grade certainement -->
+    <graphicData>
+      <texPath>ProjectManhattan/Resource/EnrichedUranium</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+    <tickerType>Never</tickerType>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Standard_Drop</soundDrop>
+    <stackLimit>10</stackLimit>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <useHitPoints>false</useHitPoints>
+    <statBases>
+      <MarketValue>1200</MarketValue>
+      <Mass>0.5</Mass>
+      <Flammability>0.0</Flammability>
+    </statBases>
+    <intricate>true</intricate>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- ======== MOX Fuel ======== -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>PM_MOX</defName>
+    <label>MOX fuel</label>
+    <description>Mixed oxide fuel, commonly referred to as MOX fuel, is nuclear fuel that contains more than one oxide of fissile material, usually consisting of plutonium blended with natural uranium.</description>
+    <graphicData>
+      <texPath>ProjectManhattan/Resource/EnrichedUranium</texPath><!-- TODO mouvelle texture -->
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+    <tickerType>Never</tickerType>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Standard_Drop</soundDrop>
+    <stackLimit>10</stackLimit>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <useHitPoints>false</useHitPoints>
+    <statBases> <!-- TODO quelle valeur pour lui ? regarder xcel -->
+      <MarketValue>1400</MarketValue>
+      <Mass>0.5</Mass>
+      <Flammability>0.0</Flammability>
+    </statBases>
+    <intricate>true</intricate>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+  </ThingDef>
+
+</Defs>	

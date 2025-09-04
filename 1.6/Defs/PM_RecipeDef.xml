@@ -1,0 +1,103 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <ThingDef ParentName="UnfinishedBase">
+    <defName>PM_UnfinishedYellowcake</defName>
+    <label>unfinished yellowcake</label>
+    <description>Unfinished yellowcake, a key ingredient in nuclear fuel production. The ingredients are carefully sealed in radiation-shielded container</description>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Flammability>0</Flammability>
+    </statBases>
+    <graphicData>
+      <texPath>ProjectManhattan/Resource/NuclearContainer</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stuffCategories Inherit="false" />
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>PM_Make_Yellowcake</defName>
+    <label>make yellow cake</label>
+    <description>TODO</description> <!-- TODO -->
+    <jobString>processing uranium ore.</jobString>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <effectWorking>Cook</effectWorking> <!-- TODO check les effects -->
+    <soundWorking>Recipe_Machining</soundWorking> <!-- Check ca aussi -->
+    <workAmount>22500</workAmount> <!-- 9 hours -->
+    <unfinishedThingDef>PM_UnfinishedYellowcake</unfinishedThingDef>
+    <recipeUsers>
+      <li>PM_ProcessingPlant</li>
+    </recipeUsers>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Uranium</li>
+          </thingDefs>
+        </filter>
+        <count>50</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Neutroamine</li>
+          </thingDefs>
+        </filter>
+        <count>10</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Chemfuel</li>
+          </thingDefs>
+        </filter>
+        <count>10</count>
+      </li>
+    </ingredients>
+    <products>
+      <PM_Yellowcake>10</PM_Yellowcake>
+    </products>
+    <skillRequirements>
+      <Crafting>6</Crafting>
+      <Intellectual>6</Intellectual>
+    </skillRequirements>
+    <researchPrerequisite>PM_UraniumProcessing</researchPrerequisite>
+    <workSkill>Crafting</workSkill> <!-- TODO craft ou intellectual ? verif est ce que c'est bien le workspeed que ca definit ? pour la medecine industrielle c'est Intellectual -->
+  </RecipeDef>
+  
+  <RecipeDef>
+    <defName>PM_Make_EnrichedUranium</defName>
+    <label>make enriched uranium</label>
+    <description>A complex electromagnetic separation process carried out in a calutron. Yellowcake is vaporized, ionized, and passed through powerful magnetic fields to separate the lighter U-235 from the heavier U-238. 
+      \nThe result is a small amount of enriched uranium, alongside a larger fraction of depleted uranium as by-product.</description> <!-- TODO check si la desc s affiche bien in game -->
+    <jobString>separating uranium isotopes</jobString>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_Machining</soundWorking>
+    <workAmount>12000</workAmount> <!-- TODO : valeur test, remettre a 120000-->
+    <recipeUsers>
+      <li>PM_Calutron</li>
+    </recipeUsers>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>PM_Yellowcake</li>
+          </thingDefs>
+        </filter>
+        <count>20</count>
+      </li>
+    </ingredients>
+    <products>
+      <PM_EnrichedUranium>1</PM_EnrichedUranium>
+      <PM_DepletedUranium>20</PM_DepletedUranium>
+    </products>
+    <skillRequirements>
+      <Intellectual>10</Intellectual>
+    </skillRequirements>
+    <researchPrerequisite>PM_UraniumEnrichment</researchPrerequisite>
+    <workSkill>Intellectual</workSkill>
+  </RecipeDef>
+
+</Defs>

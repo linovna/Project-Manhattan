@@ -1,0 +1,30 @@
+safe uranium storage with pipe system
+
+simplifier l organisation des fichiers de textures une fois le mod bien etabli
+
+
+faire un batiment genre "fundamental physics research station" similaire au multi analizer
+
+
+rendre dangereux la destruction/combustion de l'uranium
+
+refaire texture yellowcake pour que ce soit dans un conteneur/baril ...
+
+todo cleanup code du Lathe et fin du fichier PM_Resource et recipe
+
+refaire les textures des items
+
+trouver une utilité a la table lathe
+
+supprimer le dossier FT_NuclearDown de textures une fois que je le mod est bien etabli
+
+PIPE NETWORK
+
+un network uranium enrichi
+un network combustible usé
+
+le reacteur est un processor et un recuperateur du 1er 
+et un distributeur du 2e network
+
+Error :
+Config error in PM_Reactor: Can't use CompProperties_ConvertThingToResource with a thing that don't have Building_Storage as thingClass.

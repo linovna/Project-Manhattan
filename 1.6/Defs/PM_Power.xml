@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+    <!-- RTG -->
+	<ThingDef ParentName="BuildingBase">
+		<defName>PM_RTG</defName>
+		<label>R.T.G.</label>
+		<description>A radioisotope thermoelectric generator (RTG) that converts the residual heat of decaying isotopes into electricity.
+            \nA steady and long-lasting power source that requires no refueling and only basic nuclear knowledge to build.</description>
+		<graphicData>
+			<texPath>ProjectManhattan/Building/RTG</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(1.3, 1.3)</drawSize>
+			<damageData>
+				<cornerTL>Damage/Corner</cornerTL>
+				<cornerTR>Damage/Corner</cornerTR>
+				<cornerBL>Damage/Corner</cornerBL>
+				<cornerBR>Damage/Corner</cornerBR>
+			</damageData>
+		</graphicData>
+		<altitudeLayer>Building</altitudeLayer>
+		<drawerType>MapMeshAndRealTime</drawerType>
+		<pathCost>42</pathCost>
+		<rotatable>false</rotatable>
+		<fillPercent>0.4</fillPercent>
+		<passability>PassThroughOnly</passability>
+		<leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+		<canOverlapZones>false</canOverlapZones>
+		<castEdgeShadows>true</castEdgeShadows>
+		<staticSunShadowHeight>0.2</staticSunShadowHeight>
+		<terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+		<thingCategories>
+			<li>BuildingsPower</li>
+		</thingCategories>
+		<statBases>
+			<MarketValue>1200</MarketValue> <!-- TODO value adjustment -->
+			<MaxHitPoints>500</MaxHitPoints> <!-- TODO same-->
+			<Flammability>0</Flammability>
+			<WorkToBuild>1200</WorkToBuild>
+			<Mass>20</Mass>
+		</statBases>
+		<tickerType>Normal</tickerType>
+		<designationCategory>Power</designationCategory>
+		<researchPrerequisites>
+			<li>PM_RTG</li>
+		</researchPrerequisites>
+		<size>(1,1)</size>
+		<costList>
+			<Steel>50</Steel>
+			<PM_EnrichedUranium>1</PM_EnrichedUranium>
+			<ComponentSpacer>1</ComponentSpacer>
+		</costList>
+		<comps>
+			<li Class="CompProperties_HeatPusher">
+				<compClass>CompHeatPusherPowered</compClass>
+				<heatPerSecond>10</heatPerSecond> <!-- TODO equilibrage de cette value, c'etait 30 dans le mod (bcp trop) -->
+			</li>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerPlant</compClass>
+				<basePowerConsumption>-500</basePowerConsumption> <!-- TODO: 500 est la valeur du mod, buff sachant que maintenant l'uranium est plus difficile a obtenir? ne pas oublier la VanometricPowerCell qui produit 1000W gratuitement dans le Core -->
+				<transmitsPower>true</transmitsPower>
+			</li>
+		</comps>
+		<thingSetMakerTags>
+			<li>RewardStandardHighFreq</li>
+		</thingSetMakerTags>
+		<minifiedDef>MinifiedThing</minifiedDef>
+		<tradeability>Sellable</tradeability>
+		<tradeTags>
+			<li>ExoticBuilding</li>
+		</tradeTags>
+	</ThingDef>
+
+	<!-- ======== Reactor ======== -->
+	 <ThingDef ParentName="BuildingBase">
+		<defName>PM_Reactor</defName>
+		<label>nuclear reactor</label>
+		<description>A compact-designed full automatic nuclear reactor for the far-colony base, very reliable in safety and stability.</description>
+		<graphicData>
+			<texPath>ProjectManhattan/Building/NuclearReactor</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(4.5,4.5)</drawSize>
+			<damageData>
+				<cornerTL>Damage/Corner</cornerTL>
+				<cornerTR>Damage/Corner</cornerTR>
+				<cornerBL>Damage/Corner</cornerBL>
+				<cornerBR>Damage/Corner</cornerBR>
+			</damageData>
+		</graphicData>
+		<drawerType>MapMeshAndRealTime</drawerType>
+		<fillPercent>0.4</fillPercent>
+		<leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+		<canOverlapZones>false</canOverlapZones>
+		<staticSunShadowHeight>0.15</staticSunShadowHeight>
+		<terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+		<rotatable>false</rotatable>
+		<statBases>
+			<MarketValue>1200</MarketValue>
+			<MaxHitPoints>1000</MaxHitPoints>
+			<Flammability>0</Flammability>
+			<WorkToBuild>30000</WorkToBuild>
+		</statBases>
+		<tickerType>Normal</tickerType>
+		<designationCategory>Power</designationCategory>
+		<researchPrerequisites>
+			<li>PM_NuclearEnergy</li>
+		</researchPrerequisites>
+		<size>(4, 4)</size>
+		<costList>
+			<Steel>240</Steel>
+			<Plasteel>120</Plasteel>
+			<ComponentIndustrial>8</ComponentIndustrial>
+			<ComponentSpacer>8</ComponentSpacer>
+		</costList>
+		<thingClass>Building_Storage</thingClass> <!-- vraiment juste add pr eviter une erreur jsp ce que ca change -->
+		<comps>
+			<li Class="CompProperties_Flickable" />
+			<li Class="CompProperties_Breakdownable" />
+			<!--<li Class="CompProperties_Refuelable">
+				<fuelConsumptionRate>0.0333</fuelConsumptionRate>
+				<fuelCapacity>4.0</fuelCapacity>
+				<fuelFilter>
+					<thingDefs>
+						<li>PM_EnrichedUranium</li>
+					</thingDefs>
+				</fuelFilter>
+				<initialFuelPercent>0</initialFuelPercent>
+				<showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+			</li>-->
+			<li Class="CompProperties_Glower">
+				<glowRadius>5</glowRadius>
+				<glowColor>(80,80,217,0)</glowColor>
+			</li>
+			<li Class="CompProperties_HeatPusher">
+				<compClass>CompHeatPusherPowered</compClass>
+				<heatPerSecond>50</heatPerSecond>
+			</li>
+			<!--<li Class="CompProperties_Power">
+				<compClass>CompPowerPlant</compClass>
+				<basePowerConsumption>-10000</basePowerConsumption>
+				<transmitsPower>true</transmitsPower>
+			</li>-->
+			<li Class="PipeSystem.CompProperties_ConvertThingToResource"> <!-- hopper/drain -->
+				<pipeNet>PM_NuclearFuelNet</pipeNet>
+				<thing>PM_EnrichedUranium</thing>
+			</li>
+			<li Class="PipeSystem.CompProperties_ResourceProcessor"> <!-- ATTENTION en construction ici -->
+				<pipeNet>PM_NuclearFuelNet</pipeNet>
+				<showBufferInfo>false</showBufferInfo>
+				<results>
+				<li>
+					<countNeeded>1</countNeeded>
+					<eachTicks>300</eachTicks>
+
+					<thing>PM_Yellowcake</thing>
+					<thingCount>3</thingCount>
+					<net>PM_UsedNuclearFuelNet</net>
+					<netCount>3</netCount>
+				</li>
+				</results>
+				<soundAmbient>VCHE_RefineryAmbient</soundAmbient>
+				<notWorkingKey>VCHE_CantRefine</notWorkingKey>
+			</li>
+			<!-- tap de used fuel -->
+			<li Class="PipeSystem.CompProperties_ConvertResourceToThing">
+				<pipeNet>PM_UsedNuclearFuelNet</pipeNet>
+				<thing>PM_Yellowcake</thing>
+			</li>
+		</comps>
+	</ThingDef>
+
+</Defs>
