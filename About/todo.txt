@@ -1,30 +1,174 @@
-safe uranium storage with pipe system
+-------------------------------------------------------------------------------------
 
-simplifier l organisation des fichiers de textures une fois le mod bien etabli
+Faire un pipesystem pour ajouter une mecanique de vapeur et de refroidissement : 
+
+    <!-- ======== Cooler ======== -->
+	<ThingDef ParentName="BuildingBase">
+		<defName>PM_Cooler</defName>
+		<label>cooling tower</label>
+		<description>A cooling tower designed to dissipate excess heat from nuclear reactors.</description>
+		<thingClass>Building</thingClass>
+		<graphicData>
+            <texPath>ProjectManhattan/Building/CoolingTower/CoolingTower</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+            <shaderType>CutoutComplex</shaderType>
+            <drawSize>(5,7.5)</drawSize>
+            <shadowData>
+                <volume>(0.9, 0.9, 0.9)</volume>
+                <offset>(0,0,0)</offset>       
+            </shadowData>
+            <color>(0.658,0.615,0.525, 1)</color>
+        </graphicData> 
+		<altitudeLayer>BuildingOnTop</altitudeLayer>
+		<passability>Impassable</passability>
+		<pathCost>450</pathCost>
+		<blockWind>true</blockWind>
+		<scatterableOnMapGen>false</scatterableOnMapGen>
+		<fillPercent>1.0</fillPercent>
+		<blockLight>false</blockLight>
+		<canOverlapZones>false</canOverlapZones>
+        <drawOffscreen>false</drawOffscreen>
+		<statBases>
+			<MarketValue>1200</MarketValue>
+			<MaxHitPoints>1000</MaxHitPoints>
+			<Flammability>0</Flammability>
+			<WorkToBuild>30000</WorkToBuild>
+		</statBases>
+		<tickerType>Normal</tickerType>
+		<size>(5, 5)</size>
+		<costList>
+			<Steel>280</Steel>
+			<ComponentIndustrial>6</ComponentIndustrial>
+		</costList>
+		<comps>
+			<li Class="CompProperties_Breakdownable"/>
+			<li Class="PipeSystem.CompProperties_ResourceProcessor">
+                <pipeNet>PM_SteamNet</pipeNet>
+                <showBufferInfo>false</showBufferInfo>
+                <results>
+                <li>
+                    <countNeeded>5</countNeeded>
+                    <eachTicks>300</eachTicks>
+
+                    <net>VCHE_DeepchemNet</net>
+                    <netCount>0</netCount>
+                </li>
+                </results>
+            </li>
+            <li Class="PipeSystem.CompProperties_ResourceStorage">
+                <pipeNet>PM_SteamNet</pipeNet>
+                <storageCapacity>500</storageCapacity>
+                <barSize>(1.3, 0.25)</barSize>
+                <margin>0.1</margin>
+                <centerOffset>(0, 0, 0.45)</centerOffset>
+            </li>
+		</comps>
+		<rotatable>false</rotatable>
+		<terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+		<designationCategory>Power</designationCategory>
+		<leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+
+		<building>
+			<ai_chillDestination>false</ai_chillDestination>
+            <allowAutoroof>false</allowAutoroof>
+		</building>
+		<constructEffect>ConstructMetal</constructEffect>
+    	<researchPrerequisites>
+			<li>PM_NuclearEnergy</li>
+		</researchPrerequisites>
+		<constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+	</ThingDef>
+
+    <!-- ======== Comps a ajouter au réacteur nucléaire ======== -->
+    <comps>
+        <li Class="CompProperties_Breakdownable"/>
+        <li Class="PipeSystem.CompProperties_ResourceProcessor">
+            <pipeNet>VCHE_DeepchemNet</pipeNet>
+            <showBufferInfo>false</showBufferInfo>
+            <results>
+            <li>
+                <countNeeded>0</countNeeded>
+                <eachTicks>300</eachTicks>
+
+                <net>VCHE_DeepchemNet</net>
+                <netCount>5</netCount>
+            </li>
+            </results>
+            <soundAmbient>VCHE_RefineryAmbient</soundAmbient>
+            <notWorkingKey>VCHE_CantRefine</notWorkingKey>
+        </li>
+    </comps>
+
+-------------------------------------------------------------------------------------
+
+Pour la cooling tower :
+
+Calquer sur Rimatomics pour ajouter un effet de fumée.
+Refaire la texture pour être plus vanilla friendly et cohérent avec les autres textures du mod (retirer cette texture de béton moche).
+
+Ajouter un Steam PipeSystem :
+La cooling tower stocke et consomme une quantitée donnée de vapeur.
+Le réacteur produit une quantité variable de vapeur en fonction de sa production électrique actuelle.
+Si on atteint 80% de la capacité de stockage de vapeur, le réacteur est ralenti (production et fuelconsumption diminuée).
+Si on atteint 90%, il est encore plus ralenti.
+A 100% de vapeur sotockée il s'arrête.
+A chaque stade un message WARNING est ajouté dans son inspect string pour informer le jouer que le réacteur est bridé. 
+
+-------------------------------------------------------------------------------------
+
+Pour le meltdown :
+
+Regarder comment fonctionne le meltdown du réacteur nucléaire de VE Power : décompiler le comps "CompPowerPlantNuclear"
+
+Utiliser VE Framework pour swap le réacteur avec un nouveau building "damaged reactor" grace a "VEF.Buildings.SwappableBuildingDetails" (modExtensions).
+
+Ce "damaged reactor" cause un hediff de radiation grace à "VFECore.CompProperties_CustomCauseHediff_AoE" (comps).
+
+Cdcher ce "damaged reactor" de la Architect tab grâce à "VEF.Buildings.HiddenDesignatorsDef" (defs).
+
+Ajouter une condition meteo "radioactive fallout" en cas d'incident nucleaire.
+Regarder comment fonctionne le "radioactive fog" de VE Power et la "Tox Rain" de Core.
+La "Tox Rain" est intéressante car elle envoie un message d'alerte et le "radioactive for" est intéressant pour ces conditions de déclanchement.
+
+-------------------------------------------------------------------------------------
+
+Radioactivité :
+
+Ajouter un hediff de radioactivité.
+
+S'inspirer de la méthode "AffectCell" du comps "CompPowerPlantNuclear" de VE Power pour que la ToxicResistance du jeu de base protège aussi de la radioactivité que j'ajoute.
+
+Faire en sorte que l'enriched uranium, le yellowcake et le damaged reactor produisent tous des radiations dans un rayon autour d'eux.
+Ajouter un coffre blindé utilisé pour stocker de manière sécurisée les matières radioactives.
+Potentiellement réutiliser la texture de la piscine de stockage de Rimatomics pour un deuxième stockage de plus grande capacité.
+
+Ajouter des pillules de Potassium iodide et une Combinaison hazmat. (cf. Rimatomics)
+
+Rendre dangereux (ou plutot très radioactif) la combustion de matières radioactives.
+
+-------------------------------------------------------------------------------------
+
+Nuclear bomb :
+
+Calquer l'explosion nucléaire sur la nuke tactique de Rimatomics et l'utiliser pour faire un obus nucléaire.
+Utiliser les textures du mod Nuclear Down pour les textures et le projectile.
+Compatibilité avec Combat Extended.
+
+-------------------------------------------------------------------------------------
 
 
-faire un batiment genre "fundamental physics research station" similaire au multi analizer
+Divers :
 
+Refaire les textures de l'uranium appauvri et du yellowcake.
 
-rendre dangereux la destruction/combustion de l'uranium
+Réincorpoer la Lathe table du mod Nuclear Down (ou autre table de crafting) au besoin.
 
-refaire texture yellowcake pour que ce soit dans un conteneur/baril ...
+Faire un batiment "fundamental physics research station" similaire au multi-analizer nécessaire pour débloquer les recherches nucléaires.
 
-todo cleanup code du Lathe et fin du fichier PM_Resource et recipe
+Supprimer le dossier FT_NuclearDown de textures une fois que je le mod est bien etabli.
 
-refaire les textures des items
+Refaire textures et safe storage.
 
-trouver une utilité a la table lathe
+Potentiellement ajouter du MOX, peu d'intérêt pour le gameplay.
 
-supprimer le dossier FT_NuclearDown de textures une fois que je le mod est bien etabli
-
-PIPE NETWORK
-
-un network uranium enrichi
-un network combustible usé
-
-le reacteur est un processor et un recuperateur du 1er 
-et un distributeur du 2e network
-
-Error :
-Config error in PM_Reactor: Can't use CompProperties_ConvertThingToResource with a thing that don't have Building_Storage as thingClass.
+NOTE : penser a utiliser le excel pour l'équilibrage des prix et coûts

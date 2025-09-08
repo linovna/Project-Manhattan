@@ -28,63 +28,6 @@
         </comps>
     </ThingDef>
 
-	<!-- ======== Lathe ======== -->
-    <ThingDef ParentName="PM_BenchBase">
-        <defName>PM_TableLathe</defName> <!-- TODO: rename, trouver une place pour et des fonctionnalités -->
-        <label>Lathe</label>
-        <description>A machine that rotates a workpiece about an axis of rotation to perform various operations.</description> <!-- TODO -->
-		<fillPercent>0.5</fillPercent>
-        <graphicData>
-            <texPath>ProjectManhattan/Building/Lathe/Lathe</texPath>
-            <graphicClass>Graphic_Multi</graphicClass>
-            <drawSize>(5,3)</drawSize>
-            <damageData>
-                <cornerTL>Damage/Corner</cornerTL>
-                <cornerTR>Damage/Corner</cornerTR>
-                <cornerBL>Damage/Corner</cornerBL>
-                <cornerBR>Damage/Corner</cornerBR>
-            </damageData>
-        </graphicData>
-        <costList>
-            <Steel>150</Steel>
-            <ComponentIndustrial>2</ComponentIndustrial>
-            <ComponentSpacer>1</ComponentSpacer> <!-- TODO equilibrer le prix -->
-        </costList>
-        <statBases>
-            <WorkToBuild>3000</WorkToBuild>
-            <MaxHitPoints>180</MaxHitPoints>
-            <Flammability>0</Flammability>
-            <Cleanliness>-2</Cleanliness>
-        </statBases>
-        <size>(3,1)</size>
-        <interactionCellOffset>(0,0,-1)</interactionCellOffset>
-        <constructionSkillPrerequisite>4</constructionSkillPrerequisite>
-        <!--<recipes> TODO add recipies
-            <li>FT_Make_ComponentIndustrial</li>
-            <li>FT_Make_ReinforcedBarrel</li>
-        </recipes>-->
-        <comps>
-			<!-- TODO inherit bien de flickable et breakable ? -->
-            <li Class="CompProperties_Power">
-                <compClass>CompPowerTrader</compClass>
-                <shortCircuitInRain>true</shortCircuitInRain>
-                <basePowerConsumption>800</basePowerConsumption> <!-- TODO -->
-            </li>
-        </comps>
-        <!--<researchPrerequisites> TODO
-            <li>FT_Lathe</li>
-        </researchPrerequisites>-->
-        <!--<modExtensions> TODO
-            <li
-                MayRequireAnyOf="oskarpotocki.vanillafactionsexpanded.core,oskarpotocki.vanillafactionsexpanded.core_steam"
-                Class="VEF.Buildings.RecipeInheritanceExtension">
-                <inheritRecipesFrom>
-                    <li>TableSculpting</li>
-                </inheritRecipesFrom>
-            </li>
-        </modExtensions>-->
-    </ThingDef>
-
 	<!-- ======== Processing Plant ======== -->
 	<WorkGiverDef>
 		<defName>PM_OperateProcessingPlant</defName>
@@ -128,7 +71,7 @@
 			<Flammability>0.7</Flammability>
 		</statBases>
 		<costList>
-			<Steel>300</Steel>
+			<Steel>340</Steel>
 			<ComponentIndustrial>12</ComponentIndustrial>
 		</costList>
 		<size>(4,4)</size>
@@ -150,7 +93,7 @@
 		<comps>
 			<li Class="CompProperties_HeatPusher">
 				<compClass>CompHeatPusherPowered</compClass>
-				<heatPerSecond>10</heatPerSecond>
+				<heatPerSecond>15</heatPerSecond>
 			</li>
 			<li Class="CompProperties_Glower">
 				<glowRadius>7</glowRadius>
@@ -171,7 +114,7 @@
 		<label>Operate Machine</label>
 		<giverClass>Fortified.WorkGiver_DoAutonomousBill</giverClass>
 		<workType>Crafting</workType>
-		<priorityInType>140</priorityInType> <!-- TODO: what value? 140 is from the mod -->
+		<priorityInType>140</priorityInType> <!-- TODO: value -->
 		<fixedBillGiverDefs>
 			<li>PM_Calutron</li>
 		</fixedBillGiverDefs>
@@ -202,8 +145,8 @@
 			</damageData>
 		</graphicData>
 		<thingCategories Inherit="false" />
-		<costList> <!-- TODO équilibrer le prix -->
-			<Steel>320</Steel>
+		<costList>
+			<Steel>340</Steel>
 			<Plasteel>40</Plasteel>
 			<ComponentIndustrial>12</ComponentIndustrial>
 			<ComponentSpacer>2</ComponentSpacer>
@@ -232,7 +175,7 @@
 		<comps>
 			<li Class="CompProperties_HeatPusher"> <!-- TODO same -->
 				<compClass>CompHeatPusherPowered</compClass>
-				<heatPerSecond>10</heatPerSecond>
+				<heatPerSecond>30</heatPerSecond>
 			</li>
 			<li Class="CompProperties_Glower">
 				<glowRadius>7</glowRadius>

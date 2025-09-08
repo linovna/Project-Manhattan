@@ -75,7 +75,7 @@
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
     <effectWorking>Cook</effectWorking>
     <soundWorking>Recipe_Machining</soundWorking>
-    <workAmount>12000</workAmount> <!-- TODO : valeur test, remettre a 120000-->
+    <workAmount>120000</workAmount>
     <recipeUsers>
       <li>PM_Calutron</li>
     </recipeUsers>

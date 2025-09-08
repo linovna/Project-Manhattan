@@ -15,7 +15,7 @@
     <healthAffectsPrice>false</healthAffectsPrice>
     <soundInteract>Metal_Drop</soundInteract>
     <soundDrop>Metal_Drop</soundDrop>
-    <statBases> <!-- TODO Equilibrage -->
+    <statBases> 
       <MarketValue>14</MarketValue>
       <Mass>2</Mass>
       <StuffPower_Armor_Sharp>1.28</StuffPower_Armor_Sharp>
@@ -99,32 +99,6 @@
     <useHitPoints>false</useHitPoints>
     <statBases>
       <MarketValue>1200</MarketValue>
-      <Mass>0.5</Mass>
-      <Flammability>0.0</Flammability>
-    </statBases>
-    <intricate>true</intricate>
-    <thingCategories>
-      <li>Manufactured</li>
-    </thingCategories>
-  </ThingDef>
-
-  <!-- ======== MOX Fuel ======== -->
-  <ThingDef ParentName="ResourceBase">
-    <defName>PM_MOX</defName>
-    <label>MOX fuel</label>
-    <description>Mixed oxide fuel, commonly referred to as MOX fuel, is nuclear fuel that contains more than one oxide of fissile material, usually consisting of plutonium blended with natural uranium.</description>
-    <graphicData>
-      <texPath>ProjectManhattan/Resource/EnrichedUranium</texPath><!-- TODO mouvelle texture -->
-      <graphicClass>Graphic_StackCount</graphicClass>
-    </graphicData>
-    <tickerType>Never</tickerType>
-    <soundInteract>Metal_Drop</soundInteract>
-    <soundDrop>Standard_Drop</soundDrop>
-    <stackLimit>10</stackLimit>
-    <healthAffectsPrice>false</healthAffectsPrice>
-    <useHitPoints>false</useHitPoints>
-    <statBases> <!-- TODO quelle valeur pour lui ? regarder xcel -->
-      <MarketValue>1400</MarketValue>
       <Mass>0.5</Mass>
       <Flammability>0.0</Flammability>
     </statBases>
