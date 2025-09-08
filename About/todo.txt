@@ -172,3 +172,10 @@ Refaire textures et safe storage.
 Potentiellement ajouter du MOX, peu d'intérêt pour le gameplay.
 
 NOTE : penser a utiliser le excel pour l'équilibrage des prix et coûts
+
+
+add tourelles 
+
+add max temperature aux RTG ?
+
+tester le heat des calutron on dirait qu il y a rien

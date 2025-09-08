@@ -3,7 +3,7 @@
   <Operation Class="PatchOperationReplace">
     <xpath>/Defs/ThingDef[defName="Uranium"]/label</xpath>
     <value>
-      <label>uranium ore</label> <!-- TODO check si le patch fonctionne -->
+      <label>uranium ore</label>
     </value>
   </Operation>
 </Patch>

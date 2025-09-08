@@ -5,13 +5,13 @@
     <defName>PM_NuclearResearch</defName>
     <label>Nuclear</label>
     <generalTitle>Atomic energy research projects</generalTitle>
-    <generalDescription>TODO</generalDescription>  <!-- TODO -->
+    <generalDescription>A research branch focused on the nuclear fuel cycle — from ore refinement and enrichment to power generation. Provides reliable energy sources but requires careful handling of radioactive materials.</generalDescription>
   </ResearchTabDef>
 
   <ResearchProjectDef>
     <defName>PM_UraniumProcessing</defName>
     <label>uranium processing</label>
-    <description>TODO</description>  <!-- TODO -->
+    <description>Industrial techniques for refining raw uranium ore into yellowcake using chemical treatments. A critical step toward producing usable nuclear materials.</description>
     <baseCost>1500</baseCost>
     <!--<discoveredLetterTitle>Data Disk: Nuclear Dawn</discoveredLetterTitle> TODO Good for immersion
     <discoveredLetterText>
@@ -41,7 +41,7 @@
   <ResearchProjectDef>
     <defName>PM_UraniumEnrichment</defName>
     <label>uranium enrichment</label>
-    <description>TODO</description>  <!-- TODO -->
+    <description>Mastery of isotope separation with rudimentary mass spectrometers, enabling the production of enriched uranium suitable for reactors. Energy-hungry, but essential for nuclear fuel.</description>
     <baseCost>3000</baseCost>
     <techLevel>Industrial</techLevel>
     <tab>PM_NuclearResearch</tab>
@@ -58,7 +58,7 @@
   <ResearchProjectDef>
     <defName>PM_NuclearEnergy</defName>
     <label>nuclear energy</label>
-    <description>TODO</description>  <!-- TODO -->
+    <description>Harnessing the power of nuclear fission for civilian electricity. Unlocks reactors capable of producing vast amounts of energy from enriched uranium, with proper cooling and containment.</description>
     <baseCost>4000</baseCost>
     <techLevel>Industrial</techLevel>
     <tab>PM_NuclearResearch</tab>
@@ -75,7 +75,7 @@
   <ResearchProjectDef>
     <defName>PM_RTG</defName>
     <label>decay heat power</label>
-    <description>TODO</description>  <!-- TODO -->
+    <description>Knowledge of radioisotope thermoelectric generators, devices that convert the residual heat of decaying isotopes into electricity. Compact, long-lasting, and maintenance-free, though far less powerful than a full reactor.</description>
     <baseCost>1500</baseCost>
     <techLevel>Industrial</techLevel>
     <tab>PM_NuclearResearch</tab>

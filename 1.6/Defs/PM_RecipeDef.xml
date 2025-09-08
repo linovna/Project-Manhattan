@@ -19,11 +19,12 @@
   <RecipeDef>
     <defName>PM_Make_Yellowcake</defName>
     <label>make yellow cake</label>
-    <description>TODO</description> <!-- TODO -->
+    <description>An industrial refining process that converts raw uranium ore into yellowcake powder. This step requires chemical reagents to dissolve and concentrate the uranium, producing a material suitable for further enrichment. 
+      \nHandling is hazardous and demands shielding and protective gear.</description>
     <jobString>processing uranium ore.</jobString>
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
-    <effectWorking>Cook</effectWorking> <!-- TODO check les effects -->
-    <soundWorking>Recipe_Machining</soundWorking> <!-- Check ca aussi -->
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_Machining</soundWorking>
     <workAmount>22500</workAmount> <!-- 9 hours -->
     <unfinishedThingDef>PM_UnfinishedYellowcake</unfinishedThingDef>
     <recipeUsers>
@@ -63,14 +64,14 @@
       <Intellectual>6</Intellectual>
     </skillRequirements>
     <researchPrerequisite>PM_UraniumProcessing</researchPrerequisite>
-    <workSkill>Crafting</workSkill> <!-- TODO craft ou intellectual ? verif est ce que c'est bien le workspeed que ca definit ? pour la medecine industrielle c'est Intellectual -->
+    <workSkill>Crafting</workSkill>
   </RecipeDef>
   
   <RecipeDef>
     <defName>PM_Make_EnrichedUranium</defName>
     <label>make enriched uranium</label>
     <description>A complex electromagnetic separation process carried out in a calutron. Yellowcake is vaporized, ionized, and passed through powerful magnetic fields to separate the lighter U-235 from the heavier U-238. 
-      \nThe result is a small amount of enriched uranium, alongside a larger fraction of depleted uranium as by-product.</description> <!-- TODO check si la desc s affiche bien in game -->
+      \nThe result is a small amount of enriched uranium, alongside a larger fraction of depleted uranium as by-product.</description>
     <jobString>separating uranium isotopes</jobString>
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
     <effectWorking>Cook</effectWorking>

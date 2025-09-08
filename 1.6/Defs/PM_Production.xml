@@ -34,7 +34,7 @@
 		<label>operate uranium processing plant</label>
 		<giverClass>WorkGiver_DoBill</giverClass>
 		<workType>Crafting</workType>
-		<priorityInType>110</priorityInType> <!-- TODO: value ? -->
+		<priorityInType>110</priorityInType> <!-- TODO: value -->
 		<fixedBillGiverDefs>
 			<li>PM_ProcessingPlant</li>
 		</fixedBillGiverDefs>
@@ -49,7 +49,7 @@
 	<ThingDef ParentName="PM_BenchBase">
 		<defName>PM_ProcessingPlant</defName>
 		<label>uranium ore processing plant</label>
-		<description>TODO</description> <!-- TODO -->
+		<description>An industrial facility where raw uranium ore is refined into yellowcake. The process removes most impurities and concentrates the material for further enrichment. While less radioactive than enriched fuel, handling still requires care and shielding.</description>
 		<thingClass>Building_WorkTable</thingClass>
 		<tickerType>Normal</tickerType>
 		<graphicData>
@@ -129,7 +129,8 @@
 	<ThingDef ParentName="PM_BenchBase">
 		<defName>PM_Calutron</defName>
 		<label>calutron</label>
-		<description>Calutron, A large Sector mass spectrometer which requires electricity from a whole colony to drive, uses an electric field to accelerate particle impact and deflection extract natural uranium to enriched uranium and by-product depleted uranium.</description>
+		<description>A rudimentary mass spectrometer used to enrich uranium. By deflecting charged particles through powerful magnetic fields, it separates fissile isotopes from the bulk. 
+			\nHighly energy-intensive, but essential for producing enriched uranium in small quantities.</description>
 		<thingClass>Fortified.Building_WorkTableAutonomous</thingClass>
 		<tickerType>Normal</tickerType>
 		<graphicData>
@@ -175,7 +176,8 @@
 		<comps>
 			<li Class="CompProperties_HeatPusher"> <!-- TODO same -->
 				<compClass>CompHeatPusherPowered</compClass>
-				<heatPerSecond>30</heatPerSecond>
+				<heatPerSecond>300</heatPerSecond> <!-- TODO TESTTT value -->
+				<heatPushMaxTemperature>17</heatPushMaxTemperature>
 			</li>
 			<li Class="CompProperties_Glower">
 				<glowRadius>7</glowRadius>

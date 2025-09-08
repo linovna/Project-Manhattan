@@ -6,7 +6,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>PM_DepletedUranium</defName>
     <label>Depleted Uranium</label>
-    <description>A dark, very heavy metal which is the by-product of uranium enrichment. Often used as a shell material in common Mid-World Warfare, its extreme density and hardness make it a good material for making blades, armors, and ammunitions.</description> <!-- TODO improve-->
+    <description>A dark, extremely dense metal which is the by-product of uranium enrichment. Often used as a shell material in common Mid-World Warfare, its hardness and mass make it a good material for making warhammers, armors, and ammunitions.</description>
     <graphicData>
       <texPath>ProjectManhattan/Resource/DepletedUranium</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
@@ -86,7 +86,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>PM_EnrichedUranium</defName>
     <label>enriched uranium</label>
-    <description>A small amount of highly enriched nuclear-weapon-grade uranium that can be made into a nuclear warhead, a common weapon in Mid-world comparable to an anti-gram warhead.</description> <!-- TODO improve, pas nuclear weapon grade certainement -->
+    <description>A small amount of highly enriched uranium, refined to concentrations suitable for civilian nuclear power. Extremely radioactive and hazardous to handle, it requires specialized equipment and strict precautions to store or use safely.</description>
     <graphicData>
       <texPath>ProjectManhattan/Resource/EnrichedUranium</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
