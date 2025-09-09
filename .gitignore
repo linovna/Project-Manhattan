@@ -10,3 +10,8 @@
 
 # Fichiers spécifiques ou temporaires
 *.force
+
+# Caches
+*.cache
+.cache/
+.pytest_cache/

@@ -115,12 +115,12 @@
     <graphicData>
       <texPath>ProjectManhattan/Things/MilitaryUranium</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
-      <drawSize>0.5</drawSize>
+      <drawSize>0.9</drawSize>
     </graphicData>
     <tickerType>Never</tickerType>
     <soundInteract>Metal_Drop</soundInteract>
     <soundDrop>Standard_Drop</soundDrop>
-    <stackLimit>10</stackLimit>
+    <stackLimit>6</stackLimit>
     <healthAffectsPrice>false</healthAffectsPrice>
     <useHitPoints>false</useHitPoints>
     <statBases>
