@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8" ?>
-
 <Defs>
 
   <!-- ======== Depleted Uranium ======== -->
@@ -8,7 +7,7 @@
     <label>Depleted Uranium</label>
     <description>A dark, extremely dense metal which is the by-product of uranium enrichment. Often used as a shell material in common Mid-World Warfare, its hardness and mass make it a good material for making warhammers, armors, and ammunitions.</description>
     <graphicData>
-      <texPath>ProjectManhattan/Resource/DepletedUranium</texPath>
+      <texPath>ProjectManhattan/Things/DepletedUranium</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
     </graphicData>
     <useHitPoints>false</useHitPoints>
@@ -64,7 +63,7 @@
     <label>yellowcake</label>
     <description>A type of uranium concentrate powder obtained from leach solutions, yellowcake is an intermediate step in the processing of uranium ores. It is a key material in the production of nuclear fuel, other than that it is not very useful.</description>
     <graphicData>
-      <texPath>ProjectManhattan/Resource/Yellowcake</texPath>
+      <texPath>ProjectManhattan/Things/Yellowcake</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
     </graphicData>
     <tickerType>Never</tickerType>
@@ -86,9 +85,9 @@
   <ThingDef ParentName="ResourceBase">
     <defName>PM_EnrichedUranium</defName>
     <label>enriched uranium</label>
-    <description>A small amount of highly enriched uranium, refined to concentrations suitable for civilian nuclear power. Extremely radioactive and hazardous to handle, it requires specialized equipment and strict precautions to store or use safely.</description>
+    <description>A small amount of enriched uranium, refined to concentrations suitable for civilian nuclear power. Extremely radioactive and hazardous to handle, it requires specialized equipment and strict precautions to store or use safely.</description>
     <graphicData>
-      <texPath>ProjectManhattan/Resource/EnrichedUranium</texPath>
+      <texPath>ProjectManhattan/Things/EnrichedUranium</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
     </graphicData>
     <tickerType>Never</tickerType>
@@ -98,7 +97,34 @@
     <healthAffectsPrice>false</healthAffectsPrice>
     <useHitPoints>false</useHitPoints>
     <statBases>
-      <MarketValue>1200</MarketValue>
+      <MarketValue>1000</MarketValue>
+      <Mass>0.5</Mass>
+      <Flammability>0.0</Flammability>
+    </statBases>
+    <intricate>true</intricate>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- ======== Military-grade Uranium ======== -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>PM_MilitaryUranium</defName>
+    <label>military-grade uranium</label>
+    <description>A small amount of highly enriched uranium, refined to concentrations suitable for military applications. Extremely radioactive and hazardous to handle, it requires specialized equipment and strict precautions to store or use safely.</description>
+    <graphicData>
+      <texPath>ProjectManhattan/Things/MilitaryUranium</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+      <drawSize>0.5</drawSize>
+    </graphicData>
+    <tickerType>Never</tickerType>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Standard_Drop</soundDrop>
+    <stackLimit>10</stackLimit>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <useHitPoints>false</useHitPoints>
+    <statBases>
+      <MarketValue>4000</MarketValue>
       <Mass>0.5</Mass>
       <Flammability>0.0</Flammability>
     </statBases>

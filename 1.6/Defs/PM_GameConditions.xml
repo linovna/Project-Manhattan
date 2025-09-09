@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+    <!-- ======== Nuclear Fallout ======== -->
+    <GameConditionDef>
+        <defName>PM_NuclearFallout</defName>
+        <conditionClass>GameCondition_ToxicFallout</conditionClass> <!-- faire hediff radiation -->
+        <label>nuclear fallout</label>
+        <description>A plume of radioactive fallout is slowly settling over this entire region. Any living thing not under a roof will be slowly poisoned, and items left outside will corrode.</description>
+        <descriptionFuture>a cloud of radioactive fallout will blanket the area around [map_definite] for [gameConditionDuration_duration], killing outdoor plant and animal life</descriptionFuture>
+        <endMessage>The worst of the nuclear fallout has settled.</endMessage> <!-- todo messages -->
+        <letterText>A plume of radioactive fallout is settling over this entire region.\n\nAny person or creature not under a roof will be slowly sickened by the radioactive dust settling out of the atmosphere.\n\nIt will last for anywhere between a few days to over a quadrum.</letterText>
+        <letterDef>NegativeEvent</letterDef>
+        <canBePermanent>true</canBePermanent> <!-- todo -->
+    </GameConditionDef>
+
+</Defs>

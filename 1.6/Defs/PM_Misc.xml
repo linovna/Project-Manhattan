@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+    <ThingDef ParentName="CraterBase">
+        <defName>PM_CraterHuge</defName>
+        <size>(7, 7)</size>
+        <graphicData>
+        <texPath>Things/Building/Crater/5x5</texPath>
+        <drawSize>(7, 7)</drawSize>
+        </graphicData>
+        <building>
+        <uninstallWork>14000</uninstallWork>
+        </building>
+    </ThingDef>
+
+</Defs>

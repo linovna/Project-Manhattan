@@ -179,3 +179,7 @@ add tourelles
 add max temperature aux RTG ?
 
 tester le heat des calutron on dirait qu il y a rien
+
+sounddefs et fortified dependency
+
+upscale tactical nuke texture

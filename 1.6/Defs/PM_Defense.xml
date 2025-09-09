@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+    <ThingDef ParentName="AutocannonTurret">
+        <defName>PM_MarauderTurret</defName>
+        <label>marauder turret</label>
+        <description>The Marauder is a dual-barrel railgun platform that uses large electromagnetic pulses to fire two depleted uranium rounds in quick succession, each shot capable of punching through the heaviest armors.
+            \nThe energy-hungry railgun technology allows for high muzzle velocity, long range and exceptional accuracy, making it ideal for defensive emplacements.
+            \nHowever, only DU rounds can sustain the extreme forces at play, making it a costly weapon to operate.</description>
+        <uiIconPath>ProjectManhattan/UI/Marauder</uiIconPath>
+        <uiIconScale>1.25</uiIconScale>
+        <graphicData>
+            <texPath>ProjectManhattan/Building/WeaponBase/WeaponBase</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+            <shaderType>CutoutComplex</shaderType>
+            <drawOffset>(0,0,0)</drawOffset>
+			<drawSize>(2.15,2.15)</drawSize>
+            <shadowData>
+                <volume>(1.8,0.4,1.8)</volume>
+                <offset>(0,0,0)</offset>
+            </shadowData>
+        </graphicData>  
+        <size>(2,2)</size>
+        <rotatable>true</rotatable>
+        <statBases>
+            <MaxHitPoints>540</MaxHitPoints>
+            <WorkToBuild>25000</WorkToBuild> <!-- 15k for uranium slug turret -->
+            <Mass>250</Mass>
+            <Beauty>-20</Beauty>
+            <ShootingAccuracyTurret>0.98</ShootingAccuracyTurret> <!-- like level 14 human shooter -->
+        </statBases>
+        <costList>
+            <Steel>300</Steel>
+            <Plasteel>80</Plasteel>
+            <PM_DepletedUranium>20</PM_DepletedUranium>
+            <ComponentSpacer>2</ComponentSpacer>
+        </costList>
+        <comps>
+            <li Class="CompProperties_Explosive">
+                <wickTicks>240</wickTicks>
+                <explosiveRadius>5.9</explosiveRadius>
+                <explosiveDamageType>Bomb</explosiveDamageType>
+                <chanceNeverExplodeFromDamage>0.5</chanceNeverExplodeFromDamage>
+            </li>
+            <li Class="CompProperties_Forbiddable"/>
+            <li Class="CompProperties_Power">
+                <compClass>CompPowerTrader</compClass>
+                <basePowerConsumption>450</basePowerConsumption>
+            </li>
+            <li Class="CompProperties_Flickable"/>
+            <li Class="CompProperties_Breakdownable"/>
+            <li Class="CompProperties_Refuelable">
+                <fuelLabel>Shots until rearm</fuelLabel>
+                <fuelGizmoLabel>DU Rounds</fuelGizmoLabel>
+                <outOfFuelMessage>No rounds</outOfFuelMessage>
+                <fuelFilter><thingDefs><li>PM_DURound</li></thingDefs></fuelFilter>
+                <fuelCapacity>60</fuelCapacity>
+                <initialFuelPercent>1</initialFuelPercent>
+                <autoRefuelPercent>0.5</autoRefuelPercent>
+                <showFuelGizmo>true</showFuelGizmo>
+                <minimumFueledThreshold>1</minimumFueledThreshold>
+                <factorByDifficulty>true</factorByDifficulty>
+                <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+                <fuelIconPath>ProjectManhattan/Things/DURound/DURound_a</fuelIconPath>
+            </li>
+        </comps>
+        <building>
+            <ai_chillDestination>false</ai_chillDestination>
+            <allowAutoroof>false</allowAutoroof>
+            <turretTopDrawSize>3.05</turretTopDrawSize>
+            <turretTopOffset>(0, 0)</turretTopOffset>
+            <turretGunDef>PM_Gun_MarauderTurret</turretGunDef>
+            <turretBurstCooldownTime>4.6</turretBurstCooldownTime>
+        </building>
+        <researchPrerequisites>
+            <li>PM_MilitaryApplications</li>
+        </researchPrerequisites>
+        <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    </ThingDef>
+
+    <ThingDef ParentName="BaseWeaponTurret">
+        <defName>PM_Gun_MarauderTurret</defName>
+        <label>marauder cannon</label>
+        <description>A self-loading multi-barrel coaxial railgun platform designed to attach to a turret.</description>
+        <graphicData>
+            <texPath>ProjectManhattan/Building/Marauder/Marauder_Top</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+            <shaderType>CutoutComplex</shaderType>
+        </graphicData>
+        <statBases>
+            <AccuracyTouch>0.35</AccuracyTouch> 
+            <AccuracyShort>0.65</AccuracyShort>
+            <AccuracyMedium>0.80</AccuracyMedium>
+            <AccuracyLong>0.90</AccuracyLong>
+            <RangedWeapon_Cooldown>3.2</RangedWeapon_Cooldown>
+            <DeteriorationRate>0</DeteriorationRate>
+            <Mass>40</Mass>
+            <Flammability>0</Flammability>
+        </statBases>
+        <verbs>
+        <li>
+            <verbClass>Verb_Shoot</verbClass>
+            <defaultProjectile>PM_Bullet_DURound</defaultProjectile>
+            <warmupTime>0</warmupTime>
+            <minRange>9.9</minRange>
+            <range>47.9</range>
+            <burstShotCount>2</burstShotCount>
+            <soundCast>PM_MarauderPulse</soundCast>
+            <soundCastTail>PM_MarauderPulseTail</soundCastTail>
+            <muzzleFlashScale>22</muzzleFlashScale>
+            <consumeFuelPerShot>1</consumeFuelPerShot>
+            <forcedMissRadius>0.65</forcedMissRadius>
+            <ticksBetweenBurstShots>15</ticksBetweenBurstShots>
+            <ai_AvoidFriendlyFireRadius>2</ai_AvoidFriendlyFireRadius>
+        </li>
+        </verbs>
+    </ThingDef>
+
+</Defs>

@@ -1,2 +1,12 @@
+# Visual Studio / VS Code
+.vs/
+*.suo
 *.vsidx
-*.cache
+
+# Bases de données SQLite temporaires
+*.db
+*.db-shm
+*.db-wal
+
+# Fichiers spécifiques ou temporaires
+*.force

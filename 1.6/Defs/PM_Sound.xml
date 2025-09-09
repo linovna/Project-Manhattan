@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+    <SoundDef>
+        <defName>PM_MarauderPulse</defName>
+        <sustain>False</sustain>
+        <context>MapOnly</context>
+        <eventNames />
+        <priorityMode>PrioritizeNearest</priorityMode>
+        <sustainStartSound></sustainStartSound>
+        <sustainStopSound></sustainStopSound>
+        <subSounds>
+        <li>
+            <muteWhenPaused>True</muteWhenPaused>
+            <grains>
+            <li Class="AudioGrain_Clip">
+                <clipPath>Misc/PM_MarauderPulse</clipPath>
+            </li>
+            </grains>
+            <volumeRange>
+                <min>30</min>
+                <max>30</max>
+            </volumeRange>
+            <pitchRange>
+                <min>1</min>
+                <max>1</max>
+            </pitchRange>
+            <distRange>
+                <min>10</min>
+                <max>80</max>
+            </distRange>
+        </li>
+        </subSounds>
+    </SoundDef>
+
+    <SoundDef>
+        <defName>PM_MarauderPulseTail</defName>
+        <eventNames />
+        <maxVoices>1</maxVoices>
+        <maxSimultaneous>1</maxSimultaneous>
+        <subSounds>
+        <li>
+            <onCamera>True</onCamera>
+            <grains>
+            <li Class="AudioGrain_Clip">
+                <clipPath>Misc/PM_MarauderPulseTail</clipPath>
+            </li>
+            </grains>
+            <pitchRange>
+                <min>1</min>
+                <max>1.085</max>
+            </pitchRange>
+            <volumeRange>
+                <min>70</min>
+                <max>70</max>
+            </volumeRange>
+        </li>
+        </subSounds>
+    </SoundDef>
+
+</Defs>
