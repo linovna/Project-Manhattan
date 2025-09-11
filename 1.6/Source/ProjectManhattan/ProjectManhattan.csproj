@@ -37,8 +37,8 @@
     <Reference Include="Fortified">
       <HintPath>..\..\..\..\..\..\..\workshop\content\294100\3498575851\1.6\Assemblies\Fortified.dll</HintPath>
     </Reference>
-    <Reference Include="PipeSystem">
-      <HintPath>..\..\..\..\..\..\..\workshop\content\294100\2023507013\1.6\Assemblies\PipeSystem.dll</HintPath>
+    <Reference Include="Rimatomics">
+      <HintPath>..\..\..\..\..\..\..\workshop\content\294100\1127530465\1.6\Assemblies\Rimatomics.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core" />
@@ -48,24 +48,17 @@
     <Reference Include="System.Data" />
     <Reference Include="System.Net.Http" />
     <Reference Include="System.Xml" />
+    <Reference Include="TestMod">
+      <HintPath>..\..\..\..\..\..\..\workshop\content\294100\3117878272\1.6\Assemblies\TestMod.dll</HintPath>
+    </Reference>
     <Reference Include="UnityEngine.CoreModule">
       <HintPath>..\..\..\..\..\RimWorldWin64_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
     </Reference>
-    <Reference Include="VanillaPowerExpanded">
-      <HintPath>..\..\..\..\..\..\..\workshop\content\294100\2062943477\1.6\Assemblies\VanillaPowerExpanded.dll</HintPath>
-    </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="PM_ModExtension_AutoWorkTable.cs" />
-    <Compile Include="PM_Building_WorkTableAutonomous.cs" />
-    <Compile Include="PM_CompositeExplosion.cs" />
-    <Compile Include="PM_Projectile_ExplosiveByComps.cs" />
-    <Compile Include="PM_ModExtension_CompositeExplosion.cs" />
-    <Compile Include="PM_Condition.cs" />
-    <Compile Include="PM_ModExtension_ExpolsionWithConditions.cs" />
-    <Compile Include="PM_ FFF_Icons.cs" />
-    <Compile Include="PM_ModExtension_QualityChance.cs" />
-    <Compile Include="PM_WorkGiver_DoAutonomousBill.cs" />
+    <Compile Include="PM_HediffCompProperties_TargetedSeverityPerDay.cs" />
+    <Compile Include="PM_Hediff_FatalRad.cs" />
+    <Compile Include="PM_HediffComp_ChangeSeverity.cs" />
     <Compile Include="PM_CompRefuelableScaledConsumption.cs" />
     <Compile Include="PM_CompPowerPlantNuclear.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

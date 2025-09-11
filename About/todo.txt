@@ -183,3 +183,20 @@ tester le heat des calutron on dirait qu il y a rien
 VE framework dependency needed ??
 
 upscale tactical nuke texture
+
+
+duree hediff tablets
+
+tablets affect radiation sickness
+
+fatal radiation
+
+explosion hediffs
+
+tablets textures
+tabs recipe
+tabs tech
+
+rad fallout sky color, items degradation, plants killed, 
+
+changer desc nuke pour preciser la radiation dans un VERY LARGE radius if not under cover

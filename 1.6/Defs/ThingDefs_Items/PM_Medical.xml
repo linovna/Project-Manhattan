@@ -2,12 +2,13 @@
 <Defs>
 
   <ThingDef ParentName="MakeableDrugPillBase">
-    <defName>PotassiumIodide</defName>
-    <label>Potassium iodide</label>
-    <description>Tablets of potassium iodide are supplied for emergency purposes related to blockade of radioiodine uptake.</description>
+    <defName>PM_PotassiumIodide</defName>
+    <label>potassium iodide</label>
+    <description>Potassium iodide tablets, issued for emergency use during nuclear incidents. By saturating the thyroid with stable iodine, they help block the absorption of radioactive iodine, reducing the risk of long-term radiation damage.</description>
     <graphicData>
-      <texPath>Rimatomics/Things/Resources/iodine</texPath>
+      <texPath>ProjectManhattan/Things/PotassiumIodide</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
+      <drawSize>0.75</drawSize>
     </graphicData>
     <rotatable>false</rotatable>
     <statBases>
@@ -20,13 +21,13 @@
       <drugCategory>Medical</drugCategory>
       <outcomeDoers>
         <li Class="IngestionOutcomeDoer_GiveHediff">
-          <hediffDef>PotassiumIodide</hediffDef>
+          <hediffDef>PM_PotassiumIodide</hediffDef>
           <severity>1.0</severity>
         </li>
       </outcomeDoers>
     </ingestible>
     <recipeMaker>
-      <researchPrerequisite>PenoxycylineProduction</researchPrerequisite>
+      <researchPrerequisite>PM_RadiationTreatment</researchPrerequisite>
       <recipeUsers>
         <li>DrugLab</li>
       </recipeUsers>
@@ -46,30 +47,24 @@
   </ThingDef>
 
   <HediffDef>
-    <defName>PotassiumIodide</defName>
-    <description>Tablets of potassium iodide are supplied for emergency purposes related to blockade of radioiodine uptake.</description>
-    <hediffClass>HediffWithComps</hediffClass>
+    <defName>PM_PotassiumIodide</defName>
     <label>Potassium iodide</label>
+    <description>Potassium iodide tablets, issued for emergency use during nuclear incidents. By saturating the thyroid with stable iodine, they help block the absorption of radioactive iodine, reducing the risk of long-term radiation damage.</description>
+    <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(1,0,0.5)</defaultLabelColor>
     <scenarioCanAdd>true</scenarioCanAdd>
     <maxSeverity>1.0</maxSeverity>
     <isBad>false</isBad>
     <comps>
       <li Class="HediffCompProperties_SeverityPerDay">
-        <severityPerDay>-0.18</severityPerDay>
+        <severityPerDay>-0.25</severityPerDay>
       </li>
-      <li Class="HediffCompProperties_SeverityPerDay">
-        <compClass>Rimatomics.HediffComp_HealHediff</compClass>
-        <severityPerDay>-0.10</severityPerDay>
+      <li Class="ProjectManhattan.HediffCompProperties_TargetedSeverityPerDay">
+        <compClass>ProjectManhattan.HediffComp_ChangeSeverity</compClass>
+        <affectedHeddiff>PM_RadiationExposure</affectedHeddiff>
+        <severityPerDay>-1.00</severityPerDay> <!-- test value; was -0.10 -->
       </li>
     </comps>
-    <!--<stages>
-      <li>
-        <statOffsets>
-         <Radiation>-0.2</Radiation>
-       </statOffsets>
-     </li>
-   </stages>-->
  </HediffDef>
 
 </Defs>

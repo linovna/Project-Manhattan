@@ -103,7 +103,7 @@
                     <li>
                         <conditionDef>PM_NuclearFallout</conditionDef>
                         <percent>100</percent>
-                        <duration>80000~220000</duration> <!-- 1 day = 60 000 ticks -->
+                        <duration>120000~300000</duration> <!-- 2-5 days -->
                     </li>
                 </conditions>
             </li>
@@ -134,9 +134,24 @@
                         <radius>23</radius>
                         <damamgeDef>BombSuper</damamgeDef>
                         <amount>800</amount> <!-- damageAmount -->
-                        <preExplosionSpawnThingDef>Filth_Ash</preExplosionSpawnThingDef>
-                        <preExplosionSpawnChance>0.4</preExplosionSpawnChance>
-                        <preExplosionSpawnThingCount>1</preExplosionSpawnThingCount> <!-- each time the spawn chance is reached, x will be spawned -->
+                        <postExplosionSpawnThingDef>Filth_Ash</postExplosionSpawnThingDef>
+                        <postExplosionSpawnChance>0.4</postExplosionSpawnChance>
+                        <postExplosionSpawnThingCount>1</postExplosionSpawnThingCount> <!-- each time the spawn chance is reached, x will be spawned -->
+                    </li>
+                    <li>
+                        <countdown>2</countdown>
+                        <radius>45</radius>
+                        <damamgeDef>PM_FatalRadiationBurst</damamgeDef>
+                        <amount>3</amount> <!-- Affects severity, scales on distance to center-->
+                    </li>
+                    <li>
+                        <countdown>2</countdown>
+                        <radius>80</radius>
+                        <damamgeDef>PM_RadiationBurst</damamgeDef>
+                        <amount>10</amount> <!-- Affects severity, scales on distance to center-->
+                        <postExplosionSpawnThingDef>Filth_Ash</postExplosionSpawnThingDef>
+                        <postExplosionSpawnChance>0.1</postExplosionSpawnChance>
+                        <postExplosionSpawnThingCount>1</postExplosionSpawnThingCount>
                     </li>
                 </compositeExplosions>
             </li>
@@ -161,7 +176,7 @@
             <!-- Ash and crater -->
             <postExplosionSpawnSingleThingDef>PM_CraterHuge</postExplosionSpawnSingleThingDef>
             <postExplosionSpawnThingDef>Filth_Ash</postExplosionSpawnThingDef>
-            <postExplosionSpawnChance>0.5</postExplosionSpawnChance>
+            <postExplosionSpawnChance>0.40</postExplosionSpawnChance>
             <preExplosionSpawnThingCount>1</preExplosionSpawnThingCount>
         </projectile>
     </ThingDef>

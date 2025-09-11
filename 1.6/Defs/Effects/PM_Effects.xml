@@ -67,7 +67,7 @@
 		<graphicData>
 			<texPath>ProjectManhattan/Mote/RedGlow</texPath>
 			<shaderType>Transparent</shaderType>
-            <color>(255, 170, 170, 45)</color>
+            <color>(255, 170, 170, 50)</color>
 		</graphicData>
 		<thingClass>MoteThrownAttached</thingClass>
 		<altitudeLayer>Weather</altitudeLayer>
