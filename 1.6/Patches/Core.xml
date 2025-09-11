@@ -1,9 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Patch>
+
   <Operation Class="PatchOperationReplace">
     <xpath>/Defs/ThingDef[defName="Uranium"]/label</xpath>
     <value>
       <label>uranium ore</label>
     </value>
   </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/ThingDef[defName="Artillery_Mortar"]/building/defaultStorageSettings/filter/disallowedThingDefs</xpath>
+    <value>
+      <li>PM_Shell_TacticalNuke</li>
+    </value>
+  </Operation>
+
 </Patch>

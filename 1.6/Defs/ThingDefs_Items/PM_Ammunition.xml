@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+    <!-- ======== Depleted Uranium Round ======== -->
+    <ThingDef Name="PM_DURoundBase" ParentName="ResourceBase" Abstract="True">
+        <soundInteract>Metal_Drop</soundInteract>
+        <soundDrop>Standard_Drop</soundDrop>
+        <tickerType>Normal</tickerType>
+        <stackLimit>60</stackLimit>
+        <techLevel>Industrial</techLevel>
+        <tradeability>Sellable</tradeability>
+        <statBases>
+            <MaxHitPoints>50</MaxHitPoints>
+            <MarketValue>20</MarketValue>
+            <Mass>1.0</Mass>
+            <Flammability>1.0</Flammability>
+            <DeteriorationRate>1.5</DeteriorationRate>
+        </statBases>
+    </ThingDef>
+
+    <ThingDef ParentName="PM_DURoundBase">
+        <defName>PM_DURound</defName>
+        <label>depleted uranium round</label>
+        <description>Dense, armor-piercing ammunition made from depleted uranium. Extremely effective against hardened targets, but expensive to craft and heavy to transport.</description>
+        <graphicData>
+            <texPath>ProjectManhattan/Things/DURound</texPath>
+            <graphicClass>Graphic_StackCount</graphicClass>
+        </graphicData>
+        <projectileWhenLoaded>PM_Bullet_DURound</projectileWhenLoaded>
+    </ThingDef>
+
+    <ThingDef ParentName="BaseBullet">
+        <defName>PM_Bullet_DURound</defName>
+        <label>depleted uranium round</label>
+        <graphicData>
+            <texPath>ProjectManhattan/Projectile/DURound</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+        </graphicData>
+        <thingClass>Projectile_Explosive</thingClass>
+        <projectile>
+            <damageDef>Bomb</damageDef>
+            <damageAmountBase>40</damageAmountBase>
+            <stoppingPower>0.8</stoppingPower>
+            <armorPenetrationBase>1.0</armorPenetrationBase>
+            <speed>120</speed>
+            <explosionRadius>1.9</explosionRadius>
+            <explosionChanceToStartFire>0.1</explosionChanceToStartFire>
+        </projectile>
+    </ThingDef>
+
+    <!-- ======== Rudimentary Tactical Nuke ======== -->
+    <ThingDef ParentName="MakeableShellBase">
+        <defName>PM_Shell_TacticalNuke</defName>
+        <label>tactical nuclear warhead</label>
+        <description>A rudimentary nuclear warhead designed for use in artillery. While not as powerful as its high-yield counterparts, it is still capable of causing massive destruction.</description>
+        <graphicData>
+            <texPath>ProjectManhattan/Things/TacticalNuke</texPath>
+            <graphicClass>Graphic_StackCount</graphicClass>
+        </graphicData>
+        <tradeability>Sellable</tradeability>
+        <statBases>
+            <MarketValue>4000</MarketValue>
+        </statBases>
+        <thingSetMakerTags>
+            <li>RewardStandardCore</li>
+        </thingSetMakerTags>
+        <comps>
+            <li Class="CompProperties_Explosive">
+                <explosiveRadius>26</explosiveRadius>
+                <explosiveDamageType>BombSuper</explosiveDamageType>
+                <explosiveExpandPerStackcount>0.4</explosiveExpandPerStackcount>
+                <startWickHitPointsPercent>0.4</startWickHitPointsPercent> <!-- 0.7 for most shells -->
+                <chanceToStartFire>0.22</chanceToStartFire>
+                <damageFalloff>true</damageFalloff>
+                <explosionEffect>GiantExplosion</explosionEffect>
+                <explosionSound>Explosion_GiantBomb</explosionSound>
+                <wickTicks>60~120</wickTicks>
+                <preExplosionSpawnSingleThingDef>PM_CraterHuge</preExplosionSpawnSingleThingDef>
+                <postExplosionSpawnThingDef>Filth_Ash</postExplosionSpawnThingDef>
+                <postExplosionSpawnChance>0.25</postExplosionSpawnChance>
+            </li>
+        </comps>
+        <costList>
+            <Plasteel>25</Plasteel>
+            <PM_MilitaryUranium>1</PM_MilitaryUranium>
+            <ComponentIndustrial>2</ComponentIndustrial>
+        </costList>
+        <projectileWhenLoaded>PM_Bullet_TacticalNuke</projectileWhenLoaded>
+    </ThingDef>
+
+    <ThingDef ParentName="BaseBullet">
+        <defName>PM_Bullet_TacticalNuke</defName>
+        <label>tactical nuclear warhead</label>
+        <thingClass>Fortified.Projectile_ExplosiveByComps</thingClass>
+        <graphicData>
+            <texPath>ProjectManhattan/Projectile/TacticalNuke</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+            <shaderType>TransparentPostLight</shaderType>
+        </graphicData>
+        <modExtensions>
+            <li Class="Fortified.ModExtension_ExpolsionWithConditions">
+                <conditions>
+                    <li>
+                        <conditionDef>PM_NuclearFallout</conditionDef>
+                        <percent>100</percent>
+                        <duration>80000~220000</duration> <!-- 1 day = 60 000 ticks -->
+                    </li>
+                </conditions>
+            </li>
+            <li Class="Fortified.ModExtension_CompositeExplosion">
+                <compositeExplosions>
+                    <!-- Not visible because of the flash, and radius is fixed
+                    <li>
+                        <countdown>1</countdown>
+                        <radius>4.9</radius>
+                        <damamgeDef>Vaporize</damamgeDef>
+                    </li>-->
+                    <li>
+                        <countdown>1</countdown>
+                        <radius>45</radius>
+                        <damamgeDef>Stun</damamgeDef>
+                        <amount>50</amount>
+                        <chanceToStartFire>0.6</chanceToStartFire>
+                    </li>
+                    <li>
+                        <countdown>2</countdown>
+                        <radius>67</radius>
+                        <damamgeDef>Stun</damamgeDef>
+                        <amount>15</amount>
+                        <chanceToStartFire>0.2</chanceToStartFire>
+                    </li>
+                    <li>
+                        <countdown>2</countdown>
+                        <radius>23</radius>
+                        <damamgeDef>BombSuper</damamgeDef>
+                        <amount>800</amount> <!-- damageAmount -->
+                        <preExplosionSpawnThingDef>Filth_Ash</preExplosionSpawnThingDef>
+                        <preExplosionSpawnChance>0.4</preExplosionSpawnChance>
+                        <preExplosionSpawnThingCount>1</preExplosionSpawnThingCount> <!-- each time the spawn chance is reached, x will be spawned -->
+                    </li>
+                </compositeExplosions>
+            </li>
+        </modExtensions>
+        <projectile>
+            <!-- Damage -->
+            <damageDef>Bomb</damageDef>
+            <damageAmountBase>75</damageAmountBase>
+            <stoppingPower>1.5</stoppingPower>
+            <!--<armorPenetrationBase>1.3</armorPenetrationBase>-->
+            <explosionRadius>33</explosionRadius>
+            <explosionDelay>3</explosionDelay> <!-- should be greater than </countdown> -->
+            <!-- Misc -->
+            <explosionEffect>PM_NukeExplosion</explosionEffect>
+            <flyOverhead>true</flyOverhead>
+            <speed>41</speed>
+            <!-- Sound -->
+            <soundHitThickRoof>Artillery_HitThickRoof</soundHitThickRoof>
+            <soundExplode>Explosion_GiantBomb</soundExplode>
+            <soundImpactAnticipate>MortarRound_PreImpact</soundImpactAnticipate>
+            <soundAmbient>MortarRound_Ambient</soundAmbient>
+            <!-- Ash and crater -->
+            <postExplosionSpawnSingleThingDef>PM_CraterHuge</postExplosionSpawnSingleThingDef>
+            <postExplosionSpawnThingDef>Filth_Ash</postExplosionSpawnThingDef>
+            <postExplosionSpawnChance>0.5</postExplosionSpawnChance>
+            <preExplosionSpawnThingCount>1</preExplosionSpawnThingCount>
+        </projectile>
+    </ThingDef>
+
+</Defs>

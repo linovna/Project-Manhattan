@@ -180,6 +180,6 @@ add max temperature aux RTG ?
 
 tester le heat des calutron on dirait qu il y a rien
 
-sounddefs et fortified dependency
+VE framework dependency needed ??
 
 upscale tactical nuke texture

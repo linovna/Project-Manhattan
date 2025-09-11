@@ -34,6 +34,9 @@
     <Reference Include="Assembly-CSharp">
       <HintPath>..\..\..\..\..\RimWorldWin64_Data\Managed\Assembly-CSharp.dll</HintPath>
     </Reference>
+    <Reference Include="Fortified">
+      <HintPath>..\..\..\..\..\..\..\workshop\content\294100\3498575851\1.6\Assemblies\Fortified.dll</HintPath>
+    </Reference>
     <Reference Include="PipeSystem">
       <HintPath>..\..\..\..\..\..\..\workshop\content\294100\2023507013\1.6\Assemblies\PipeSystem.dll</HintPath>
     </Reference>
@@ -53,7 +56,17 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="PM_CompRefuelableNuclear.cs" />
+    <Compile Include="PM_ModExtension_AutoWorkTable.cs" />
+    <Compile Include="PM_Building_WorkTableAutonomous.cs" />
+    <Compile Include="PM_CompositeExplosion.cs" />
+    <Compile Include="PM_Projectile_ExplosiveByComps.cs" />
+    <Compile Include="PM_ModExtension_CompositeExplosion.cs" />
+    <Compile Include="PM_Condition.cs" />
+    <Compile Include="PM_ModExtension_ExpolsionWithConditions.cs" />
+    <Compile Include="PM_ FFF_Icons.cs" />
+    <Compile Include="PM_ModExtension_QualityChance.cs" />
+    <Compile Include="PM_WorkGiver_DoAutonomousBill.cs" />
+    <Compile Include="PM_CompRefuelableScaledConsumption.cs" />
     <Compile Include="PM_CompPowerPlantNuclear.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
