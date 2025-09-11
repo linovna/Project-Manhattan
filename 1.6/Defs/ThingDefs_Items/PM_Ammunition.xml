@@ -48,8 +48,8 @@
         </projectile>
     </ThingDef>
 
-    <!-- ======== Rudimentary Tactical Nuke ======== -->
-    <ThingDef ParentName="MakeableShellBase">
+    <!-- ======== Tactical Nuclear Warhead ======== -->
+    <ThingDef ParentName="ShellBase">
         <defName>PM_Shell_TacticalNuke</defName>
         <label>tactical nuclear warhead</label>
         <description>A rudimentary nuclear warhead designed for use in artillery. While not as powerful as its high-yield counterparts, it is still capable of causing massive destruction.</description>
@@ -80,11 +80,6 @@
                 <postExplosionSpawnChance>0.25</postExplosionSpawnChance>
             </li>
         </comps>
-        <costList>
-            <Plasteel>25</Plasteel>
-            <PM_MilitaryUranium>1</PM_MilitaryUranium>
-            <ComponentIndustrial>2</ComponentIndustrial>
-        </costList>
         <projectileWhenLoaded>PM_Bullet_TacticalNuke</projectileWhenLoaded>
     </ThingDef>
 

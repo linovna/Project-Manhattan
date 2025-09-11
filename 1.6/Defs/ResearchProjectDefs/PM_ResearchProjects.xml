@@ -5,7 +5,7 @@
     <defName>PM_NuclearResearch</defName>
     <label>Nuclear</label>
     <generalTitle>Atomic energy research projects</generalTitle>
-    <generalDescription>A research branch focused on the nuclear fuel cycle — from ore refinement and enrichment to power generation. Provides reliable energy sources but requires careful handling of radioactive materials.</generalDescription>
+    <generalDescription>A research branch focused on the nuclear fuel cycle — from ore refinement and enrichment to power generation and weaponization. Provides reliable energy sources but requires careful handling of radioactive materials and extremely skilled personnel.</generalDescription>
   </ResearchTabDef>
 
   <ResearchProjectDef>
@@ -41,7 +41,8 @@
   <ResearchProjectDef>
     <defName>PM_UraniumEnrichment</defName>
     <label>uranium enrichment</label>
-    <description>Mastery of isotope separation with rudimentary mass spectrometers, enabling the production of enriched uranium suitable for reactors. Energy-hungry, but essential for nuclear fuel.</description>
+    <description>Mastery of isotope separation with rudimentary mass spectrometers, enabling the production of enriched uranium suitable for reactors. Energy-hungry, but essential for nuclear fuel.
+      \nRequires very skilled personnel.</description>
     <baseCost>3000</baseCost>
     <techLevel>Industrial</techLevel>
     <tab>PM_NuclearResearch</tab>
@@ -116,8 +117,8 @@
     <prerequisites>
       <li>PM_UraniumEnrichment</li>
     </prerequisites>
-    <researchViewX>4.0</researchViewX>
-    <researchViewY>2.0</researchViewY>
+    <researchViewX>3.0</researchViewX>
+    <researchViewY>4.0</researchViewY>
     <requiredResearchFacilities>
       <li>MultiAnalyzer</li>
     </requiredResearchFacilities>

@@ -200,3 +200,11 @@ tabs tech
 rad fallout sky color, items degradation, plants killed, 
 
 changer desc nuke pour preciser la radiation dans un VERY LARGE radius if not under cover
+
+update desc du rtg prq il est radioactif (uncomplete containment)
+
+check parmi toutes les table ou se fait la nuke
+
+ajouter painkillers
+
+fallout et rtg radioactifs

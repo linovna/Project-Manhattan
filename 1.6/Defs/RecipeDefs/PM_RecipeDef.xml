@@ -113,7 +113,7 @@
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
     <effectWorking>Cook</effectWorking>
     <soundWorking>Recipe_Machining</soundWorking>
-    <workAmount>360000</workAmount>
+    <workAmount>480000</workAmount> <!-- 8 days -->
     <recipeUsers>
       <li>PM_Calutron</li>
     </recipeUsers>
@@ -124,17 +124,68 @@
             <li>PM_EnrichedUranium</li>
           </thingDefs>
         </filter>
-        <count>4</count>
+        <count>5</count>
       </li>
     </ingredients>
     <products>
-      <PM_EnrichedUranium>1</PM_EnrichedUranium>
+      <PM_MilitaryUranium>1</PM_MilitaryUranium>
     </products>
     <skillRequirements>
       <Intellectual>12</Intellectual>
     </skillRequirements>
     <workSkill>Intellectual</workSkill>
-    <researchPrerequisite>PM_UraniumEnrichment</researchPrerequisite>
+    <researchPrerequisite>PM_MilitaryApplications</researchPrerequisite>
+  </RecipeDef>
+
+  <!-- ======== Tactical Nuclear Warhead ======== -->
+  <RecipeDef>
+    <defName>PM_Make_TacticalNuke</defName>
+    <label>make tactical nuclear warhead</label>
+    <description>Assemble a tactical nuclear warhead using military-grade uranium. This process requires a competent engineer and strict safety protocols to prevent catastrophic accidents.</description>
+    <jobString>assembling a nuclear warhead</jobString>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_Machining</soundWorking>
+    <workAmount>6400</workAmount>
+    <recipeUsers>
+      <li>FabricationBench</li>
+    </recipeUsers>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Plasteel</li>
+          </thingDefs>
+        </filter>
+        <count>25</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentIndustrial</li>
+          </thingDefs>
+        </filter>
+        <count>2</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>PM_MilitaryUranium</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <products>
+      <PM_Shell_TacticalNuke>1</PM_Shell_TacticalNuke>
+    </products>
+    <skillRequirements>
+        <Crafting>7</Crafting>
+        <Intellectual>7</Intellectual>
+    </skillRequirements>
+    <workSkill>Crafting</workSkill>
+    <displayPriority>100</displayPriority>
+    <researchPrerequisite>PM_MilitaryApplications</researchPrerequisite>
   </RecipeDef>
 
   <!-- ======== Depleted Uranium Round ======== -->

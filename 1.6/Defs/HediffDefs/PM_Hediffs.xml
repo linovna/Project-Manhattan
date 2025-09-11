@@ -4,7 +4,7 @@
     <HediffDef>
         <defName>PM_FatalRadiationExposure</defName>
         <label>Fatal Radiation Exposure</label>
-        <description>Fatal Radiation Exposure</description> <!-- TODO descr -->
+        <description>Fatal Radiation Exposure</description> <!-- TODO descr nothing can save you, iodine useless-->
         <minSeverity>0</minSeverity>
         <maxSeverity>10</maxSeverity> <!-- Choose 10 as max because the DamageWorker_Extinguish (used in PM_RadiationBurst) doesn't accept values under 1 for severity. -->
         <lethalSeverity>10</lethalSeverity>
@@ -15,8 +15,8 @@
             <li Class="HediffCompProperties_Immunizable">
                 <immunityPerDayNotSick>0</immunityPerDayNotSick>
                 <immunityPerDaySick>0</immunityPerDaySick>
-                <severityPerDayNotImmune>0.4</severityPerDayNotImmune> <!-- devrait avancer moins vite TODO -->
-                <severityPerDayImmune>0.4</severityPerDayImmune>
+                <severityPerDayNotImmune>2.4</severityPerDayNotImmune> <!-- devrait avancer moins vite TODO -->
+                <severityPerDayImmune>2.4</severityPerDayImmune>
             </li>
         </comps>
         <stages>
@@ -31,7 +31,7 @@
                     <offset>-0.25</offset>
                 </li>
                 <li>
-                    <capacity>Manipulation</capacity>
+                    <capacity>BloodFiltration</capacity>
                     <offset>-0.25</offset>
                 </li>
                 </capMods>
@@ -47,7 +47,7 @@
                     <offset>-0.4</offset>
                 </li>
                 <li>
-                    <capacity>Manipulation</capacity>
+                    <capacity>BloodFiltration</capacity>
                     <offset>-0.4</offset>
                 </li>
                 </capMods>
@@ -63,7 +63,7 @@
                     <offset>-0.6</offset>
                 </li>
                 <li>
-                    <capacity>Manipulation</capacity>
+                    <capacity>BloodFiltration</capacity>
                     <offset>-0.6</offset>
                 </li>
                 <li>
@@ -96,100 +96,130 @@
         <makesSickThought>true</makesSickThought>
         <comps>
             <li Class="HediffCompProperties_Immunizable">
-                <severityPerDayNotImmune>0.8</severityPerDayNotImmune> <!-- todo value, check autres maladies -->
+                <severityPerDayNotImmune>0.25</severityPerDayNotImmune> <!-- 40 days to go from 0 to 10 severity if untreated -->
             </li>
         </comps>
         <stages>
-        <li>
-            <label>initial-hidden</label>
-            <becomeVisible>false</becomeVisible>
-        </li>
 
-        <li>
-            <becomeVisible>false</becomeVisible>
-            <label>initial</label>
-            <minSeverity>0.4</minSeverity>
-            <hediffGivers>
-                <li Class="HediffGiver_Random">
-                    <hediff>Carcinoma</hediff>
-                    <mtbDays>5120</mtbDays>
-                    <canAffectAnyLivePart>true</canAffectAnyLivePart>
-                </li>
-            </hediffGivers>
-        </li>
+            <li>
+                <becomeVisible>false</becomeVisible>
+                <label>initial</label>
+                <minSeverity>0.4</minSeverity>
+                <hediffGivers>
+                    <li Class="HediffGiver_Random">
+                        <hediff>Carcinoma</hediff>
+                        <mtbDays>5120</mtbDays>
+                        <canAffectAnyLivePart>true</canAffectAnyLivePart>
+                    </li>
+                </hediffGivers>
+            </li>
 
-        <li>
-            <becomeVisible>true</becomeVisible>
-            <label>minor</label>
-            <minSeverity>2</minSeverity>
-            <hediffGivers>
-                <li Class="HediffGiver_Random">
-                    <hediff>Carcinoma</hediff>
-                    <mtbDays>1280</mtbDays>
-                    <canAffectAnyLivePart>true</canAffectAnyLivePart>
-                </li>
-            </hediffGivers>
-        </li>
+            <li>
+                <becomeVisible>true</becomeVisible>
+                <label>minor</label>
+                <minSeverity>2</minSeverity>
+                <hediffGivers>
+                    <li Class="HediffGiver_Random">
+                        <hediff>Carcinoma</hediff>
+                        <mtbDays>1280</mtbDays>
+                        <canAffectAnyLivePart>true</canAffectAnyLivePart>
+                    </li>
+                </hediffGivers>
+            </li>
 
-        <li>
-            <becomeVisible>true</becomeVisible>
-            <label>moderate</label>
-            <minSeverity>4</minSeverity>
-            <hediffGivers>
-                <li Class="HediffGiver_Random">
-                    <hediff>Dementia</hediff>
-                    <mtbDays>146</mtbDays>
-                    <partsToAffect>
-                        <li>Brain</li>
-                    </partsToAffect>
+            <li>
+                <becomeVisible>true</becomeVisible>
+                <label>moderate</label>
+                <minSeverity>4</minSeverity>
+                <capMods>
+                <li>
+                    <capacity>Consciousness</capacity>
+                    <offset>-0.05</offset>
                 </li>
-                <li Class="HediffGiver_Random">
-                    <hediff>Carcinoma</hediff>
-                    <mtbDays>320</mtbDays>
-                    <canAffectAnyLivePart>true</canAffectAnyLivePart>
+                <li>
+                    <capacity>BloodFiltration</capacity>
+                    <offset>-0.05</offset>
                 </li>
-            </hediffGivers>
-        </li>
+                </capMods>
+                <hediffGivers>
+                    <li Class="HediffGiver_Random">
+                        <hediff>Dementia</hediff>
+                        <mtbDays>146</mtbDays>
+                        <partsToAffect>
+                            <li>Brain</li>
+                        </partsToAffect>
+                    </li>
+                    <li Class="HediffGiver_Random">
+                        <hediff>Carcinoma</hediff>
+                        <mtbDays>320</mtbDays>
+                        <canAffectAnyLivePart>true</canAffectAnyLivePart>
+                    </li>
+                </hediffGivers>
+            </li>
 
-        <li>
-            <becomeVisible>true</becomeVisible>
-            <label>serious</label>
-            <minSeverity>6</minSeverity>
-            <hediffGivers>
-                <li Class="HediffGiver_Random">
-                    <hediff>Dementia</hediff>
-                    <mtbDays>37</mtbDays>
-                    <partsToAffect>
-                        <li>Brain</li>
-                    </partsToAffect>
+            <li>
+                <becomeVisible>true</becomeVisible>
+                <label>serious</label>
+                <minSeverity>6</minSeverity>
+                <painOffset>0.1</painOffset>
+                <vomitMtbDays>1</vomitMtbDays>
+                <capMods>
+                <li>
+                    <capacity>Consciousness</capacity>
+                    <offset>-0.1</offset>
                 </li>
-                <li Class="HediffGiver_Random">
-                    <hediff>Carcinoma</hediff>
-                    <mtbDays>80</mtbDays>
-                    <canAffectAnyLivePart>true</canAffectAnyLivePart>
+                <li>
+                    <capacity>BloodFiltration</capacity>
+                    <offset>-0.1</offset>
                 </li>
-            </hediffGivers>
-        </li>
+                </capMods>
+                <hediffGivers>
+                    <li Class="HediffGiver_Random">
+                        <hediff>Dementia</hediff>
+                        <mtbDays>37</mtbDays>
+                        <partsToAffect>
+                            <li>Brain</li>
+                        </partsToAffect>
+                    </li>
+                    <li Class="HediffGiver_Random">
+                        <hediff>Carcinoma</hediff>
+                        <mtbDays>80</mtbDays>
+                        <canAffectAnyLivePart>true</canAffectAnyLivePart>
+                    </li>
+                </hediffGivers>
+            </li>
 
-        <li>
-            <label>extreme</label>
-            <minSeverity>8</minSeverity>
-            <becomeVisible>true</becomeVisible>
-            <hediffGivers>
-                <li Class="HediffGiver_Random">
-                    <hediff>Dementia</hediff>
-                    <mtbDays>13</mtbDays>
-                    <partsToAffect>
-                        <li>Brain</li>
-                    </partsToAffect>
+            <li>
+                <label>extreme</label>
+                <minSeverity>8</minSeverity>
+                <becomeVisible>true</becomeVisible>
+                <painOffset>0.3</painOffset>
+                <vomitMtbDays>0.4</vomitMtbDays>
+                <capMods>
+                <li>
+                    <capacity>Consciousness</capacity>
+                    <offset>-0.2</offset>
                 </li>
-                <li Class="HediffGiver_Random">
-                    <hediff>Carcinoma</hediff>
-                    <mtbDays>20</mtbDays>
-                    <canAffectAnyLivePart>true</canAffectAnyLivePart>
+                <li>
+                    <capacity>BloodFiltration</capacity>
+                    <offset>-0.2</offset>
                 </li>
-            </hediffGivers>
-        </li>
+                </capMods>
+                <hediffGivers>
+                    <li Class="HediffGiver_Random">
+                        <hediff>Dementia</hediff>
+                        <mtbDays>13</mtbDays>
+                        <partsToAffect>
+                            <li>Brain</li>
+                        </partsToAffect>
+                    </li>
+                    <li Class="HediffGiver_Random">
+                        <hediff>Carcinoma</hediff>
+                        <mtbDays>20</mtbDays>
+                        <canAffectAnyLivePart>true</canAffectAnyLivePart>
+                    </li>
+                </hediffGivers>
+            </li>
         </stages>
   </HediffDef>
 

@@ -54,6 +54,13 @@
         <MeleeWeapon_CooldownMultiplier>1.2</MeleeWeapon_CooldownMultiplier>
       </statFactors>
     </stuffProps>
+    <modExtensions>
+      <li Class="VEF.Things.StuffExtension">	
+        <structureGenerationCommonalityFactor>0.1</structureGenerationCommonalityFactor>
+        <weaponGenerationCommonalityFactor>0.2</weaponGenerationCommonalityFactor>
+        <apparelGenerationCommonalityFactor>0.2</apparelGenerationCommonalityFactor>
+      </li>
+    </modExtensions>
     <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
   </ThingDef>
 
@@ -98,7 +105,7 @@
     <useHitPoints>false</useHitPoints>
     <statBases>
       <MarketValue>1000</MarketValue>
-      <Mass>0.5</Mass>
+      <Mass>2.5</Mass>
       <Flammability>0.0</Flammability>
     </statBases>
     <intricate>true</intricate>

@@ -62,7 +62,7 @@
       <li Class="ProjectManhattan.HediffCompProperties_TargetedSeverityPerDay">
         <compClass>ProjectManhattan.HediffComp_ChangeSeverity</compClass>
         <affectedHeddiff>PM_RadiationExposure</affectedHeddiff>
-        <severityPerDay>-1.00</severityPerDay> <!-- test value; was -0.10 -->
+        <severityPerDay>-0.60</severityPerDay>
       </li>
     </comps>
  </HediffDef>

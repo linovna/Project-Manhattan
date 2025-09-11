@@ -192,7 +192,7 @@
 		</comps>
 		<modExtensions>
 			<li Class="Fortified.ModExtension_AutoWorkTable">
-				<workAmountPerStage>20000</workAmountPerStage> <!-- Each recipe's work amount will be split into as many stages as needed depending on the work amount per stage -->
+				<workAmountPerStage>30000</workAmountPerStage> <!-- Each recipe's work amount will be split into as many stages as needed depending on the work amount per stage -->
 				<skills>
 					<li>
 						<key>Crafting</key>

@@ -60,7 +60,19 @@
 				<basePowerConsumption>-500</basePowerConsumption>
 				<transmitsPower>true</transmitsPower>
 			</li>
+			<li Class="VEF.Buildings.CompProperties_CustomCauseHediff_AoE">
+                  <hediff>PM_RadiationExposure</hediff>
+				  <range>10</range>
+				  <startingSeverity>0</startingSeverity>
+                  <!-- If range is default (0) or negative, the range is infinite (unless limited by same room). -->
+                  <checkInterval>300</checkInterval>
+                  <hediffDuration>305</hediffDuration> <!-- todo -->
+				  <allowMechanoids>false</allowMechanoids>
+         	</li>
 		</comps>
+		<placeWorkers>
+			<li>VEF.Buildings.PlaceWorker_CompCustomCauseHediff_AoE</li>
+		</placeWorkers>
 		<thingSetMakerTags>
 			<li>RewardStandardHighFreq</li>
 		</thingSetMakerTags>
