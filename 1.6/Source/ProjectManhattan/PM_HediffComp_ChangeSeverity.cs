@@ -1,5 +1,6 @@
 ﻿using Rimatomics;
 using RimWorld;
+using System.Collections.Generic;
 using System.Text;
 using UnityEngine;
 using Verse;
@@ -15,24 +16,21 @@ namespace ProjectManhattan
             base.CompPostTick(ref severityAdjustment);
             if (base.Pawn.IsHashIntervalTick(200))
             {
-                float num = SeverityChangePerDay();
-                num *= 0.0033333333f;
-                var targetHediff = base.Pawn.health.hediffSet.GetFirstHediffOfDef(AffectedHediff());
-                if (targetHediff != null)
+                foreach (var hediffEntry in AffectedHediffs())
                 {
-                    targetHediff.Severity += num;
+                    float num = hediffEntry.severityPerDay * 0.0033333333f;
+                    var targetHediff = base.Pawn.health.hediffSet.GetFirstHediffOfDef(hediffEntry.hediffDef);
+                    if (targetHediff != null)
+                    {
+                        targetHediff.Severity += num;
+                    }
                 }
             }
         }
 
-        protected virtual float SeverityChangePerDay()
+        protected virtual List<HediffSeverityEntry> AffectedHediffs()
         {
-            return Props.severityPerDay;
-        }
-
-        protected virtual HediffDef AffectedHediff()
-        {
-            return Props.affectedHeddiff;
+            return Props.affectedHediffs;
         }
 
         public override string CompDebugString()
@@ -41,9 +39,11 @@ namespace ProjectManhattan
             stringBuilder.Append(base.CompDebugString());
             if (!base.Pawn.Dead)
             {
-                stringBuilder.AppendLine("targeted hediff severity/day: " + SeverityChangePerDay().ToString("F3"));
+                foreach (var entry in AffectedHediffs())
+                {
+                    stringBuilder.AppendLine($"targeted hediff {entry.hediffDef?.defName} severity/day: {entry.severityPerDay:F3}");
+                }
             }
-
             return stringBuilder.ToString().TrimEndNewlines();
         }
     }

@@ -208,3 +208,23 @@ check parmi toutes les table ou se fait la nuke
 ajouter painkillers
 
 fallout et rtg radioactifs
+check text color
+
+
+tester le mod sans biotech (j ai enlevé une condition pr biotech dans HediffComp_ImmunizableRadiationFallout)
+
+test si un mec avec toxResist = 1 attrape le hediff, que ce soit buildup ou sickness
+
+radiation fallout killing plant will lag the game --> delete feature
+
+afficher le time to end sur iodine (avec le comp)
+
+changer l aoe pour qu elle augmenter la severité
+
+changer description du buildup pour dire qu'il se traite tout seul avec iodine
+
+crafter avec AOE radio et long time to deconstruct, et desscription
+
+changer desc de nuke pour incorporer les effets de fallout et grand rayon de rad
+
+incident de manipulation de l uranium si il y en a dans la colonie

@@ -56,15 +56,37 @@
     <maxSeverity>1.0</maxSeverity>
     <isBad>false</isBad>
     <comps>
-      <li Class="HediffCompProperties_SeverityPerDay">
+      <li Class="HediffCompProperties_SeverityPerDay"> <!-- todo changer en countdown voir VFE fresh air -->
         <severityPerDay>-0.25</severityPerDay>
       </li>
       <li Class="ProjectManhattan.HediffCompProperties_TargetedSeverityPerDay">
         <compClass>ProjectManhattan.HediffComp_ChangeSeverity</compClass>
-        <affectedHeddiff>PM_RadiationExposure</affectedHeddiff>
-        <severityPerDay>-0.60</severityPerDay>
+        <affectedHediffs>
+          <li>
+            <hediffDef>PM_RadiationExposure</hediffDef>
+            <severityPerDay>-0.6</severityPerDay>
+          </li>
+          <li>
+            <hediffDef>PM_RadiationBuildup</hediffDef>
+            <severityPerDay>-0.6</severityPerDay>
+          </li>
+        </affectedHediffs>
       </li>
     </comps>
  </HediffDef>
+
+ <!-- <WorkGiverDef> todo administer potassium iodide
+    <defName>FeedHemogen</defName>
+    <label>administer hemogen</label>
+    <giverClass>Workgiver_AdministerHemogen</giverClass>
+    <workType>Doctor</workType>
+    <verb>administer hemogen to</verb>
+    <gerund>administering hemogen to</gerund>
+    <priorityInType>65</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <prioritizeSustains>true</prioritizeSustains>
+  </WorkGiverDef> -->
 
 </Defs>

@@ -137,13 +137,13 @@
                         <countdown>2</countdown>
                         <radius>45</radius>
                         <damamgeDef>PM_FatalRadiationBurst</damamgeDef>
-                        <amount>3</amount> <!-- Affects severity, scales on distance to center-->
+                        <amount>3</amount> <!-- Affects severity, scales on distance to center -->
                     </li>
                     <li>
                         <countdown>2</countdown>
                         <radius>80</radius>
                         <damamgeDef>PM_RadiationBurst</damamgeDef>
-                        <amount>10</amount> <!-- Affects severity, scales on distance to center-->
+                        <amount>10</amount> <!-- Affects severity, scales on distance to center -->
                         <postExplosionSpawnThingDef>Filth_Ash</postExplosionSpawnThingDef>
                         <postExplosionSpawnChance>0.1</postExplosionSpawnChance>
                         <postExplosionSpawnThingCount>1</postExplosionSpawnThingCount>
