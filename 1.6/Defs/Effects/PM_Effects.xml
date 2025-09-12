@@ -15,25 +15,25 @@
     </ThingDef>
 
     <ThingDef ParentName="PM_CraterHuge">
-        <defName>PM_CraterHuge</defName>
+        <defName>PM_RadioactiveCraterHuge</defName>
         <label>radioactive crater</label>
-        <description>A large pit created by a nuclear bomb. It is dangerous to approach due to radioactive emissions.</description>
+        <description>A nuclear blast has left a deep crater, the soil faintly irradiated. Pawns who come within a few dozen meters may suffer from radiation sickness.</description>
         <building>
             <uninstallWork>88000</uninstallWork> <!-- TODO combien ??? -->
         </building>
         <comps>
-			<li Class="VEF.Buildings.CompProperties_CustomCauseHediff_AoE"> <!-- TODO a tester -->
-                  <hediff>PM_RadiationExposure</hediff>
-				  <sameRoomOnly>true</sameRoomOnly>
-				  <worksInside>true</worksInside>
-				  <worksOutside>true</worksOutside>
-				  <range>33</range>
-				  <startingSeverity>0.1</startingSeverity>
-				  <checkInterval>7500</checkInterval> <!-- 3h : very high check interval meaning you could pass completely unnoticed, or be instantly affected if unlucky -->
-                  <hediffDuration>-1</hediffDuration>  <!-- Hediff will not be removed after a given amount of time  -->
-				  <allowMechanoids>false</allowMechanoids>
-         	</li>
-		</comps>
+		        <li Class="VEF.Buildings.CompProperties_CustomCauseHediff_AoE"> <!-- TODO a tester -->
+                <hediff>PM_RadiationExposure</hediff>
+				        <sameRoomOnly>true</sameRoomOnly>
+				        <worksInside>true</worksInside>
+				        <worksOutside>true</worksOutside>
+				        <range>33</range>
+				        <startingSeverity>0.1</startingSeverity>
+				        <checkInterval>7500</checkInterval>  <!-- 3h : very high check interval meaning you could pass by completely uninjured, or be instantly affected if unlucky -->
+                <hediffDuration>-1</hediffDuration>  <!-- Hediff will not be removed after a given amount of time  -->
+				        <allowMechanoids>false</allowMechanoids>
+         	  </li>
+		    </comps>
     </ThingDef>
 
     <ThingDef ParentName="MoteBase">
