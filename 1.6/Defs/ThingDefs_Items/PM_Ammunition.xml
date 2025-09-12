@@ -169,7 +169,7 @@
             <soundImpactAnticipate>MortarRound_PreImpact</soundImpactAnticipate>
             <soundAmbient>MortarRound_Ambient</soundAmbient>
             <!-- Ash and crater -->
-            <postExplosionSpawnSingleThingDef>PM_CraterHuge</postExplosionSpawnSingleThingDef>
+            <postExplosionSpawnSingleThingDef>PM_RadioactiveCraterHuge</postExplosionSpawnSingleThingDef>
             <postExplosionSpawnThingDef>Filth_Ash</postExplosionSpawnThingDef>
             <postExplosionSpawnChance>0.40</postExplosionSpawnChance>
             <preExplosionSpawnThingCount>1</preExplosionSpawnThingCount>
