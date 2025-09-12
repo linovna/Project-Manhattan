@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+    <TaleDef>
+        <defName>PM_RadiationBuildupRevealed</defName>
+        <label>radiation buildup revealed</label>
+        <taleClass>Tale_SinglePawnAndDef</taleClass>
+        <defSymbol>ILLNESS</defSymbol>
+        <type>Volatile</type>
+        <baseInterest>4</baseInterest>
+        <rulePack>
+            <rulesStrings>
+                <li>tale_noun->[PAWN_nameDef]'s body accumulating radioactive particles</li>
+                <li>tale_noun->[PAWN_nameDef] suffering from ionizing radiation exposure</li>
+                <li>image->[PAWN_nameFull] staggering through a contaminated field [circumstance_group]</li>
+                <li>image->[PAWN_nameFull] lying on the ground, weakened by radiation [circumstance_group]</li>
+                <li>image->[PAWN_nameFull] lying in bed, affected by radioactive buildup [circumstance_group]</li>
+                <li>image->[PAWN_nameFull] crouching next to a fire, seeking warmth from radiation chills [circumstance_group]</li>
+                <li>image->[PAWN_nameFull] trying to light a fire, hands trembling from radiation sickness [circumstance_group]</li>
+                <li>image->[PAWN_nameFull] mindlessly removing [PAWN_possessive] clothes, confused by radiation effects [circumstance_group]</li>
+                <li>circumstance_phrase->and sweating from radiation fever</li>
+                <li>circumstance_phrase->and shivering from radiation chills</li>
+                <li>circumstance_phrase->while both sweating and shivering due to radioactive exposure</li>
+                <li>circumstance_phrase->with cracked, irradiated lips</li>
+                <li>circumstance_phrase->while vomiting from radiation sickness</li>
+                <li>circumstance_phrase->with a visible radiation rash</li>
+                <li>desc_sentence->[Quantity_adjphrase] mutated [Animal] corpses surround the area.</li>
+                <li>desc_sentence->[PAWN_nameDef]'s clothes are deteriorating from radiation.</li>
+                <li>desc_sentence->The sky is a sickly radioactive [Color].</li>
+                <li>desc_sentence->[Quantity_adjphrase] mutated [Color] [TerrainFeature]s surround the scene.</li>
+                <li>desc_sentence->The scene takes place inside a twisted, irradiated [TreeType] forest.</li>
+                <li>desc_sentence->[Quantity_adjphrase] dying, mutated [Animal]s lay on the ground.</li>
+            </rulesStrings>
+        </rulePack>
+    </TaleDef>
+
+</Defs>

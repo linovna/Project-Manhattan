@@ -68,7 +68,7 @@
           </li>
           <li>
             <hediffDef>PM_RadiationBuildup</hediffDef>
-            <severityPerDay>-0.6</severityPerDay>
+            <severityPerDay>-0.035</severityPerDay>
           </li>
         </affectedHediffs>
       </li>

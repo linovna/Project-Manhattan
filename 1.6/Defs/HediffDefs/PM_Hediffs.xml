@@ -95,7 +95,7 @@
             \nEarly stages may be barely noticeable, but if left untreated, the accumulated particles can cause severe complications.  
             \nOver time, radiation sickness may trigger malignant tumors, progressive organ failure, or cognitive decline.  
             \nSerious contamination can hinder ability to perform daily tasks and cause chronic pain, while extreme cases may even result in complete loss of consciousness.
-            \nWhile not lethal in itself, worst cases will lead to deadly complications. High toxic resistance will improve resistance to radiation.</description>
+            \nWhile not lethal in itself, worst cases will lead to deadly complications. High toxic resistance and potassium iodide tablets will improve resistance to radiation.</description>
         <minSeverity>0</minSeverity>
         <maxSeverity>10</maxSeverity> <!-- 10 max because the DamageWorker_Extinguish (used in PM_RadiationBurst) doesn't accept values under 1 for severity. -->
         <hediffClass>HediffWithComps</hediffClass>
@@ -238,7 +238,11 @@
                 <capMods>
                 <li>
                     <capacity>Consciousness</capacity>
-                    <setMax>0.25</setMax>
+                    <setMax>0.10</setMax>
+                </li>
+                <li>
+                    <capacity>Consciousness</capacity>
+                    <offset>-0.3</offset>
                 </li>
                 </capMods>
                 <hediffGivers>
@@ -263,30 +267,38 @@
         <defName>PM_RadiationBuildup</defName>
         <label>radiation buildup</label>
         <description>Exposure to ionizing radiation from radioactive fallout has damaged cellular DNA and disrupted normal cell function.
-            \nEarly stages may be barely noticeable, but if left untreated, the accumulated damage can cause severe complications.
+            \nEarly stages may be barely noticeable, but if exposition is prolonged, the accumulated damage can cause severe complications.
             \nRadiation buildup may trigger malignant tumors, progressive organ failure, and cognitive decline while serious contamination can result in complete loss of consciousness shortly followed by death.
-            \nHigh toxic resistance will improve resistance to radiation.</description>
+            \nThe effects gradually fade once exposure ends, and potassium iodide tablets or high toxic resistance provide additional protection against radiation.</description>
         <minSeverity>0</minSeverity>
         <maxSeverity>1</maxSeverity> <!-- Hard coded severityOffset by radiationFallout game condition. -->
         <lethalSeverity>1</lethalSeverity>
         <hediffClass>HediffWithComps</hediffClass>
         <defaultLabelColor>(0.7, 1.0, 0.7)</defaultLabelColor>
         <makesSickThought>true</makesSickThought>
+        <taleOnVisible>PM_RadiationBuildupRevealed</taleOnVisible>
         <comps>
             <li Class="HediffCompProperties_Immunizable">
-                <compClass>ProjectManhattan.HediffComp_ImmunizableRadiation</compClass> <!-- Severity change will be influenced by toxic resistance, and will be stopped if the pawn is under a roof -->
-                <severityPerDayNotImmune>-0.06</severityPerDayNotImmune>                 <!-- 40 days to go from 0 to 10 severity if untreated -->
+                <compClass>ProjectManhattan.HediffComp_ImmunizableRadiationFallout</compClass> <!-- Severity change will be influenced by toxic resistance, and will be stopped if the pawn is under a roof -->
+                <severityPerDayNotImmune>-0.06</severityPerDayNotImmune>
+            </li>
+            <li Class="HediffCompProperties_SurgeryInspectable">
+                <surgicalDetectionDesc>{PAWN_nameDef} is showing early signs of radiation buildup. Keep {PAWN_objective} away from nuclear fallout.</surgicalDetectionDesc>
             </li>
         </comps>
         <stages>
-
+            <!-- Reduced mtbDays compared to radiation sickness because it tends to naturally regress -->
+             <li>
+                <label>initial</label>
+                <becomeVisible>false</becomeVisible>
+            </li>
             <li>
                 <label>initial</label>
-                <minSeverity>0.02</minSeverity>
+                <minSeverity>0.04</minSeverity>
                 <hediffGivers>
                     <li Class="HediffGiver_Random">
                         <hediff>Carcinoma</hediff>
-                        <mtbDays>5120</mtbDays>
+                        <mtbDays>380</mtbDays>
                         <canAffectAnyLivePart>true</canAffectAnyLivePart>
                     </li>
                 </hediffGivers>
@@ -295,10 +307,17 @@
             <li>
                 <label>minor</label>
                 <minSeverity>0.2</minSeverity>
+                <vomitMtbDays>5</vomitMtbDays>
+                <capMods>
+                <li>
+                    <capacity>Consciousness</capacity>
+                    <offset>-0.05</offset>
+                </li>
+                </capMods>
                 <hediffGivers>
                     <li Class="HediffGiver_Random">
                         <hediff>Carcinoma</hediff>
-                        <mtbDays>1280</mtbDays>
+                        <mtbDays>140</mtbDays>
                         <canAffectAnyLivePart>true</canAffectAnyLivePart>
                     </li>
                 </hediffGivers>
@@ -307,27 +326,29 @@
             <li>
                 <label>moderate</label>
                 <minSeverity>0.4</minSeverity>
+                <painOffset>0.1</painOffset>
+                <vomitMtbDays>2</vomitMtbDays>
                 <capMods>
                 <li>
                     <capacity>Consciousness</capacity>
-                    <offset>-0.05</offset>
+                    <offset>-0.08</offset>
                 </li>
                 <li>
                     <capacity>Manipulation</capacity>
-                    <offset>-0.05</offset>
+                    <offset>-0.08</offset>
                 </li>
                 </capMods>
                 <hediffGivers>
                     <li Class="HediffGiver_Random">
                         <hediff>Dementia</hediff>
-                        <mtbDays>420</mtbDays>
+                        <mtbDays>120</mtbDays>
                         <partsToAffect>
                             <li>Brain</li>
                         </partsToAffect>
                     </li>
                     <li Class="HediffGiver_Random">
                         <hediff>Carcinoma</hediff>
-                        <mtbDays>246</mtbDays>
+                        <mtbDays>60</mtbDays>
                         <canAffectAnyLivePart>true</canAffectAnyLivePart>
                     </li>
                 </hediffGivers>
@@ -336,29 +357,29 @@
             <li>
                 <label>serious</label>
                 <minSeverity>0.6</minSeverity>
-                <painOffset>0.1</painOffset>
-                <vomitMtbDays>1</vomitMtbDays>
+                <painOffset>0.3</painOffset>
+                <vomitMtbDays>0.4</vomitMtbDays>
                 <capMods>
                 <li>
                     <capacity>Consciousness</capacity>
-                    <offset>-0.12</offset>
+                    <offset>-0.15</offset>
                 </li>
                 <li>
                     <capacity>Manipulation</capacity>
-                    <offset>-0.12</offset>
+                    <offset>-0.15</offset>
                 </li>
                 </capMods>
                 <hediffGivers>
                     <li Class="HediffGiver_Random">
                         <hediff>Dementia</hediff>
-                        <mtbDays>80</mtbDays>
+                        <mtbDays>36</mtbDays>
                         <partsToAffect>
                             <li>Brain</li>
                         </partsToAffect>
                     </li>
                     <li Class="HediffGiver_Random">
                         <hediff>Carcinoma</hediff>
-                        <mtbDays>37</mtbDays>
+                        <mtbDays>18</mtbDays>
                         <canAffectAnyLivePart>true</canAffectAnyLivePart>
                     </li>
                 </hediffGivers>
@@ -367,30 +388,29 @@
             <li>
                 <label>extreme</label>
                 <minSeverity>0.8</minSeverity>
-                <becomeVisible>true</becomeVisible>
-                <painOffset>0.3</painOffset>
-                <vomitMtbDays>0.4</vomitMtbDays>
+                <painOffset>0.4</painOffset>
+                <vomitMtbDays>0.1</vomitMtbDays>
                 <capMods>
                 <li>
                     <capacity>Consciousness</capacity>
-                    <offset>-0.3</offset>
+                    <setMax>0.6</setMax>
                 </li>
                 <li>
-                    <capacity>Manipulation</capacity>
+                    <capacity>Consciousness</capacity>
                     <offset>-0.3</offset>
                 </li>
                 </capMods>
                 <hediffGivers>
                     <li Class="HediffGiver_Random">
                         <hediff>Dementia</hediff>
-                        <mtbDays>20</mtbDays>
+                        <mtbDays>10</mtbDays>
                         <partsToAffect>
                             <li>Brain</li>
                         </partsToAffect>
                     </li>
                     <li Class="HediffGiver_Random">
                         <hediff>Carcinoma</hediff>
-                        <mtbDays>13</mtbDays>
+                        <mtbDays>5</mtbDays>
                         <canAffectAnyLivePart>true</canAffectAnyLivePart>
                     </li>
                 </hediffGivers>
@@ -399,30 +419,34 @@
             <li>
                 <label>life threatening</label>
                 <minSeverity>0.9</minSeverity>
-                <becomeVisible>true</becomeVisible>
                 <painOffset>0.4</painOffset>
-                <vomitMtbDays>0.2</vomitMtbDays>
+                <vomitMtbDays>0.1</vomitMtbDays>
                 <capMods>
                 <li>
                     <capacity>Consciousness</capacity>
-                    <setMax>0.25</setMax>
+                    <setMax>0.10</setMax>
+                </li>
+                <li>
+                    <capacity>Consciousness</capacity>
+                    <offset>-0.3</offset>
                 </li>
                 </capMods>
                 <hediffGivers>
                     <li Class="HediffGiver_Random">
                         <hediff>Dementia</hediff>
-                        <mtbDays>12</mtbDays>
+                        <mtbDays>4</mtbDays>
                         <partsToAffect>
                             <li>Brain</li>
                         </partsToAffect>
                     </li>
                     <li Class="HediffGiver_Random">
                         <hediff>Carcinoma</hediff>
-                        <mtbDays>6.8</mtbDays>
+                        <mtbDays>2</mtbDays>
                         <canAffectAnyLivePart>true</canAffectAnyLivePart>
                     </li>
                 </hediffGivers>
             </li>
+
         </stages>
     </HediffDef>
 

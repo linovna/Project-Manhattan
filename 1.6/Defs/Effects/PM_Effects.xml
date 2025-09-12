@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Defs>
 
-    <ThingDef ParentName="CraterBase">
+    <ThingDef Name="PM_CraterHuge" ParentName="CraterBase">
         <defName>PM_CraterHuge</defName>
+        <description>A large pit formed by a powerful impact or explosion.</description>
         <size>(7, 7)</size>
         <graphicData>
             <texPath>Things/Building/Crater/5x5</texPath>
@@ -11,6 +12,28 @@
         <building>
             <uninstallWork>14000</uninstallWork>
         </building>
+    </ThingDef>
+
+    <ThingDef ParentName="PM_CraterHuge">
+        <defName>PM_CraterHuge</defName>
+        <label>radioactive crater</label>
+        <description>A large pit created by a nuclear bomb. It is dangerous to approach due to radioactive emissions.</description>
+        <building>
+            <uninstallWork>88000</uninstallWork> <!-- TODO combien ??? -->
+        </building>
+        <comps>
+			<li Class="VEF.Buildings.CompProperties_CustomCauseHediff_AoE"> <!-- TODO a tester -->
+                  <hediff>PM_RadiationExposure</hediff>
+				  <sameRoomOnly>true</sameRoomOnly>
+				  <worksInside>true</worksInside>
+				  <worksOutside>true</worksOutside>
+				  <range>33</range>
+				  <startingSeverity>0.1</startingSeverity>
+				  <checkInterval>7500</checkInterval> <!-- 3h : very high check interval meaning you could pass completely unnoticed, or be instantly affected if unlucky -->
+                  <hediffDuration>-1</hediffDuration>  <!-- Hediff will not be removed after a given amount of time  -->
+				  <allowMechanoids>false</allowMechanoids>
+         	</li>
+		</comps>
     </ThingDef>
 
     <ThingDef ParentName="MoteBase">
@@ -89,7 +112,7 @@
             </li>
             <li>
                 <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-                <moteDef>PM_Mote_NukeCloud</moteDef>
+                <moteDef>PM_Mote_NukeCloud</moteDef> <!-- has a hard coded flash effect -->
                 <scale>40~40</scale>
             </li>
             <li>

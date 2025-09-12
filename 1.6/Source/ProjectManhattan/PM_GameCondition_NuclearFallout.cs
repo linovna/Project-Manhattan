@@ -1,12 +1,11 @@
 ﻿using RimWorld;
 using System.Collections.Generic;
 using UnityEngine;
-using VEF.OptionalFeatures;
 using Verse;
 
 namespace ProjectManhattan
 {
-    public class GameCondition_NuclearFallout : GameCondition
+    public class GameCondition_RadioactiveFallout : GameCondition
     {
         private const float MaxSkyLerpFactor = 0.5f;
 
@@ -19,13 +18,9 @@ namespace ProjectManhattan
             new WeatherOverlay_Fallout()
         };
 
-        private const float PlantKillChance = 0.0065f;
-
-        private const float CorpseRotProgressAdd = 3000f;
-
         public override int TransitionTicks => 5000;
 
-        private static HediffDef PM_RadiationBuildup;
+        HediffDef radiationBuildupHediff = DefDatabase<HediffDef>.GetNamed("PM_RadiationBuildup");
 
         public override void GameConditionTick()
         {
@@ -70,41 +65,7 @@ namespace ProjectManhattan
                 {
                     float num = Mathf.Lerp(0.85f, 1.15f, Rand.ValueSeeded(pawn.thingIDNumber ^ 0x46EDC5D));
                     sevOffset *= num;
-                    HealthUtility.AdjustSeverity(pawn, PM_RadiationBuildup, num);
-                }
-            }
-        }
-
-        public override void DoCellSteadyEffects(IntVec3 c, Map map)
-        {
-            if (c.Roofed(map))
-            {
-                return;
-            }
-
-            List<Thing> thingList = c.GetThingList(map);
-            for (int i = 0; i < thingList.Count; i++)
-            {
-                Thing thing = thingList[i];
-                if (thing is Plant)
-                {
-                    if (thing.def.plant.dieFromToxicFallout && Rand.Value < 0.0065f)
-                    {
-                        if (thing is Plant plant && plant.IsCrop && MessagesRepeatAvoider.MessageShowAllowed("MessagePlantDiedOfPoison-" + thing.def.defName, 240f))
-                        {
-                            Messages.Message("MessagePlantDiedOfPoison".Translate(plant.GetCustomLabelNoCount(includeHp: false)), new TargetInfo(plant.Position, map), MessageTypeDefOf.NegativeEvent);
-                        }
-
-                        thing.Kill();
-                    }
-                }
-                else if (thing.def.category == ThingCategory.Item)
-                {
-                    CompRottable compRottable = thing.TryGetComp<CompRottable>();
-                    if (compRottable != null && (int)compRottable.Stage < 2)
-                    {
-                        compRottable.RotProgress += 3000f;
-                    }
+                    HealthUtility.AdjustSeverity(pawn, radiationBuildupHediff, sevOffset);
                 }
             }
         }

@@ -228,3 +228,34 @@ crafter avec AOE radio et long time to deconstruct, et desscription
 changer desc de nuke pour incorporer les effets de fallout et grand rayon de rad
 
 incident de manipulation de l uranium si il y en a dans la colonie
+  terminer la creation de l incient contamination radioactive que j'avais commencé avec la class PM_RadioactiveIncidentUtility
+
+PM_Mote_NukeCloud hard coded a recuperer 
+
+ajouter plus de tales pour les évenements et notifications comme : contracted radiation sickness, radiation buildup, nuke created a radioactive cloud -> fallout ...
+Actuellement je crois que les tales ne fonctionnent pas
+
+creer un incident radioactive fallout 
+<IncidentDef>
+    <defName>ToxicFallout</defName>
+    <label>toxic fallout</label>
+    <category>Misc</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>IncidentWorker_MakeGameCondition</workerClass>
+    <gameCondition>ToxicFallout</gameCondition>
+    <letterLabel>Toxic fallout</letterLabel>
+    <letterDef>ThreatSmall</letterDef>
+    <baseChance>0.12</baseChance>
+    <earliestDay>60</earliestDay>
+    <minRefireDays>90</minRefireDays>
+    <disabledWhen>
+      <extremeWeatherIncidentsDisabled>true</extremeWeatherIncidentsDisabled>
+    </disabledWhen>
+    <durationDays>2.5~10.5</durationDays>
+    <tale>ToxicFallout</tale>
+  </IncidentDef>
+
+
+retirer mechanique de radiation du RTG ?? peut etre pas ouf

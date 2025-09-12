@@ -96,7 +96,7 @@
             <li Class="Fortified.ModExtension_ExpolsionWithConditions">
                 <conditions>
                     <li>
-                        <conditionDef>PM_NuclearFallout</conditionDef>
+                        <conditionDef>PM_RadioactiveFallout</conditionDef>
                         <percent>100</percent>
                         <duration>120000~300000</duration> <!-- 2-5 days -->
                     </li>
