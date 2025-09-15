@@ -20,7 +20,7 @@
 		</li>
 	</modDependencies>
 	<packageId>seromas.ProjectManhattan</packageId>
-	<modVersion>1.6.5</modVersion>
+	<modVersion>1.6.7</modVersion>
 	<description>Adds nuclear energy to Rimworld.
 	</description>
 	<loadAfter>

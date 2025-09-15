@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Defs>
-
+    
+    <!-- ======== Huge Crater ======== -->
     <ThingDef Name="PM_CraterHuge" ParentName="CraterBase">
         <defName>PM_CraterHuge</defName>
         <description>A large pit formed by a powerful impact or explosion.</description>
@@ -21,24 +22,23 @@
         <building>
             <uninstallWork>21000</uninstallWork> <!-- a bit more than 8h at x1 speed -->
         </building>
+        <tickerType>Normal</tickerType> <!-- essential for CompProperties_Radioactive to function -->
         <comps>
-            <li Class="VEF.Buildings.CompProperties_CustomCauseHediff_AoE">
-                <hediff>PM_RadiationExposure</hediff>
-                <sameRoomOnly>true</sameRoomOnly>
-                <worksInside>true</worksInside>
-                <worksOutside>true</worksOutside>
+            <li Class="ProjectManhattan.CompProperties_CompCauseHediffSeverity_AoE">
+                <hediff>PM_RadiationBuildup</hediff>
+                <checkInterval>2000</checkInterval>  <!-- almost an hour, high check interval meaning you could pass by completely uninjured, or be instantly affected if unlucky -->
+                <severityStart>0.05</severityStart>
+                <severityIncrement>0.05</severityIncrement>
                 <range>27</range>
-                <startingSeverity>0.1</startingSeverity>
-                <checkInterval>7500</checkInterval>  <!-- 3h : very high check interval meaning you could pass by completely uninjured, or be instantly affected if unlucky -->
-                <hediffDuration>-1</hediffDuration>  <!-- Hediff will not be removed after a given amount of time  -->
-                <allowMechanoids>false</allowMechanoids>
             </li>
 		</comps>
 		<placeWorkers>
-			<li>VEF.Buildings.PlaceWorker_CompCustomCauseHediff_AoE</li>
+			<li>ProjectManhattan.PlaceWorker_CompCauseHediffSeverity_AoE</li>
 		</placeWorkers>
+        <drawPlaceWorkersWhileSelected>true</drawPlaceWorkersWhileSelected>
     </ThingDef>
 
+    <!-- ======== Motes ======== -->
     <ThingDef ParentName="MoteBase">
         <defName>PM_Mote_NukeShockwave</defName>
         <graphicData>
@@ -105,6 +105,7 @@
 		</mote>
 	</ThingDef>
 
+    <!-- ======== Effects ======== -->
     <EffecterDef>
         <defName>PM_NukeExplosion</defName>
         <children>

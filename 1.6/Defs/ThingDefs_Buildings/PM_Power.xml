@@ -62,21 +62,18 @@
 				<basePowerConsumption>-600</basePowerConsumption>
 				<transmitsPower>true</transmitsPower>
 			</li>
-			<li Class="VEF.Buildings.CompProperties_CustomCauseHediff_AoE">
-                  <hediff>PM_RadiationExposure</hediff>
-				  <sameRoomOnly>true</sameRoomOnly>
-				  <worksInside>true</worksInside>
-				  <worksOutside>true</worksOutside>
-				  <range>7</range>
-				  <startingSeverity>0.1</startingSeverity>
-				  <checkInterval>7500</checkInterval> <!-- 3h : very high check interval meaning you could pass completely unnoticed, or be instantly affected if unlucky -->
-                  <hediffDuration>-1</hediffDuration>  <!-- Hediff will not be removed after a given amount of time  -->
-				  <allowMechanoids>false</allowMechanoids>
-         	</li>
+			<li Class="ProjectManhattan.CompProperties_CompCauseHediffSeverity_AoE">
+                <hediff>PM_RadiationBuildup</hediff>
+                <checkInterval>500</checkInterval>
+                <severityStart>0.05</severityStart>
+                <severityIncrement>0.05</severityIncrement>
+                <range>27</range>
+            </li>
 		</comps>
 		<placeWorkers>
-			<li>VEF.Buildings.PlaceWorker_CompCustomCauseHediff_AoE</li>
+			<li>ProjectManhattan.PlaceWorker_CompCauseHediffSeverity_AoE</li>
 		</placeWorkers>
+        <drawPlaceWorkersWhileSelected>true</drawPlaceWorkersWhileSelected>
 		<thingSetMakerTags>
 			<li>RewardStandardHighFreq</li>
 		</thingSetMakerTags>
