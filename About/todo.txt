@@ -242,6 +242,5 @@ retirer mechanique de radiation du RTG ?? peut etre pas ouf
 
 mettre VS en anglais
 
-check lettres
-test le crater radioactif
-tester causeHediffAoe pour uranium
+a quoi sert MaintainSustainer? et faire en sorte de supporter CompTickRare et Long
+ajouter des mecaniques/habits de protection des radiations de manière a pouvoir manipuler les substances dangereuses

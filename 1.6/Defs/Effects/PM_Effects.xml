@@ -22,11 +22,11 @@
         <building>
             <uninstallWork>21000</uninstallWork> <!-- a bit more than 8h at x1 speed -->
         </building>
-        <tickerType>Normal</tickerType> <!-- essential for CompProperties_Radioactive to function -->
+        <tickerType>Rare</tickerType> <!-- essential for CompProperties_Radioactive to function ; 1 rare tick = 250 ticks -->
         <comps>
             <li Class="ProjectManhattan.CompProperties_CompCauseHediffSeverity_AoE">
                 <hediff>PM_RadiationBuildup</hediff>
-                <checkInterval>2000</checkInterval>  <!-- almost an hour, high check interval meaning you could pass by completely uninjured, or be instantly affected if unlucky -->
+                <checkInterval>8</checkInterval>  <!-- almost an hour, high check interval meaning you could pass by completely uninjured, or be instantly affected if unlucky -->
                 <severityStart>0.05</severityStart>
                 <severityIncrement>0.05</severityIncrement>
                 <range>27</range>

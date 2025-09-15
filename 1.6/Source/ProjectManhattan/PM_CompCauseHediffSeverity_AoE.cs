@@ -154,23 +154,23 @@ namespace ProjectManhattan
                 if (!parent.SpawnedOrAnyParentSpawned)
                     return;
 
-                foreach (Pawn item in parent.MapHeld.mapPawns.AllPawnsSpawned)
+                foreach (Pawn pawn in parent.MapHeld.mapPawns.AllPawnsSpawned)
                 {
                     try
                     {
-                        if (IsPawnAffected(item))
+                        if (IsPawnAffected(pawn))
                         {
-                            GiveOrUpdateHediff(item);
+                            GiveOrUpdateHediff(pawn);
                         }
 
-                        if (item.carryTracker.CarriedThing is Pawn target && IsPawnAffected(target))
+                        if (pawn.carryTracker.CarriedThing is Pawn target && IsPawnAffected(target))
                         {
                             GiveOrUpdateHediff(target);
                         }
                     }
                     catch (System.Exception ex)
                     {
-                        Log.Error($"[CompRadioactive] Error processing pawn {item?.LabelShort ?? "null"} : {ex}");
+                        Log.Error($"[CompRadioactive] Error processing pawn {pawn?.LabelShort ?? "null"} : {ex}");
                     }
                 }
                 tempWorkingRoom = null;
