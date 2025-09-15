@@ -98,7 +98,7 @@
                     <li>
                         <conditionDef>PM_RadioactiveFallout</conditionDef>
                         <percent>100</percent>
-                        <duration>120000~300000</duration> <!-- 2-5 days -->
+                        <duration>150000~600000</duration> <!-- 2.5-10 days -->
                     </li>
                 </conditions>
             </li>

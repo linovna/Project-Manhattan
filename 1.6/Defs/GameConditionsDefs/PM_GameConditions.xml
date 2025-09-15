@@ -6,10 +6,10 @@
         <defName>PM_RadioactiveFallout</defName>
         <conditionClass>ProjectManhattan.GameCondition_RadioactiveFallout</conditionClass> <!-- TODO: Radiation hediff -->
         <label>radioactive fallout</label>
-        <description>A cloud of radioactive particles is drifting across the region. Any creature not sheltered will be exposed to ionizing radiation, while exposed items and structures will degrade over time.</description>
-        <descriptionFuture>A wave of radioactive fallout will descend upon [map_definite] for [gameConditionDuration_duration], irradiating outdoor life and damaging unprotected resources.</descriptionFuture>
+        <description>A cloud of radioactive particles is drifting across the region. Any creature not sheltered will be exposed to ionizing radiation.</description>
+        <descriptionFuture>A wave of radioactive fallout will descend upon [map_definite] for [gameConditionDuration_duration], irradiating all outdoor life.</descriptionFuture>
         <endMessage>The radioactive cloud has dispersed, leaving behind a scarred land.</endMessage>
-        <letterText>A radioactive fallout cloud is spreading over this area.\n\nAnyone or any animal not under solid cover will be slowly irradiated by the dust falling from the sky.\n\nPlants will wither, animals will die, and even structures may suffer corrosion.\n\nThis disaster may last from a few days up to an entire quadrum.</letterText>
+        <letterText>A radioactive fallout cloud is spreading over this area.\n\nAnyone or any animal not under solid cover will be slowly irradiated by the dust falling from the sky.\n\nThis disaster may last from a few days up to an entire quadrum.</letterText>
         <letterDef>NegativeEvent</letterDef>
         <canBePermanent>false</canBePermanent>
     </GameConditionDef>

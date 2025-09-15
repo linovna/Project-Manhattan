@@ -19,21 +19,24 @@
         <label>radioactive crater</label>
         <description>A nuclear blast has left a deep crater, the soil faintly irradiated. Pawns who come within a few dozen meters may suffer from radiation sickness.</description>
         <building>
-            <uninstallWork>88000</uninstallWork> <!-- TODO combien ??? -->
+            <uninstallWork>21000</uninstallWork> <!-- a bit more than 8h at x1 speed -->
         </building>
         <comps>
-		        <li Class="VEF.Buildings.CompProperties_CustomCauseHediff_AoE"> <!-- TODO a tester -->
+            <li Class="VEF.Buildings.CompProperties_CustomCauseHediff_AoE">
                 <hediff>PM_RadiationExposure</hediff>
-				        <sameRoomOnly>true</sameRoomOnly>
-				        <worksInside>true</worksInside>
-				        <worksOutside>true</worksOutside>
-				        <range>33</range>
-				        <startingSeverity>0.1</startingSeverity>
-				        <checkInterval>7500</checkInterval>  <!-- 3h : very high check interval meaning you could pass by completely uninjured, or be instantly affected if unlucky -->
+                <sameRoomOnly>true</sameRoomOnly>
+                <worksInside>true</worksInside>
+                <worksOutside>true</worksOutside>
+                <range>27</range>
+                <startingSeverity>0.1</startingSeverity>
+                <checkInterval>7500</checkInterval>  <!-- 3h : very high check interval meaning you could pass by completely uninjured, or be instantly affected if unlucky -->
                 <hediffDuration>-1</hediffDuration>  <!-- Hediff will not be removed after a given amount of time  -->
-				        <allowMechanoids>false</allowMechanoids>
-         	  </li>
-		    </comps>
+                <allowMechanoids>false</allowMechanoids>
+            </li>
+		</comps>
+		<placeWorkers>
+			<li>VEF.Buildings.PlaceWorker_CompCustomCauseHediff_AoE</li>
+		</placeWorkers>
     </ThingDef>
 
     <ThingDef ParentName="MoteBase">

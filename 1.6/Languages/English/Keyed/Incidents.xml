@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  
+  <PM_LetterLabelRadioactiveIncident>Radioactive leak: {0}</PM_LetterLabelRadioactiveIncident>
+  <PM_RadioactiveIncident_One>A brief containment irregularity has been recorded at one of your nuclear facilities.
+During the event, {0} was exposed to a concerning dose of ionizing radiation.
+
+The exposure is not immediately dangerous, yet it may worsen gradually if left unchecked.
+Providing potassium iodide tablets is recommended.
+
+All systems now report normal operation.</PM_RadioactiveIncident_One>
+  <PM_RadioactiveIncident_Two>Due to a mishandling during routine operations, a small amount of radioactive material was released and {0} was briefly exposed and to a concerning amount of ionizing radiation.
+
+The exposure is not immediately life-threatening, but if left untreated it may worsen over time.
+Potassium iodide tablets are advised to limit further complications. 
+
+Fortunately, no lasting damage has been detected.</PM_RadioactiveIncident_Two>
+
+</LanguageData>

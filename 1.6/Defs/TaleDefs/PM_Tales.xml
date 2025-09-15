@@ -3,7 +3,7 @@
 
     <TaleDef>
         <defName>PM_RadiationBuildupRevealed</defName>
-        <label>radiation buildup revealed</label>
+        <label>radiation buildup</label>
         <taleClass>Tale_SinglePawnAndDef</taleClass>
         <defSymbol>ILLNESS</defSymbol>
         <type>Volatile</type>
@@ -14,9 +14,9 @@
                 <li>tale_noun->[PAWN_nameDef] suffering from ionizing radiation exposure</li>
                 <li>image->[PAWN_nameFull] staggering through a contaminated field [circumstance_group]</li>
                 <li>image->[PAWN_nameFull] lying on the ground, weakened by radiation [circumstance_group]</li>
-                <li>image->[PAWN_nameFull] lying in bed, affected by radioactive buildup [circumstance_group]</li>
-                <li>image->[PAWN_nameFull] crouching next to a fire, seeking warmth from radiation chills [circumstance_group]</li>
-                <li>image->[PAWN_nameFull] trying to light a fire, hands trembling from radiation sickness [circumstance_group]</li>
+                <li>image->[PAWN_nameFull] lying in bed, affected by radiation exposure [circumstance_group]</li>
+                <li>image->[PAWN_nameFull] crouching next to a fire [circumstance_group]</li>
+                <li>image->[PAWN_nameFull] trying to light a fire, hands trembling from irradiation [circumstance_group]</li>
                 <li>image->[PAWN_nameFull] mindlessly removing [PAWN_possessive] clothes, confused by radiation effects [circumstance_group]</li>
                 <li>circumstance_phrase->and sweating from radiation fever</li>
                 <li>circumstance_phrase->and shivering from radiation chills</li>
@@ -26,12 +26,74 @@
                 <li>circumstance_phrase->with a visible radiation rash</li>
                 <li>desc_sentence->[Quantity_adjphrase] mutated [Animal] corpses surround the area.</li>
                 <li>desc_sentence->[PAWN_nameDef]'s clothes are deteriorating from radiation.</li>
-                <li>desc_sentence->The sky is a sickly radioactive [Color].</li>
+                <li>desc_sentence->The sky is a murky [Color].</li>
                 <li>desc_sentence->[Quantity_adjphrase] mutated [Color] [TerrainFeature]s surround the scene.</li>
                 <li>desc_sentence->The scene takes place inside a twisted, irradiated [TreeType] forest.</li>
                 <li>desc_sentence->[Quantity_adjphrase] dying, mutated [Animal]s lay on the ground.</li>
             </rulesStrings>
         </rulePack>
     </TaleDef>
+
+    <TaleDef>
+        <defName>PM_RadiationBuildup</defName>
+        <label>radiation buildup</label>
+        <taleClass>Tale_SinglePawn</taleClass>
+        <type>Volatile</type>
+        <baseInterest>4</baseInterest>
+        <rulePack>
+            <rulesStrings>
+                <li>tale_noun->[PAWN_nameDef]'s body accumulating radioactive particles</li>
+                <li>tale_noun->[PAWN_nameDef] suffering from ionizing radiation exposure</li>
+                <li>image->[PAWN_nameFull] staggering through a contaminated field [circumstance_group]</li>
+                <li>image->[PAWN_nameFull] lying on the ground, weakened by radiation [circumstance_group]</li>
+                <li>image->[PAWN_nameFull] lying in bed, affected by radiation exposure [circumstance_group]</li>
+                <li>image->[PAWN_nameFull] crouching next to a fire [circumstance_group]</li>
+                <li>image->[PAWN_nameFull] trying to light a fire, hands trembling from irradiation [circumstance_group]</li>
+                <li>image->[PAWN_nameFull] mindlessly removing [PAWN_possessive] clothes, confused by radiation effects [circumstance_group]</li>
+                <li>circumstance_phrase->and sweating from radiation fever</li>
+                <li>circumstance_phrase->and shivering from radiation chills</li>
+                <li>circumstance_phrase->while both sweating and shivering due to radioactive exposure</li>
+                <li>circumstance_phrase->with cracked, irradiated lips</li>
+                <li>circumstance_phrase->while vomiting from radiation sickness</li>
+                <li>circumstance_phrase->with a visible radiation rash</li>
+                <li>desc_sentence->[Quantity_adjphrase] mutated [Animal] corpses surround the area.</li>
+                <li>desc_sentence->[PAWN_nameDef]'s clothes are deteriorating from radiation.</li>
+                <li>desc_sentence->The air is a murky, radioactive [Color].</li>
+                <li>desc_sentence->[Quantity_adjphrase] mutated [Color] [TerrainFeature]s surround the scene.</li>
+                <li>desc_sentence->The scene takes place inside a twisted, irradiated [TreeType] forest.</li>
+                <li>desc_sentence->[Quantity_adjphrase] dying, mutated [Animal]s lay on the ground.</li>
+            </rulesStrings>
+        </rulePack>
+    </TaleDef>
+
+    <TaleDef>
+        <defName>PM_RadioactiveFallout</defName>
+        <label>radioactive fallout</label>
+        <taleClass>Tale_SinglePawn</taleClass>
+        <type>Volatile</type>
+        <baseInterest>50</baseInterest>
+        <rulePack>
+            <rulesStrings>
+                <li>tale_noun->radioactive fallout settling over [PAWN_nameDef]'s [Community]</li>
+                <li>tale_noun->the atmosphere near [PAWN_nameDef]'s [Community] becoming dangerously irradiated</li>
+                <li>image->an ominous, glowing sky, [circumstance_group]</li>
+                <li>image->the air shimmering with radioactive particles [circumstance_group]</li>
+                <li>image->the ground glowing with radioactive dust [circumstance_group]</li>
+                <li>image->fields of dead, irradiated plants [circumstance_group]</li>
+                <li>image->[Quantity_adjphrase] graves covered in radioactive ash [circumstance_group]</li>
+                <li>circumstance_phrase->with no life in sight due to radiation</li>
+                <li>circumstance_phrase->covered by a faint sheen of radioactive dust</li>
+                <li>circumstance_phrase->arranged in a pattern that suggests bones, glowing faintly</li>
+                <li>circumstance_phrase->waiting for the fallout to clear</li>
+                <li>desc_sentence->[PAWN_nameDef] lies on the ground, [PAWN_possessive] body twisted and scorched by radiation.</li>
+                <li>desc_sentence->[PAWN_nameDef] hides near a [TerrainFeature], gazing out with a [AdjectiveAngsty] look, skin pale from fallout.</li>
+                <li>desc_sentence->[PAWN_nameDef] looks on in shock at the radioactive devastation.</li>
+                <li>desc_sentence->[PAWN_nameDef] rests quietly, a layer of radioactive sweat upon [PAWN_possessive] face.</li>
+                <li>desc_sentence->[Quantity_adjphrase] dead, mutated [Animal]s lay on the ground.</li>
+                <li>desc_sentence->[Quantity_adjphrase] dying, irradiated [Animal]s lay on the ground.</li>
+                <li>desc_sentence->[Quantity_adjphrase] confused [Animal]s mill around in the radioactive haze.</li>
+            </rulesStrings>
+        </rulePack>
+  </TaleDef>
 
 </Defs>

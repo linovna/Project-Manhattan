@@ -56,7 +56,8 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="PM_GameCondition_NuclearFallout.cs" />
+    <Compile Include="PM_GameCondition_RadioactiveFallout.cs" />
+    <Compile Include="PM_IncidentWorker_RadioactiveLeak.cs" />
     <Compile Include="PM_RadioactiveIncidentUtility.cs" />
     <Compile Include="PM_HediffComp_ImmunizableRadiation.cs" />
     <Compile Include="PM_HediffCompProperties_TargetedSeverityPerDay.cs" />

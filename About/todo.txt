@@ -159,7 +159,7 @@ Compatibilité avec Combat Extended.
 
 Divers :
 
-Refaire les textures de l'uranium appauvri et du yellowcake.
+Refaire les textures de l'uranium appauvri.
 
 Réincorpoer la Lathe table du mod Nuclear Down (ou autre table de crafting) au besoin.
 
@@ -173,31 +173,17 @@ Potentiellement ajouter du MOX, peu d'intérêt pour le gameplay.
 
 NOTE : penser a utiliser le excel pour l'équilibrage des prix et coûts
 
+-------------------------------------------------------------------------------------
 
-add tourelles 
+Bordel :
 
 add max temperature aux RTG ?
 
 tester le heat des calutron on dirait qu il y a rien
 
-VE framework dependency needed ??
-
-upscale tactical nuke texture
-
-
-duree hediff tablets
-
-tablets affect radiation sickness
-
-fatal radiation
-
-explosion hediffs
-
 tablets textures
 tabs recipe
 tabs tech
-
-rad fallout sky color, items degradation, plants killed, 
 
 changer desc nuke pour preciser la radiation dans un VERY LARGE radius if not under cover
 
@@ -215,17 +201,11 @@ tester le mod sans biotech (j ai enlevé une condition pr biotech dans HediffCom
 
 test si un mec avec toxResist = 1 attrape le hediff, que ce soit buildup ou sickness
 
-radiation fallout killing plant will lag the game --> delete feature
-
 afficher le time to end sur iodine (avec le comp)
 
 changer l aoe pour qu elle augmenter la severité
 
-changer description du buildup pour dire qu'il se traite tout seul avec iodine
-
-crafter avec AOE radio et long time to deconstruct, et desscription
-
-changer desc de nuke pour incorporer les effets de fallout et grand rayon de rad
+crater avec AOE radio et long time to deconstruct, et desscription
 
 incident de manipulation de l uranium si il y en a dans la colonie
   terminer la creation de l incient contamination radioactive que j'avais commencé avec la class PM_RadioactiveIncidentUtility
@@ -259,3 +239,9 @@ creer un incident radioactive fallout
 
 
 retirer mechanique de radiation du RTG ?? peut etre pas ouf
+
+mettre VS en anglais
+
+check lettres
+test le crater radioactif
+tester causeHediffAoe pour uranium

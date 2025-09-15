@@ -89,7 +89,7 @@
     </HediffDef>
 
     <HediffDef>
-        <defName>PM_RadiationExposure</defName>
+        <defName>PM_RadiationExposure</defName> <!-- defName hardcoded in radioactive leak incident -->
         <label>radiation sickness</label>
         <description>Internal contamination by radioactive particles led to ionizing radiation penetrating living tissue and damaging cellular DNA, disrupting normal cell function.
             \nEarly stages may be barely noticeable, but if left untreated, the accumulated particles can cause severe complications.  
