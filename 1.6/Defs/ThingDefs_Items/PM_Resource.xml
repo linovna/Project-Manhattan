@@ -100,7 +100,7 @@
     <placeWorkers>
 			<li>ProjectManhattan.PlaceWorker_CompCauseHediffSeverity_AoE</li>
 		</placeWorkers>
-        <drawPlaceWorkersWhileSelected>true</drawPlaceWorkersWhileSelected>
+    <drawPlaceWorkersWhileSelected>true</drawPlaceWorkersWhileSelected>
   </ThingDef>
 
   <!-- ======== Enriched Uranium ======== -->

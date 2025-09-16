@@ -5,14 +5,14 @@ namespace ProjectManhattan
     public class CompProperties_CompCauseHediffSeverity_AoE : CompProperties
     {
         public HediffDef hediff;
-        public BodyPartDef part;
-        public SoundDef activeSound;
+        public BodyPartDef affectedBodyPart;
 
         public float range;
         public int checkInterval = 250;
 
         public float severityStart = 0.1f;
         public float severityIncrement = 0.01f;
+        public bool useToxicResistance = false;
 
         public bool sameRoomOnly = true;
         public bool worksInside = true;

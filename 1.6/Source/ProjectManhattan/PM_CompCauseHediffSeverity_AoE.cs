@@ -1,7 +1,7 @@
 ﻿using RimWorld;
 using UnityEngine;
 using Verse;
-using Verse.Sound;
+using System.Collections.Generic;
 
 namespace ProjectManhattan
 {
@@ -10,19 +10,97 @@ namespace ProjectManhattan
         public float range;
         public float severityStart;
         public float severityIncrement;
-        private Sustainer activeSustainer;
-        private bool lastIntervalActive;
 
         public CompProperties_CompCauseHediffSeverity_AoE Props => (CompProperties_CompCauseHediffSeverity_AoE)props;
-        private CompPowerTrader PowerTrader => parent.TryGetComp<CompPowerTrader>();
+
+        private CompPowerTrader powerTrader;
 
         private static Room tempWorkingRoom;
+
+        public override void PostSpawnSetup(bool respawningAfterLoad)
+        {
+            base.PostSpawnSetup(respawningAfterLoad);
+            powerTrader = parent.TryGetComp<CompPowerTrader>();
+        }
+
+        public override void PostPostMake()
+        {
+            base.PostPostMake();
+            range = Props.range;
+        }
+
+        public override void PostExposeData()
+        {
+            base.PostExposeData();
+            Scribe_Values.Look(ref range, "range", 0f);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && range <= 0f)
+            {
+                range = Props.range;
+            }
+        }
+
+        public override void CompTick()
+        {
+            TickInterval();
+        }
+
+        public override void CompTickRare()
+        {
+            TickInterval();
+        }
+
+        public override void CompTickLong()
+        {
+            TickInterval();
+        }
+
+        public virtual void TickInterval()
+        {
+            try
+            {
+                if (!parent.IsHashIntervalTick(Props.checkInterval))
+                    return;
+
+                if (powerTrader != null && !powerTrader.PowerOn)
+                    return;
+
+                if (!parent.SpawnedOrAnyParentSpawned)
+                    return;
+
+                // First, collect affected pawns in a temporary list
+                var pawnsToAffect = new List<Pawn>();
+
+                foreach (Pawn pawn in parent.MapHeld.mapPawns.AllPawnsSpawned)
+                {
+                    if (pawn == null || pawn.health == null)
+                        continue;
+
+                    if (IsPawnAffected(pawn))
+                        pawnsToAffect.Add(pawn);
+
+                    if (pawn.carryTracker != null && pawn.carryTracker.CarriedThing is Pawn carriedPawn && carriedPawn.health != null && IsPawnAffected(carriedPawn))
+                        pawnsToAffect.Add(carriedPawn);
+                }
+
+                // Then, apply the hediffs after the iteration to avoid modifying collections during enumeration (eg. Pawn death)
+                foreach (Pawn pawn in pawnsToAffect)
+                {
+                    GiveOrUpdateHediff(pawn);
+                }
+
+                tempWorkingRoom = null;
+            }
+            catch (System.Exception ex)
+            {
+                Log.Error($"[CompRadioactive] Error in CompTick : {ex}");
+            }
+        }
 
         private bool IsPawnAffected(Pawn target)
         {
             try
             {
-                if (PowerTrader != null && !PowerTrader.PowerOn)
+                if (powerTrader != null && !powerTrader.PowerOn)
                     return false;
 
                 if (target.Dead || target.health == null)
@@ -108,79 +186,6 @@ namespace ProjectManhattan
             }
         }
 
-        public override void PostPostMake()
-        {
-            try
-            {
-                base.PostPostMake();
-                range = Props.range;
-            }
-            catch (System.Exception ex)
-            {
-                Log.Error($"[CompRadioactive] Error in PostPostMake : {ex}");
-            }
-        }
-
-        public override void PostExposeData()
-        {
-            try
-            {
-                base.PostExposeData();
-                Scribe_Values.Look(ref range, "range", 0f);
-                if (Scribe.mode == LoadSaveMode.PostLoadInit && range <= 0f)
-                {
-                    range = Props.range;
-                }
-            }
-            catch (System.Exception ex)
-            {
-                Log.Error($"[CompRadioactive] Error in PostExposeData : {ex}");
-            }
-        }
-
-        public override void CompTick()
-        {
-            try
-            {
-                MaintainSustainer();
-                if (!parent.IsHashIntervalTick(Props.checkInterval))
-                    return;
-
-                CompPowerTrader compPowerTrader = parent.TryGetComp<CompPowerTrader>();
-                if (compPowerTrader != null && !compPowerTrader.PowerOn)
-                    return;
-
-                lastIntervalActive = false;
-                if (!parent.SpawnedOrAnyParentSpawned)
-                    return;
-
-                foreach (Pawn pawn in parent.MapHeld.mapPawns.AllPawnsSpawned)
-                {
-                    try
-                    {
-                        if (IsPawnAffected(pawn))
-                        {
-                            GiveOrUpdateHediff(pawn);
-                        }
-
-                        if (pawn.carryTracker.CarriedThing is Pawn target && IsPawnAffected(target))
-                        {
-                            GiveOrUpdateHediff(target);
-                        }
-                    }
-                    catch (System.Exception ex)
-                    {
-                        Log.Error($"[CompRadioactive] Error processing pawn {pawn?.LabelShort ?? "null"} : {ex}");
-                    }
-                }
-                tempWorkingRoom = null;
-            }
-            catch (System.Exception ex)
-            {
-                Log.Error($"[CompRadioactive] Error in CompTick : {ex}");
-            }
-        }
-
         private void GiveOrUpdateHediff(Pawn target)
         {
             try
@@ -188,17 +193,27 @@ namespace ProjectManhattan
                 Hediff hediff = target.health.hediffSet.GetFirstHediffOfDef(Props.hediff);
                 float maxSeverity = Props.hediff.maxSeverity;
 
-                // Find the target body part if specified
+                // If specified, find the target body part
                 BodyPartRecord targetBodyPart = null;
-                if (Props.part != null)
+                if (Props.affectedBodyPart != null)
                 {
-                    targetBodyPart = target.RaceProps.body.AllParts.Find(p => p.def == Props.part);
+                    targetBodyPart = target.RaceProps.body.AllParts.Find(p => p.def == Props.affectedBodyPart);
                 }
 
+                // Add hediff if not present
                 if (hediff == null)
                 {
+                    // Calculate initial severity with resistance if specified
+                    float startSeverity = Props.severityStart;
+                    if (Props.useToxicResistance)
+                    {
+                        startSeverity *= Mathf.Max(1f - target.GetStatValue(StatDefOf.ToxicResistance), 0f);
+                        startSeverity *= Mathf.Max(1f - target.GetStatValue(StatDefOf.ToxicEnvironmentResistance), 0f);
+                    }
+
+                    // Add Hediff with initial severity
                     hediff = target.health.AddHediff(Props.hediff, targetBodyPart);
-                    hediff.Severity = Mathf.Min(Props.severityStart, maxSeverity);
+                    hediff.Severity = Mathf.Min(startSeverity, maxSeverity);
                     HediffComp_Link hediffComp_Link = hediff.TryGetComp<HediffComp_Link>();
                     if (hediffComp_Link != null)
                     {
@@ -206,42 +221,24 @@ namespace ProjectManhattan
                         hediffComp_Link.other = parent;
                     }
                 }
+                // Increase severity if already present
                 else
                 {
-                    hediff.Severity = Mathf.Min(hediff.Severity + Props.severityIncrement, maxSeverity);
-                }
+                    // Calculate severity increment with resistance if specified
+                    float severityToApply = Props.severityIncrement;
+                    if (Props.useToxicResistance)
+                    {
+                        severityToApply *= Mathf.Max(1f - target.GetStatValue(StatDefOf.ToxicResistance), 0f);
+                        severityToApply *= Mathf.Max(1f - target.GetStatValue(StatDefOf.ToxicEnvironmentResistance), 0f);
+                    }
 
-                lastIntervalActive = true;
+                    // Increase severity
+                    hediff.Severity = Mathf.Min(hediff.Severity + severityToApply, maxSeverity);
+                }
             }
             catch (System.Exception ex)
             {
                 Log.Error($"[CompRadioactive] Error in GiveOrUpdateHediff for {target?.LabelShort ?? "null"} : {ex}");
-            }
-        }
-
-        // Sound management
-        private void MaintainSustainer()
-        {
-            try
-            {
-                if (lastIntervalActive && Props.activeSound != null)
-                {
-                    if (activeSustainer == null || activeSustainer.Ended)
-                    {
-                        activeSustainer = Props.activeSound.TrySpawnSustainer(SoundInfo.InMap(new TargetInfo(parent)));
-                    }
-
-                    activeSustainer.Maintain();
-                }
-                else if (activeSustainer != null)
-                {
-                    activeSustainer.End();
-                    activeSustainer = null;
-                }
-            }
-            catch (System.Exception ex)
-            {
-                Log.Error($"[CompRadioactive] Error in MaintainSustainer : {ex}");
             }
         }
     }
