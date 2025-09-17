@@ -148,10 +148,6 @@ Rendre dangereux (ou plutot très radioactif) la combustion de matières radioac
 
 -------------------------------------------------------------------------------------
 
-Nuclear bomb :
-
-Calquer l'explosion nucléaire sur la nuke tactique de Rimatomics et l'utiliser pour faire un obus nucléaire.
-Utiliser les textures du mod Nuclear Down pour les textures et le projectile.
 Compatibilité avec Combat Extended.
 
 -------------------------------------------------------------------------------------

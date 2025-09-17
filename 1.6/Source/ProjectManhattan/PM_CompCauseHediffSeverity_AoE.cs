@@ -17,6 +17,8 @@ namespace ProjectManhattan
 
         private static Room tempWorkingRoom;
 
+        private int ticksUntilNextCheck = -1;
+
         public override void PostSpawnSetup(bool respawningAfterLoad)
         {
             base.PostSpawnSetup(respawningAfterLoad);
@@ -33,10 +35,50 @@ namespace ProjectManhattan
         {
             base.PostExposeData();
             Scribe_Values.Look(ref range, "range", 0f);
-            if (Scribe.mode == LoadSaveMode.PostLoadInit && range <= 0f)
+            Scribe_Values.Look(ref ticksUntilNextCheck, "ticksUntilNextCheck", -1);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
-                range = Props.range;
+                if (range <= 0f)
+                {
+                    range = Props.range;
+                }
+
+                if (ticksUntilNextCheck < 0)
+                {
+                    ticksUntilNextCheck = GetInitialCountdownOffset();
+                }
             }
+        }
+
+        private bool ShouldProcessThisCall()
+        {
+            int interval = Mathf.Max(1, Props.checkInterval);
+
+            if (ticksUntilNextCheck < 0)
+            {
+                ticksUntilNextCheck = GetInitialCountdownOffset();
+            }
+
+            if (ticksUntilNextCheck > 0)
+            {
+                ticksUntilNextCheck--;
+                return false;
+            }
+
+            ticksUntilNextCheck = interval - 1;
+            return true;
+        }
+
+        private int GetInitialCountdownOffset()
+        {
+            int interval = Mathf.Max(1, Props.checkInterval);
+            if (interval <= 1)
+            {
+                return 0;
+            }
+
+            int hash = Gen.HashCombineInt(parent.thingIDNumber, 61543);
+            return hash % interval;
         }
 
         public override void CompTick()
@@ -58,7 +100,7 @@ namespace ProjectManhattan
         {
             try
             {
-                if (!parent.IsHashIntervalTick(Props.checkInterval))
+                if (!ShouldProcessThisCall())
                     return;
 
                 if (powerTrader != null && !powerTrader.PowerOn)
