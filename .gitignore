@@ -15,3 +15,7 @@
 *.cache
 .cache/
 .pytest_cache/
+
+# Build artifacts (C# / .NET)
+[Bb]in/
+[Oo]bj/
