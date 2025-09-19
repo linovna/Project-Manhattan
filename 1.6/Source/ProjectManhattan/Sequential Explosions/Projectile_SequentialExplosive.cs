@@ -57,6 +57,37 @@ namespace ProjectManhattan
                 return;
             }
 
+            int totalDelay = Math.Max(0, baseDelay) + Math.Max(0, step.countdown);
+            bool reloadMap = step.reloadMap ?? false;
+
+            if (reloadMap)
+            {
+                SequentialExplosionScheduler scheduler = SequentialExplosionScheduler.GetOrCreate(map);
+                if (scheduler != null)
+                {
+                    int targetTick = Find.TickManager.TicksGame + Math.Max(0, totalDelay);
+                    if (targetTick <= Find.TickManager.TicksGame)
+                    {
+                        targetTick = Find.TickManager.TicksGame + 1;
+                    }
+
+                    scheduler.QueueExplosion(step, center, instigator, weapon, projectileDef, intended, props, fallbackDamage, fallbackArmorPen, extension, targetTick);
+                    return;
+                }
+
+                Log.Warning("[Project Manhattan] Unable to queue sequential explosion with reloadMap; falling back to immediate scheduling.");
+            }
+
+            ExecuteExplosionStep(step, map, center, instigator, weapon, projectileDef, intended, props, fallbackDamage, fallbackArmorPen, extension, totalDelay);
+        }
+
+        internal static void ExecuteExplosionStep(SequentialExplosionStep step, Map map, IntVec3 center, Thing instigator, ThingDef weapon, ThingDef projectileDef, Thing intended, ProjectileProperties props, int fallbackDamage, float fallbackArmorPen, ModExtension_SequentialExplosions extension, int totalDelay)
+        {
+            if (step == null || map == null)
+            {
+                return;
+            }
+
             float resolvedRadius = step.ResolveRadius(props);
             if (resolvedRadius <= 0f)
             {
@@ -132,7 +163,9 @@ namespace ProjectManhattan
                 explosion.postExplosionGasType = step.postExplosionGasType;
                 explosion.postExplosionGasAmount = step.postExplosionGasAmount ?? explosion.postExplosionGasAmount;
                 if (step.postExplosionGasRadiusOverride.HasValue)
+                {
                     explosion.postExplosionGasRadiusOverride = step.postExplosionGasRadiusOverride;
+                }
             }
 
             List<Thing> ignoredThings = null;
@@ -145,7 +178,6 @@ namespace ProjectManhattan
             SoundDef sound = step.explosionSound ?? props?.soundExplode;
             explosion.StartExplosion(sound, ignoredThings);
 
-            int totalDelay = Math.Max(0, baseDelay) + Math.Max(0, step.countdown);
             if (totalDelay > 0 && StartTickField != null)
             {
                 int targetTick = Find.TickManager.TicksGame + totalDelay;

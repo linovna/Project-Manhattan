@@ -126,7 +126,8 @@
                         <chanceToStartFire>0.2</chanceToStartFire>
                     </li>
                     <li>
-                        <countdown>2</countdown>
+                        <reloadMap>true</reloadMap>
+                        <countdown>400</countdown>
                         <radius>23</radius>
                         <damageDef>BombSuper</damageDef>
                         <amount>800</amount> <!-- damageAmount -->

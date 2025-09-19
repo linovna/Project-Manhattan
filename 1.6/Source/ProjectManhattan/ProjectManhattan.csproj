@@ -66,6 +66,7 @@
     <Compile Include="Sequential Explosions\OptionSetter.cs" />
     <Compile Include="Sequential Explosions\ModExtension_SequentialExplosions.cs" />
     <Compile Include="Sequential Explosions\Projectile_SequentialExplosive.cs" />
+    <Compile Include="Sequential Explosions\SequentialExplosionScheduler.cs" />
     <Compile Include="Radiation Hediff\HediffComp_ImmunizableRadiation.cs" />
     <Compile Include="Potassium Iodide\HediffCompProperties_TargetedSeverityPerDay.cs" />
     <Compile Include="Radiation Hediff\Hediff_FatalRad.cs" />

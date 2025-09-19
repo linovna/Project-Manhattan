@@ -222,3 +222,7 @@ et retirer awful social des dwarfs dans xenogenesis 2
 tester et commenter le mod Research Tree (Continued) Forked
 
 custom nuke class : plusieurs explosions, radiation qui passe a travers tous les murs ect..
+
+refactor settings name to match base game projectiles settings
+
+test fallout game condition on shell
