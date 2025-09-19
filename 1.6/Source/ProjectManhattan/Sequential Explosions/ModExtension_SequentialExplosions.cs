@@ -3,15 +3,15 @@ using Verse;
 
 namespace ProjectManhattan
 {
-    public class PM_ModExtension_SequentialExplosions : DefModExtension
+    public class ModExtension_SequentialExplosions : DefModExtension
     {
-        private ThingDef cachedParentThingDef;
-
-        public List<PM_SequentialExplosionStep> compositeExplosions;
+        public List<SequentialExplosionStep> compositeExplosions;
 
         public bool suppressPrimaryExplosion;
 
         public bool ignoreInstigatorByDefault = true;
+
+        private ThingDef cachedParentThingDef;
 
         public override void ResolveReferences(Def def)
         {
@@ -37,7 +37,7 @@ namespace ProjectManhattan
 
             for (int i = 0; i < compositeExplosions.Count; i++)
             {
-                PM_SequentialExplosionStep step = compositeExplosions[i];
+                SequentialExplosionStep step = compositeExplosions[i];
                 if (step == null)
                 {
                     yield return $"compositeExplosions[{i}] is null.";
@@ -58,7 +58,7 @@ namespace ProjectManhattan
         }
     }
 
-    public class PM_SequentialExplosionStep
+    public class SequentialExplosionStep
     {
         public int countdown;
 

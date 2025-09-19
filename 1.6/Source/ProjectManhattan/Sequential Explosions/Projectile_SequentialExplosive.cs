@@ -6,7 +6,7 @@ using Verse;
 
 namespace ProjectManhattan
 {
-    public class PM_Projectile_SequentialExplosive : Projectile_Explosive
+    public class Projectile_SequentialExplosive : Projectile_Explosive
     {
         private static readonly FieldInfo StartTickField = typeof(Explosion).GetField("startTick", BindingFlags.Instance | BindingFlags.NonPublic);
 
@@ -27,7 +27,7 @@ namespace ProjectManhattan
             ProjectileProperties props = projectileDef?.projectile;
             int fallbackDamage = DamageAmount;
             float fallbackArmorPen = ArmorPenetration;
-            PM_ModExtension_SequentialExplosions extension = projectileDef?.GetModExtension<PM_ModExtension_SequentialExplosions>();
+            ModExtension_SequentialExplosions extension = projectileDef?.GetModExtension<ModExtension_SequentialExplosions>();
             int baseDelay = props?.explosionDelay ?? 0;
 
             if (extension == null || !extension.suppressPrimaryExplosion)
@@ -44,13 +44,13 @@ namespace ProjectManhattan
                 return;
             }
 
-            foreach (PM_SequentialExplosionStep step in extension.compositeExplosions)
+            foreach (SequentialExplosionStep step in extension.compositeExplosions)
             {
                 ScheduleExplosion(step, map, center, instigator, weapon, projectileDef, intended, props, fallbackDamage, fallbackArmorPen, baseDelay, extension);
             }
         }
 
-        private void ScheduleExplosion(PM_SequentialExplosionStep step, Map map, IntVec3 center, Thing instigator, ThingDef weapon, ThingDef projectileDef, Thing intended, ProjectileProperties props, int fallbackDamage, float fallbackArmorPen, int baseDelay, PM_ModExtension_SequentialExplosions extension)
+        private void ScheduleExplosion(SequentialExplosionStep step, Map map, IntVec3 center, Thing instigator, ThingDef weapon, ThingDef projectileDef, Thing intended, ProjectileProperties props, int fallbackDamage, float fallbackArmorPen, int baseDelay, ModExtension_SequentialExplosions extension)
         {
             if (step == null)
             {
@@ -107,109 +107,32 @@ namespace ProjectManhattan
             explosion.projectile = projectileDef;
             explosion.intendedTarget = intended;
 
-            if (step.amount.HasValue)
-            {
-                explosion.damAmount = step.amount.Value;
-            }
-
-            if (step.armorPenetration.HasValue)
-            {
-                explosion.armorPenetration = step.armorPenetration.Value;
-            }
-
-            if (step.applyDamageToNeighbors.HasValue)
-            {
-                explosion.applyDamageToExplosionCellsNeighbors = step.applyDamageToNeighbors.Value;
-            }
-
-            if (step.damageFalloff.HasValue)
-            {
-                explosion.damageFalloff = step.damageFalloff.Value;
-            }
-
-            if (step.chanceToStartFire.HasValue)
-            {
-                explosion.chanceToStartFire = step.chanceToStartFire.Value;
-            }
-
-            if (step.preExplosionSpawnThingDef != null)
-            {
-                explosion.preExplosionSpawnThingDef = step.preExplosionSpawnThingDef;
-            }
-
-            if (step.preExplosionSpawnChance.HasValue)
-            {
-                explosion.preExplosionSpawnChance = step.preExplosionSpawnChance.Value;
-            }
-
-            if (step.preExplosionSpawnThingCount.HasValue)
-            {
-                explosion.preExplosionSpawnThingCount = step.preExplosionSpawnThingCount.Value;
-            }
-
-            if (step.preExplosionSpawnSingleThingDef != null)
-            {
-                explosion.preExplosionSpawnSingleThingDef = step.preExplosionSpawnSingleThingDef;
-            }
-
-            if (step.postExplosionSpawnThingDef != null)
-            {
-                explosion.postExplosionSpawnThingDef = step.postExplosionSpawnThingDef;
-            }
-
-            if (step.postExplosionSpawnThingDefWater != null)
-            {
-                explosion.postExplosionSpawnThingDefWater = step.postExplosionSpawnThingDefWater;
-            }
-
-            if (step.postExplosionSpawnChance.HasValue)
-            {
-                explosion.postExplosionSpawnChance = step.postExplosionSpawnChance.Value;
-            }
-
-            if (step.postExplosionSpawnThingCount.HasValue)
-            {
-                explosion.postExplosionSpawnThingCount = step.postExplosionSpawnThingCount.Value;
-            }
-
-            if (step.postExplosionSpawnSingleThingDef != null)
-            {
-                explosion.postExplosionSpawnSingleThingDef = step.postExplosionSpawnSingleThingDef;
-            }
+            step.amount.SetIfValue(v => explosion.damAmount = v);
+            step.armorPenetration.SetIfValue(v => explosion.armorPenetration = v);
+            step.applyDamageToNeighbors.SetIfValue(v => explosion.applyDamageToExplosionCellsNeighbors = v);
+            step.damageFalloff.SetIfValue(v => explosion.damageFalloff = v);
+            step.chanceToStartFire.SetIfValue(v => explosion.chanceToStartFire = v);
+            step.preExplosionSpawnThingDef.SetIfNotNull(v => explosion.preExplosionSpawnThingDef = v);
+            step.preExplosionSpawnChance.SetIfValue(v => explosion.preExplosionSpawnChance = v);
+            step.preExplosionSpawnThingCount.SetIfValue(v => explosion.preExplosionSpawnThingCount = v);
+            step.preExplosionSpawnSingleThingDef.SetIfNotNull(v => explosion.preExplosionSpawnSingleThingDef = v);
+            step.postExplosionSpawnThingDef.SetIfNotNull(v => explosion.postExplosionSpawnThingDef = v);
+            step.postExplosionSpawnThingDefWater.SetIfNotNull(v => explosion.postExplosionSpawnThingDefWater = v);
+            step.postExplosionSpawnChance.SetIfValue(v => explosion.postExplosionSpawnChance = v);
+            step.postExplosionSpawnThingCount.SetIfValue(v => explosion.postExplosionSpawnThingCount = v);
+            step.postExplosionSpawnSingleThingDef.SetIfNotNull(v => explosion.postExplosionSpawnSingleThingDef = v);
+            step.screenShakeFactor.SetIfValue(v => explosion.screenShakeFactor = v);
+            step.doSoundEffects.SetIfValue(v => explosion.doSoundEffects = v);
+            step.doVisualEffects.SetIfValue(v => explosion.doVisualEffects = v);
+            step.propagationSpeed.SetIfValue(v => explosion.propagationSpeed = v);
+            step.excludeRadius.SetIfValue(v => explosion.excludeRadius = v);
 
             if (step.postExplosionGasType.HasValue)
             {
                 explosion.postExplosionGasType = step.postExplosionGasType;
                 explosion.postExplosionGasAmount = step.postExplosionGasAmount ?? explosion.postExplosionGasAmount;
                 if (step.postExplosionGasRadiusOverride.HasValue)
-                {
                     explosion.postExplosionGasRadiusOverride = step.postExplosionGasRadiusOverride;
-                }
-            }
-
-            if (step.screenShakeFactor.HasValue)
-            {
-                explosion.screenShakeFactor = step.screenShakeFactor.Value;
-            }
-
-            if (step.doSoundEffects.HasValue)
-            {
-                explosion.doSoundEffects = step.doSoundEffects.Value;
-            }
-
-            if (step.doVisualEffects.HasValue)
-            {
-                explosion.doVisualEffects = step.doVisualEffects.Value;
-            }
-
-            if (step.propagationSpeed.HasValue)
-            {
-                explosion.propagationSpeed = step.propagationSpeed.Value;
-            }
-
-            if (step.excludeRadius.HasValue)
-            {
-                explosion.excludeRadius = step.excludeRadius.Value;
             }
 
             List<Thing> ignoredThings = null;

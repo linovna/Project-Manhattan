@@ -87,48 +87,48 @@
     <ThingDef ParentName="BaseBullet">
         <defName>PM_Bullet_TacticalNuke</defName>
         <label>tactical nuclear warhead</label>
-        <thingClass>Fortified.Projectile_ExplosiveByComps</thingClass>
+        <thingClass>ProjectManhattan.Projectile_SequentialExplosive</thingClass>
         <graphicData>
             <texPath>ProjectManhattan/Projectile/TacticalNuke</texPath>
             <graphicClass>Graphic_Single</graphicClass>
             <shaderType>TransparentPostLight</shaderType>
         </graphicData>
         <modExtensions>
-            <li Class="Fortified.ModExtension_ExpolsionWithConditions">
+            <!--<li Class="Fortified.ModExtension_ExpolsionWithConditions">
                 <conditions>
                     <li>
                         <conditionDef>PM_RadioactiveFallout</conditionDef>
                         <percent>100</percent>
-                        <duration>150000~600000</duration> <!-- 2.5-10 days -->
+                        <duration>150000~600000</duration> <!- 2.5-10 days ->
                     </li>
                 </conditions>
-            </li>
-            <li Class="Fortified.ModExtension_CompositeExplosion">
+            </li>-->
+            <li Class="ProjectManhattan.ModExtension_SequentialExplosions">
                 <compositeExplosions>
                     <!-- Not visible because of the flash, and radius is fixed
                     <li>
                         <countdown>1</countdown>
                         <radius>4.9</radius>
-                        <damamgeDef>Vaporize</damamgeDef>
+                        <damageDef>Vaporize</damageDef>
                     </li>-->
                     <li>
                         <countdown>1</countdown>
                         <radius>45</radius>
-                        <damamgeDef>Stun</damamgeDef>
+                        <damageDef>Stun</damageDef>
                         <amount>50</amount>
                         <chanceToStartFire>0.6</chanceToStartFire>
                     </li>
                     <li>
                         <countdown>2</countdown>
                         <radius>67</radius>
-                        <damamgeDef>Stun</damamgeDef>
+                        <damageDef>Stun</damageDef>
                         <amount>15</amount>
                         <chanceToStartFire>0.2</chanceToStartFire>
                     </li>
                     <li>
                         <countdown>2</countdown>
                         <radius>23</radius>
-                        <damamgeDef>BombSuper</damamgeDef>
+                        <damageDef>BombSuper</damageDef>
                         <amount>800</amount> <!-- damageAmount -->
                         <postExplosionSpawnThingDef>Filth_Ash</postExplosionSpawnThingDef>
                         <postExplosionSpawnChance>0.4</postExplosionSpawnChance>
@@ -137,13 +137,13 @@
                     <li>
                         <countdown>2</countdown>
                         <radius>45</radius>
-                        <damamgeDef>PM_FatalRadiationBurst</damamgeDef>
+                        <damageDef>PM_FatalRadiationBurst</damageDef>
                         <amount>3</amount> <!-- Affects severity, scales on distance to center -->
                     </li>
                     <li>
                         <countdown>2</countdown>
                         <radius>80</radius>
-                        <damamgeDef>PM_RadiationBurst</damamgeDef>
+                        <damageDef>PM_RadiationBurst</damageDef>
                         <amount>10</amount> <!-- Affects severity, scales on distance to center -->
                         <postExplosionSpawnThingDef>Filth_Ash</postExplosionSpawnThingDef>
                         <postExplosionSpawnChance>0.1</postExplosionSpawnChance>

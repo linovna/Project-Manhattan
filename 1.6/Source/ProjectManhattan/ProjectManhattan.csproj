@@ -56,23 +56,22 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Sequential Explosions\PM_OptionalSetter.cs" />
-    <Compile Include="Sequential Explosions\PM_ModExtension_SequentialExplosions.cs" />
-    <Compile Include="PM_SmokeThrown.cs" />
-    <Compile Include="AoE HediffSeverity Giver\PM_PlaceWorker_CompCauseHediffSeverity_AoE.cs" />
-    <Compile Include="AoE HediffSeverity Giver\PM_CompProperties_CompCauseHediffSeverity_AoE.cs" />
-    <Compile Include="Radioactive Incidents\PM_GameCondition_RadioactiveFallout.cs" />
-    <Compile Include="Radioactive Incidents\PM_IncidentWorker_RadioactiveLeak.cs" />
-    <Compile Include="AoE HediffSeverity Giver\PM_CompCauseHediffSeverity_AoE.cs" />
-    <Compile Include="Radioactive Incidents\PM_RadioactiveIncidentUtility.cs" />
-    <Compile Include="PM_DamageWorker_RadialHediff.cs" />
-    <Compile Include="Sequential Explosions\PM_Projectile_SequentialExplosive.cs" />
-    <Compile Include="Radiation Hediff\PM_HediffComp_ImmunizableRadiation.cs" />
-    <Compile Include="Potassium Iodide\PM_HediffCompProperties_TargetedSeverityPerDay.cs" />
-    <Compile Include="Radiation Hediff\PM_Hediff_FatalRad.cs" />
-    <Compile Include="Potassium Iodide\PM_HediffComp_ChangeSeverity.cs" />
-    <Compile Include="Nuclear Reactor\PM_CompRefuelableScaledConsumption.cs" />
-    <Compile Include="Nuclear Reactor\PM_CompPowerPlantNuclear.cs" />
+    <Compile Include="SmokeThrown.cs" />
+    <Compile Include="AoE HediffSeverity Giver\PlaceWorker_CompCauseHediffSeverity_AoE.cs" />
+    <Compile Include="AoE HediffSeverity Giver\CompProperties_CompCauseHediffSeverity_AoE.cs" />
+    <Compile Include="Radioactive Incidents\GameCondition_RadioactiveFallout.cs" />
+    <Compile Include="Radioactive Incidents\IncidentWorker_RadioactiveLeak.cs" />
+    <Compile Include="AoE HediffSeverity Giver\CompCauseHediffSeverity_AoE.cs" />
+    <Compile Include="Radioactive Incidents\RadioactiveIncidentUtility.cs" />
+    <Compile Include="Sequential Explosions\OptionSetter.cs" />
+    <Compile Include="Sequential Explosions\ModExtension_SequentialExplosions.cs" />
+    <Compile Include="Sequential Explosions\Projectile_SequentialExplosive.cs" />
+    <Compile Include="Radiation Hediff\HediffComp_ImmunizableRadiation.cs" />
+    <Compile Include="Potassium Iodide\HediffCompProperties_TargetedSeverityPerDay.cs" />
+    <Compile Include="Radiation Hediff\Hediff_FatalRad.cs" />
+    <Compile Include="Potassium Iodide\HediffComp_ChangeSeverity.cs" />
+    <Compile Include="Nuclear Reactor\CompRefuelableScaledConsumption.cs" />
+    <Compile Include="Nuclear Reactor\CompPowerPlantNuclear.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup />
