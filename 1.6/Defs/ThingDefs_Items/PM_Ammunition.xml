@@ -101,9 +101,11 @@
                         <countdown>3</countdown>
                         <radius>33</radius>
                         <damageDef>Bomb</damageDef>
-                        <amount>75</amount>
+                        <damageAmount>5</damageAmount> <!-- was 75 -->
+                        <armorPenetration>1.3</armorPenetration>
                         <doVisualEffects>true</doVisualEffects>
                         <doSoundEffects>true</doSoundEffects>
+                        <explosionEffect>PM_NukeExplosion</explosionEffect>
                         <explosionSound>Explosion_GiantBomb</explosionSound>
                         <preExplosionSpawnThingCount>1</preExplosionSpawnThingCount>
                         <postExplosionSpawnSingleThingDef>PM_RadioactiveCraterHuge</postExplosionSpawnSingleThingDef>
@@ -111,13 +113,13 @@
                         <postExplosionSpawnChance>0.40</postExplosionSpawnChance>
                         <postExplosionSpawnThingCount>1</postExplosionSpawnThingCount>
                     </li>
-                    <li>
+                    <!--<li>
                         <countdown>600</countdown>
                         <radius>45</radius>
                         <damageDef>Stun</damageDef>
                         <doVisualEffects>true</doVisualEffects>
                         <doSoundEffects>true</doSoundEffects>
-                        <amount>50</amount>
+                        <damageAmount>50</damageAmount>
                         <chanceToStartFire>0.6</chanceToStartFire>
                     </li>
                     <li>
@@ -126,7 +128,7 @@
                         <doSoundEffects>true</doSoundEffects>
                         <radius>67</radius>
                         <damageDef>Stun</damageDef>
-                        <amount>15</amount>
+                        <damageAmount>15</damageAmount>
                         <chanceToStartFire>0.2</chanceToStartFire>
                     </li>
                     <li>
@@ -136,11 +138,11 @@
                         <doSoundEffects>false</doSoundEffects>
                         <radius>23</radius>
                         <damageDef>BombSuper</damageDef>
-                        <amount>800</amount>
+                        <damageAmount>800</damageAmount>
                         <postExplosionSpawnThingDef>Filth_Ash</postExplosionSpawnThingDef>
                         <postExplosionSpawnChance>0.4</postExplosionSpawnChance>
                         <postExplosionSpawnThingCount>1</postExplosionSpawnThingCount>
-                    </li>
+                    </li>-->
                 </compositeExplosions>
                 <hediffApplications>
                     <li>
@@ -164,20 +166,35 @@
                 </hediffApplications>
                 <gameConditionApplications>
                     <li>
-                        <countdown>2</countdown>
+                        <countdown>1000</countdown>
                         <gameConditionDef>PM_RadioactiveFallout</gameConditionDef>
-                        <duration>150000~600000</duration> <!-- 2.5/10 days -->
+                        <durationMin>150000</durationMin> <!-- 2.5 days -->
+                        <durationMax>600000</durationMax> <!-- 10  days -->
                         <chancePercent>100</chancePercent>
                     </li>
                 </gameConditionApplications>
             </li>
         </modExtensions>
         <projectile>
+            <!-- Damage -->
+            <damageDef>Bomb</damageDef>
+            <damageAmountBase>1000</damageAmountBase>
+            <stoppingPower>1.5</stoppingPower>
+            <!--<armorPenetrationBase>1.3</armorPenetrationBase>-->
+            <explosionRadius>33</explosionRadius>
+            <explosionDelay>200</explosionDelay>
+            <!-- Misc -->
             <flyOverhead>true</flyOverhead>
             <speed>41</speed>
+            <!-- Sound -->
             <soundHitThickRoof>Artillery_HitThickRoof</soundHitThickRoof>
             <soundImpactAnticipate>MortarRound_PreImpact</soundImpactAnticipate>
             <soundAmbient>MortarRound_Ambient</soundAmbient>
+            <!-- Ash and crater -->
+            <postExplosionSpawnSingleThingDef>PM_RadioactiveCraterHuge</postExplosionSpawnSingleThingDef>
+            <postExplosionSpawnThingDef>Filth_Fuel</postExplosionSpawnThingDef>
+            <postExplosionSpawnChance>0.40</postExplosionSpawnChance>
+            <preExplosionSpawnThingCount>1</preExplosionSpawnThingCount>
         </projectile>
     </ThingDef>
 

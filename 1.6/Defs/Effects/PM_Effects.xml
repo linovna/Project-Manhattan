@@ -62,7 +62,7 @@
 			<texPath>ProjectManhattan/Mote/NukeCloud</texPath>
 			<shaderType>Transparent</shaderType>
 		</graphicData>
-		<thingClass>ProjectManhattan.SmokeThrown</thingClass>
+		<thingClass>ProjectManhattan.NukeCloud</thingClass>
 		<altitudeLayer>MetaOverlays</altitudeLayer>
 		<drawOffscreen>true</drawOffscreen>
 		<mote>

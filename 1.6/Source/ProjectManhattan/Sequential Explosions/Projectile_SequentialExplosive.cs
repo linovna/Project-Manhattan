@@ -164,11 +164,25 @@ namespace ProjectManhattan
                 return;
             }
 
-            DamageDef damageDef = step.ResolvedDamageDef ?? props?.damageDef;
+            DamageDef damageDef = step.damageDef ?? props?.damageDef;
             if (damageDef == null)
             {
                 Log.Warning($"[Project Manhattan] Sequential explosion skipped (missing damageDef) on {projectileDef?.defName ?? "unknown"}.");
                 return;
+            }
+
+            if (step.explosionEffect != null)
+            {
+                Effecter effecter = step.explosionEffect.Spawn();
+                if (step.explosionEffectLifetimeTicks != 0)
+                {
+                    map.effecterMaintainer.AddEffecterToMaintain(effecter, center.ToVector3().ToIntVec3(), step.explosionEffectLifetimeTicks);
+                }
+                else
+                {
+                    effecter.Trigger(new TargetInfo(center, map), new TargetInfo(center, map));
+                    effecter.Cleanup();
+                }
             }
 
             Explosion explosion = (Explosion)GenSpawn.Spawn(ThingDefOf.Explosion, center, map);
@@ -207,7 +221,7 @@ namespace ProjectManhattan
             explosion.projectile = projectileDef;
             explosion.intendedTarget = intended;
 
-            step.amount.SetIfValue(v => explosion.damAmount = v);
+            step.damageAmount.SetIfValue(v => explosion.damAmount = v);
             step.armorPenetration.SetIfValue(v => explosion.armorPenetration = v);
             step.applyDamageToNeighbors.SetIfValue(v => explosion.applyDamageToExplosionCellsNeighbors = v);
             step.damageFalloff.SetIfValue(v => explosion.damageFalloff = v);

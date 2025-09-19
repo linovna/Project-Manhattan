@@ -34,9 +34,6 @@
     <Reference Include="Assembly-CSharp">
       <HintPath>..\..\..\..\..\RimWorldWin64_Data\Managed\Assembly-CSharp.dll</HintPath>
     </Reference>
-    <Reference Include="Rimatomics">
-      <HintPath>..\..\..\..\..\..\..\workshop\content\294100\1127530465\1.6\Assemblies\Rimatomics.dll</HintPath>
-    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core" />
     <Reference Include="System.Xml.Linq" />
@@ -56,7 +53,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="SmokeThrown.cs" />
+    <Compile Include="NukeCloud.cs" />
     <Compile Include="AoE HediffSeverity Giver\PlaceWorker_CompCauseHediffSeverity_AoE.cs" />
     <Compile Include="AoE HediffSeverity Giver\CompProperties_CompCauseHediffSeverity_AoE.cs" />
     <Compile Include="Radioactive Incidents\GameCondition_RadioactiveFallout.cs" />

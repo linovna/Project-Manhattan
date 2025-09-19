@@ -25,6 +25,7 @@ namespace ProjectManhattan
             cachedParentThingDef = def as ThingDef;
         }
 
+        // Check for configuration errors
         public override IEnumerable<string> ConfigErrors()
         {
             foreach (string error in base.ConfigErrors())
@@ -62,7 +63,7 @@ namespace ProjectManhattan
                         yield return $"compositeExplosions[{i}] has no valid radius.";
                     }
 
-                    if (step.ResolvedDamageDef == null && props?.damageDef == null)
+                    if (step.damageDef == null && props?.damageDef == null)
                     {
                         yield return $"compositeExplosions[{i}] is missing a damageDef.";
                     }
@@ -167,9 +168,11 @@ namespace ProjectManhattan
 
         public DamageDef damageDef;
 
-        public DamageDef damamgeDef;
+        public EffecterDef explosionEffect;
 
-        public int? amount;
+        public int explosionEffectLifetimeTicks;
+
+        public int? damageAmount;
 
         public float? armorPenetration;
 
@@ -216,8 +219,6 @@ namespace ProjectManhattan
         public float? excludeRadius;
 
         public bool? ignoreInstigator;
-
-        public DamageDef ResolvedDamageDef => damageDef ?? damamgeDef;
 
         public float ResolveRadius(ProjectileProperties props)
         {
@@ -304,7 +305,7 @@ namespace ProjectManhattan
 
         public int GetDurationTicks()
         {
-            if (durationMax < durationMin || durationMin < 0)
+            if (durationMax < durationMin || durationMin <= 0)
                 return 0;
             if (durationMin == durationMax)
                 return durationMin;

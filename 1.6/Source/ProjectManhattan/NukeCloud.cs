@@ -6,7 +6,7 @@ using Verse;
 namespace ProjectManhattan
 {
     [StaticConstructorOnStartup]
-    public class SmokeThrown : Mote
+    public class NukeCloud : Mote
     {
         private Vector2 realPosition;
 
