@@ -1,19 +1,27 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using Verse;
 
 namespace ProjectManhattan
 {
     public class PM_ModExtension_SequentialExplosions : DefModExtension
     {
+        private ThingDef cachedParentThingDef;
+
         public List<PM_SequentialExplosionStep> compositeExplosions;
 
         public bool suppressPrimaryExplosion;
 
         public bool ignoreInstigatorByDefault = true;
 
-        public override IEnumerable<string> ConfigErrors(Def def)
+        public override void ResolveReferences(Def def)
         {
-            foreach (string error in base.ConfigErrors(def))
+            base.ResolveReferences(def);
+            cachedParentThingDef = def as ThingDef;
+        }
+
+        public override IEnumerable<string> ConfigErrors()
+        {
+            foreach (string error in base.ConfigErrors())
             {
                 yield return error;
             }
@@ -24,7 +32,7 @@ namespace ProjectManhattan
                 yield break;
             }
 
-            ThingDef thingDef = def as ThingDef;
+            ThingDef thingDef = cachedParentThingDef;
             ProjectileProperties props = thingDef?.projectile;
 
             for (int i = 0; i < compositeExplosions.Count; i++)
@@ -121,3 +129,7 @@ namespace ProjectManhattan
         }
     }
 }
+
+
+
+
