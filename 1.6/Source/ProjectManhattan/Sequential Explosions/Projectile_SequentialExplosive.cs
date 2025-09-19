@@ -134,7 +134,7 @@ namespace ProjectManhattan
             int totalDelay = Math.Max(0, baseDelay) + Math.Max(0, application.countdown);
             int currentTick = Find.TickManager.TicksGame;
 
-            if (totalDelay > 0 || application.reloadMap)
+            if (totalDelay > 0)
             {
                 SequentialExplosionScheduler scheduler = SequentialExplosionScheduler.GetOrCreate(map);
                 if (scheduler != null)
@@ -430,7 +430,7 @@ namespace ProjectManhattan
                 return;
             }
 
-            int durationTicks = application.ResolveDurationTicks();
+            int durationTicks = application.GetDurationTicks();
             if (durationTicks <= 0)
             {
                 Log.Warning($"[Project Manhattan] Sequential game condition application skipped (duration <= 0) on {projectileDef?.defName ?? "unknown"}.");

@@ -95,13 +95,22 @@
         </graphicData>
         <modExtensions>
             <li Class="ProjectManhattan.ModExtension_SequentialExplosions">
+                <suppressPrimaryExplosion>true</suppressPrimaryExplosion>
                 <compositeExplosions>
-                    <!-- Not visible because of the flash, and radius is fixed
                     <li>
-                        <countdown>1</countdown>
-                        <radius>4.9</radius>
-                        <damageDef>Vaporize</damageDef>
-                    </li>-->
+                        <countdown>3</countdown>
+                        <radius>33</radius>
+                        <damageDef>Bomb</damageDef>
+                        <amount>75</amount>
+                        <doVisualEffects>true</doVisualEffects>
+                        <doSoundEffects>true</doSoundEffects>
+                        <explosionSound>Explosion_GiantBomb</explosionSound>
+                        <preExplosionSpawnThingCount>1</preExplosionSpawnThingCount>
+                        <postExplosionSpawnSingleThingDef>PM_RadioactiveCraterHuge</postExplosionSpawnSingleThingDef>
+                        <postExplosionSpawnThingDef>Filth_Ash</postExplosionSpawnThingDef>
+                        <postExplosionSpawnChance>0.40</postExplosionSpawnChance>
+                        <postExplosionSpawnThingCount>1</postExplosionSpawnThingCount>
+                    </li>
                     <li>
                         <countdown>600</countdown>
                         <radius>45</radius>
@@ -157,34 +166,18 @@
                     <li>
                         <countdown>2</countdown>
                         <gameConditionDef>PM_RadioactiveFallout</gameConditionDef>
-                        <duration>150000~600000</duration>
+                        <duration>150000~600000</duration> <!-- 2.5/10 days -->
                         <chancePercent>100</chancePercent>
                     </li>
                 </gameConditionApplications>
             </li>
         </modExtensions>
         <projectile>
-            <!-- Damage -->
-            <damageDef>Bomb</damageDef>
-            <damageAmountBase>75</damageAmountBase>
-            <stoppingPower>1.5</stoppingPower>
-            <!--<armorPenetrationBase>1.3</armorPenetrationBase>-->
-            <explosionRadius>33</explosionRadius>
-            <explosionDelay>3</explosionDelay> <!-- should be greater than </countdown> -->
-            <!-- Misc -->
-            <explosionEffect>PM_NukeExplosion</explosionEffect>
             <flyOverhead>true</flyOverhead>
             <speed>41</speed>
-            <!-- Sound -->
             <soundHitThickRoof>Artillery_HitThickRoof</soundHitThickRoof>
-            <soundExplode>Explosion_GiantBomb</soundExplode>
             <soundImpactAnticipate>MortarRound_PreImpact</soundImpactAnticipate>
             <soundAmbient>MortarRound_Ambient</soundAmbient>
-            <!-- Ash and crater -->
-            <postExplosionSpawnSingleThingDef>PM_RadioactiveCraterHuge</postExplosionSpawnSingleThingDef>
-            <postExplosionSpawnThingDef>Filth_Ash</postExplosionSpawnThingDef>
-            <postExplosionSpawnChance>0.40</postExplosionSpawnChance>
-            <preExplosionSpawnThingCount>1</preExplosionSpawnThingCount>
         </projectile>
     </ThingDef>
 

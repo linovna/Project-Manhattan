@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using RimWorld;
 using Verse;
@@ -147,10 +148,9 @@ namespace ProjectManhattan
                     {
                         yield return $"gameConditionApplications[{i}] has <chancePercent> greater than 100.";
                     }
-
-                    if (application.durationTicks.max <= 0 && application.durationTicks.min <= 0)
+                    if (application.GetDurationTicks() == 0)
                     {
-                        yield return $"gameConditionApplications[{i}] requires a positive <duration>.";
+                        yield return $"gameConditionApplications[{i}] has an invalid duration.";
                     }
                 }
             }
@@ -273,11 +273,11 @@ namespace ProjectManhattan
     {
         public int countdown;
 
-        public bool reloadMap = false;
-
         public GameConditionDef gameConditionDef;
 
-        public IntRange durationTicks = new IntRange(0, 0);
+        public int durationMin;
+
+        public int durationMax;
 
         public float? chancePercent;
 
@@ -302,20 +302,13 @@ namespace ProjectManhattan
             }
         }
 
-        public int ResolveDurationTicks()
+        public int GetDurationTicks()
         {
-            if (durationTicks.max > 0)
-            {
-                return durationTicks.RandomInRange;
-            }
-
-            if (durationTicks.min > 0)
-            {
-                return durationTicks.min;
-            }
-
-            return 0;
+            if (durationMax < durationMin || durationMin < 0)
+                return 0;
+            if (durationMin == durationMax)
+                return durationMin;
+            return Rand.RangeInclusive(durationMin, durationMax);
         }
     }
 }
-
