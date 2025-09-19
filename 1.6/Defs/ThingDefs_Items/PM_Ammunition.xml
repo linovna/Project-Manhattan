@@ -94,15 +94,15 @@
             <shaderType>TransparentPostLight</shaderType>
         </graphicData>
         <modExtensions>
-            <li Class="Fortified.ModExtension_ExpolsionWithConditions">
+            <!--<li Class="Fortified.ModExtension_ExpolsionWithConditions">
                 <conditions>
                     <li>
                         <conditionDef>PM_RadioactiveFallout</conditionDef>
                         <percent>100</percent>
-                        <duration>150000~600000</duration> <!-- 2.5-10 days -->
+                        <duration>150000~600000</duration> <!- 2.5-10 days ->
                     </li>
                 </conditions>
-            </li>
+            </li>-->
             <li Class="ProjectManhattan.ModExtension_SequentialExplosions">
                 <compositeExplosions>
                     <!-- Not visible because of the flash, and radius is fixed
@@ -110,7 +110,7 @@
                         <countdown>1</countdown>
                         <radius>4.9</radius>
                         <damageDef>Vaporize</damageDef>
-                    </li>
+                    </li>-->
                     <li>
                         <countdown>600</countdown>
                         <radius>45</radius>
@@ -139,10 +139,12 @@
                         <amount>800</amount>
                         <postExplosionSpawnThingDef>Filth_Ash</postExplosionSpawnThingDef>
                         <postExplosionSpawnChance>0.4</postExplosionSpawnChance>
-                        <postExplosionSpawnThingCount>1</postExplosionSpawnThingCount> <!- each time the spawn chance is reached, x will be spawned ->
-                    </li>-->
+                        <postExplosionSpawnThingCount>1</postExplosionSpawnThingCount>
+                    </li>
+                </compositeExplosions>
+                <hediffApplications>
                     <li>
-                        <countdown>300</countdown>
+                        <countdown>2</countdown>
                         <radius>45</radius>
                         <hediffDef>PM_FatalRadiationExposure</hediffDef>
                         <maxSeverity>3</maxSeverity>
@@ -151,18 +153,15 @@
                         <affectsMechanoids>false</affectsMechanoids>
                     </li>
                     <li>
-                        <countdown>600</countdown>
+                        <countdown>2</countdown>
                         <radius>80</radius>
                         <hediffDef>PM_RadiationExposure</hediffDef>
                         <maxSeverity>10</maxSeverity>
                         <minSeverity>1</minSeverity>
                         <minFullSeverityRadius>40</minFullSeverityRadius>
                         <affectsMechanoids>false</affectsMechanoids>
-                        <postExplosionSpawnThingDef>Filth_Ash</postExplosionSpawnThingDef>
-                        <postExplosionSpawnChance>0.1</postExplosionSpawnChance>
-                        <postExplosionSpawnThingCount>1</postExplosionSpawnThingCount>
                     </li>
-                </compositeExplosions>
+                </hediffApplications>
             </li>
         </modExtensions>
         <projectile>

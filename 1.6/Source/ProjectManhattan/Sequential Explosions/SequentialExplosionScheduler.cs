@@ -6,7 +6,7 @@ namespace ProjectManhattan
     public class SequentialExplosionScheduler : MapComponent
     {
         private readonly List<QueuedExplosion> queuedExplosions = new List<QueuedExplosion>();
-        private readonly List<QueuedHediffBurst> queuedHediffBursts = new List<QueuedHediffBurst>();
+        private readonly List<QueuedHediffApplication> queuedHediffApplications = new List<QueuedHediffApplication>();
 
         public SequentialExplosionScheduler(Map map) : base(map)
         {
@@ -14,12 +14,13 @@ namespace ProjectManhattan
 
         public override void MapComponentTick()
         {
-            if (queuedExplosions.Count == 0 && queuedHediffBursts.Count == 0)
+            if (queuedExplosions.Count == 0 && queuedHediffApplications.Count == 0)
             {
                 return;
             }
 
             int currentTick = Find.TickManager.TicksGame;
+
             for (int i = queuedExplosions.Count - 1; i >= 0; i--)
             {
                 QueuedExplosion queued = queuedExplosions[i];
@@ -50,31 +51,29 @@ namespace ProjectManhattan
                     0);
             }
 
-            for (int i = queuedHediffBursts.Count - 1; i >= 0; i--)
+            for (int i = queuedHediffApplications.Count - 1; i >= 0; i--)
             {
-                QueuedHediffBurst queued = queuedHediffBursts[i];
+                QueuedHediffApplication queued = queuedHediffApplications[i];
                 if (currentTick < queued.triggerTick)
                 {
                     continue;
                 }
 
-                queuedHediffBursts.RemoveAt(i);
+                queuedHediffApplications.RemoveAt(i);
 
-                if (queued.step == null)
+                if (queued.application == null)
                 {
                     continue;
                 }
 
-                Projectile_SequentialExplosive.ApplyHediffBurst(
-                    queued.step,
+                Projectile_SequentialExplosive.ExecuteHediffApplication(
+                    queued.application,
                     map,
                     queued.center,
                     queued.instigator,
-                    queued.extension,
                     queued.props,
                     queued.projectileDef,
-                    queued.weapon,
-                    queued.intended);
+                    queued.extension);
             }
         }
 
@@ -120,23 +119,21 @@ namespace ProjectManhattan
             });
         }
 
-        public void QueueHediffBurst(SequentialExplosionStep step, IntVec3 center, Thing instigator, ThingDef weapon, ThingDef projectileDef, Thing intended, ProjectileProperties props, ModExtension_SequentialExplosions extension, int triggerTick)
+        public void QueueHediffApplication(SequentialHediffApplication application, IntVec3 center, Thing instigator, ProjectileProperties props, ThingDef projectileDef, ModExtension_SequentialExplosions extension, int triggerTick)
         {
-            if (step == null)
+            if (application == null)
             {
                 return;
             }
 
-            queuedHediffBursts.Add(new QueuedHediffBurst
+            queuedHediffApplications.Add(new QueuedHediffApplication
             {
                 triggerTick = triggerTick,
-                step = step,
+                application = application,
                 center = center,
                 instigator = instigator,
-                weapon = weapon,
-                projectileDef = projectileDef,
-                intended = intended,
                 props = props,
+                projectileDef = projectileDef,
                 extension = extension
             });
         }
@@ -156,19 +153,15 @@ namespace ProjectManhattan
             public ModExtension_SequentialExplosions extension;
         }
 
-        private struct QueuedHediffBurst
+        private struct QueuedHediffApplication
         {
             public int triggerTick;
-            public SequentialExplosionStep step;
+            public SequentialHediffApplication application;
             public IntVec3 center;
             public Thing instigator;
-            public ThingDef weapon;
-            public ThingDef projectileDef;
-            public Thing intended;
             public ProjectileProperties props;
+            public ThingDef projectileDef;
             public ModExtension_SequentialExplosions extension;
         }
     }
 }
-
-

@@ -10,8 +10,8 @@ namespace ProjectManhattan
     public class Projectile_SequentialExplosive : Projectile_Explosive
     {
         private static readonly FieldInfo StartTickField = typeof(Explosion).GetField("startTick", BindingFlags.Instance | BindingFlags.NonPublic);
-        private static readonly HashSet<Pawn> HediffBurstPawnSet = new HashSet<Pawn>();
-        private static readonly List<Pawn> HediffBurstPawnList = new List<Pawn>();
+        private static readonly HashSet<Pawn> HediffApplicationPawnSet = new HashSet<Pawn>();
+        private static readonly List<Pawn> HediffApplicationPawnList = new List<Pawn>();
 
         protected override void Explode()
         {
@@ -42,14 +42,25 @@ namespace ProjectManhattan
                 Destroy(DestroyMode.Vanish);
             }
 
-            if (extension == null || extension.compositeExplosions.NullOrEmpty())
+            if (extension == null)
             {
                 return;
             }
 
-            foreach (SequentialExplosionStep step in extension.compositeExplosions)
+            if (!extension.compositeExplosions.NullOrEmpty())
             {
-                ScheduleExplosion(step, map, center, instigator, weapon, projectileDef, intended, props, fallbackDamage, fallbackArmorPen, baseDelay, extension);
+                foreach (SequentialExplosionStep step in extension.compositeExplosions)
+                {
+                    ScheduleExplosion(step, map, center, instigator, weapon, projectileDef, intended, props, fallbackDamage, fallbackArmorPen, baseDelay, extension);
+                }
+            }
+
+            if (!extension.hediffApplications.NullOrEmpty())
+            {
+                foreach (SequentialHediffApplication application in extension.hediffApplications)
+                {
+                    ScheduleHediffApplication(application, map, center, instigator, projectileDef, props, baseDelay, extension);
+                }
             }
         }
 
@@ -98,27 +109,11 @@ namespace ProjectManhattan
                 return;
             }
 
-            bool hediffBurst = step.HasHediffBurst;
-            DamageDef damageDef;
-
-            if (hediffBurst)
+            DamageDef damageDef = step.ResolvedDamageDef ?? props?.damageDef;
+            if (damageDef == null)
             {
-                if (step.hediffDef == null)
-                {
-                    Log.Warning($"[Project Manhattan] Sequential hediff burst skipped (missing hediffDef) on {projectileDef?.defName ?? "unknown"}.");
-                    return;
-                }
-
-                damageDef = step.ResolvedDamageDef ?? DamageDefOf.Stun;
-            }
-            else
-            {
-                damageDef = step.ResolvedDamageDef ?? props?.damageDef;
-                if (damageDef == null)
-                {
-                    Log.Warning($"[Project Manhattan] Sequential explosion skipped (missing damageDef) on {projectileDef?.defName ?? "unknown"}.");
-                    return;
-                }
+                Log.Warning($"[Project Manhattan] Sequential explosion skipped (missing damageDef) on {projectileDef?.defName ?? "unknown"}.");
+                return;
             }
 
             Explosion explosion = (Explosion)GenSpawn.Spawn(ThingDefOf.Explosion, center, map);
@@ -157,23 +152,11 @@ namespace ProjectManhattan
             explosion.projectile = projectileDef;
             explosion.intendedTarget = intended;
 
-            if (!hediffBurst)
-            {
-                step.amount.SetIfValue(v => explosion.damAmount = v);
-                step.armorPenetration.SetIfValue(v => explosion.armorPenetration = v);
-                step.applyDamageToNeighbors.SetIfValue(v => explosion.applyDamageToExplosionCellsNeighbors = v);
-                step.damageFalloff.SetIfValue(v => explosion.damageFalloff = v);
-                step.chanceToStartFire.SetIfValue(v => explosion.chanceToStartFire = v);
-            }
-            else
-            {
-                explosion.damAmount = 0;
-                explosion.armorPenetration = 0f;
-                explosion.applyDamageToExplosionCellsNeighbors = false;
-                explosion.damageFalloff = false;
-                explosion.chanceToStartFire = 0f;
-            }
-
+            step.amount.SetIfValue(v => explosion.damAmount = v);
+            step.armorPenetration.SetIfValue(v => explosion.armorPenetration = v);
+            step.applyDamageToNeighbors.SetIfValue(v => explosion.applyDamageToExplosionCellsNeighbors = v);
+            step.damageFalloff.SetIfValue(v => explosion.damageFalloff = v);
+            step.chanceToStartFire.SetIfValue(v => explosion.chanceToStartFire = v);
             step.preExplosionSpawnThingDef.SetIfNotNull(v => explosion.preExplosionSpawnThingDef = v);
             step.preExplosionSpawnChance.SetIfValue(v => explosion.preExplosionSpawnChance = v);
             step.preExplosionSpawnThingCount.SetIfValue(v => explosion.preExplosionSpawnThingCount = v);
@@ -209,123 +192,151 @@ namespace ProjectManhattan
             SoundDef sound = step.explosionSound ?? props?.soundExplode;
             explosion.StartExplosion(sound, ignoredThings);
 
-            int? scheduledTick = null;
-            if (totalDelay > 0)
+            if (totalDelay > 0 && StartTickField != null)
             {
-                int tick = Find.TickManager.TicksGame + Math.Max(0, totalDelay);
-                if (tick <= Find.TickManager.TicksGame)
+                int targetTick = Find.TickManager.TicksGame + Math.Max(0, totalDelay);
+                if (targetTick <= Find.TickManager.TicksGame)
                 {
-                    tick = Find.TickManager.TicksGame + 1;
+                    targetTick = Find.TickManager.TicksGame + 1;
                 }
-                scheduledTick = tick;
-            }
 
-            if (scheduledTick.HasValue && StartTickField != null)
-            {
-                StartTickField.SetValue(explosion, scheduledTick.Value);
-            }
-
-            if (hediffBurst)
-            {
-                if (scheduledTick.HasValue)
-                {
-                    SequentialExplosionScheduler scheduler = SequentialExplosionScheduler.GetOrCreate(map);
-                    if (scheduler != null)
-                    {
-                        scheduler.QueueHediffBurst(step, center, instigator, weapon, projectileDef, intended, props, extension, scheduledTick.Value);
-                    }
-                    else
-                    {
-                        Log.Warning("[Project Manhattan] Unable to queue hediff burst; applying immediately.");
-                        ApplyHediffBurst(step, map, center, instigator, extension, props, projectileDef, weapon, intended);
-                    }
-                }
-                else
-                {
-                    ApplyHediffBurst(step, map, center, instigator, extension, props, projectileDef, weapon, intended);
-                }
+                StartTickField.SetValue(explosion, targetTick);
             }
         }
 
-        internal static void ApplyHediffBurst(SequentialExplosionStep step, Map map, IntVec3 center, Thing instigator, ModExtension_SequentialExplosions extension, ProjectileProperties props, ThingDef projectileDef, ThingDef weapon, Thing intended)
+        private void ScheduleHediffApplication(SequentialHediffApplication application, Map map, IntVec3 center, Thing instigator, ThingDef projectileDef, ProjectileProperties props, int baseDelay, ModExtension_SequentialExplosions extension)
         {
-            if (step == null || map == null || !step.HasHediffBurst || step.hediffDef == null)
+            if (application == null)
             {
                 return;
             }
 
-            float radius = step.ResolveRadius(props);
+            int totalDelay = Math.Max(0, baseDelay) + Math.Max(0, application.countdown);
+            int currentTick = Find.TickManager.TicksGame;
+
+            if (totalDelay > 0 || application.reloadMap)
+            {
+                SequentialExplosionScheduler scheduler = SequentialExplosionScheduler.GetOrCreate(map);
+                if (scheduler != null)
+                {
+                    int targetTick = currentTick + Math.Max(1, totalDelay);
+                    scheduler.QueueHediffApplication(application, center, instigator, props, projectileDef, extension, targetTick);
+                    return;
+                }
+
+                Log.Warning("[Project Manhattan] Unable to queue sequential hediff application; applying immediately.");
+            }
+
+            ExecuteHediffApplication(application, map, center, instigator, props, projectileDef, extension);
+        }
+
+        internal static void ExecuteHediffApplication(SequentialHediffApplication application, Map map, IntVec3 center, Thing instigator, ProjectileProperties props, ThingDef projectileDef, ModExtension_SequentialExplosions extension)
+        {
+            if (application == null || map == null)
+            {
+                return;
+            }
+
+            HediffDef hediffDef = application.hediffDef;
+            if (hediffDef == null)
+            {
+                Log.Warning($"[Project Manhattan] Sequential hediff application skipped (missing hediffDef) on {projectileDef?.defName ?? "unknown"}.");
+                return;
+            }
+
+            float radius = application.ResolveRadius(props);
             if (radius <= 0f)
             {
-                Log.Warning($"[Project Manhattan] Sequential hediff burst skipped (radius <= 0) on {projectileDef?.defName ?? "unknown"}.");
+                Log.Warning($"[Project Manhattan] Sequential hediff application skipped (radius <= 0) on {projectileDef?.defName ?? "unknown"}.");
                 return;
             }
 
-            float maxSeverity = step.MaxSeverityOrDefault;
+            float maxSeverity = application.MaxSeverityOrDefault;
             if (maxSeverity <= 0f)
             {
                 return;
             }
 
-            float minSeverity = Mathf.Clamp(step.MinSeverityOrDefault, 0f, maxSeverity);
-            float minFullRadius = Mathf.Clamp(step.MinFullSeverityRadiusOrDefault, 0f, radius);
+            float minSeverity = Mathf.Clamp(application.MinSeverityOrDefault, 0f, maxSeverity);
+            float minFullRadius = Mathf.Clamp(application.MinFullSeverityRadiusOrDefault, 0f, radius);
 
-            bool affectsMechanoids = step.AffectsMechanoids;
-            bool ignoreInstigator = step.ignoreInstigator ?? extension?.ignoreInstigatorByDefault ?? false;
+            bool affectsMechanoids = application.AffectsMechanoids;
+            bool ignoreInstigator = application.ignoreInstigator ?? extension?.ignoreInstigatorByDefault ?? false;
             Pawn instigatorPawn = instigator as Pawn;
+
             Vector3 centerVector = center.ToVector3Shifted();
+            float radiusSquared = radius * radius;
 
-            HediffBurstPawnSet.Clear();
-            HediffBurstPawnList.Clear();
+            HediffApplicationPawnSet.Clear();
+            HediffApplicationPawnList.Clear();
 
-            foreach (IntVec3 cell in GenRadial.RadialCellsAround(center, radius, true))
+            void RegisterPawnIfEligible(Pawn pawn, Vector3 assumedPosition, bool requireSpawned)
             {
-                if (!cell.InBounds(map))
+                if (pawn == null || pawn.health == null || pawn.Destroyed || pawn.Dead)
                 {
-                    continue;
+                    return;
                 }
 
-                List<Thing> thingList = map.thingGrid.ThingsListAtFast(cell);
-                for (int i = 0; i < thingList.Count; i++)
+                Map pawnMap = requireSpawned ? pawn.Map : pawn.MapHeld;
+                if (pawnMap != map)
                 {
-                    Pawn pawn = thingList[i] as Pawn;
-                    if (pawn == null)
-                    {
-                        continue;
-                    }
+                    return;
+                }
 
-                    if (!pawn.Spawned || pawn.Destroyed || pawn.Dead || pawn.health == null)
-                    {
-                        continue;
-                    }
+                if (requireSpawned && !pawn.Spawned)
+                {
+                    return;
+                }
 
-                    if (!affectsMechanoids && pawn.RaceProps != null && pawn.RaceProps.IsMechanoid)
-                    {
-                        continue;
-                    }
+                if (!affectsMechanoids && pawn.RaceProps != null && pawn.RaceProps.IsMechanoid)
+                {
+                    return;
+                }
 
-                    if (ignoreInstigator && pawn == instigatorPawn)
-                    {
-                        continue;
-                    }
+                if (ignoreInstigator && pawn == instigatorPawn)
+                {
+                    return;
+                }
 
-                    if (HediffBurstPawnSet.Add(pawn))
+                if ((assumedPosition - centerVector).sqrMagnitude > radiusSquared)
+                {
+                    return;
+                }
+
+                if (HediffApplicationPawnSet.Add(pawn))
+                {
+                    HediffApplicationPawnList.Add(pawn);
+                }
+            }
+
+            IReadOnlyList<Pawn> pawnsOnMap = map.mapPawns?.AllPawnsSpawned;
+            if (pawnsOnMap != null)
+            {
+                for (int i = 0; i < pawnsOnMap.Count; i++)
+                {
+                    Pawn pawn = pawnsOnMap[i];
+                    RegisterPawnIfEligible(pawn, pawn.DrawPos, true);
+
+                    Thing carriedThing = pawn.carryTracker?.CarriedThing;
+                    if (carriedThing is Pawn carriedPawn)
                     {
-                        HediffBurstPawnList.Add(pawn);
+                        RegisterPawnIfEligible(carriedPawn, pawn.DrawPos, false);
                     }
                 }
             }
 
-            if (HediffBurstPawnList.Count == 0)
+            if (HediffApplicationPawnList.Count == 0)
             {
-                HediffBurstPawnSet.Clear();
+                HediffApplicationPawnSet.Clear();
+                HediffApplicationPawnList.Clear();
                 return;
             }
 
-            float hediffMax = step.hediffDef.maxSeverity > 0f ? step.hediffDef.maxSeverity : float.PositiveInfinity;
+            float hediffMax = hediffDef.maxSeverity > 0f ? hediffDef.maxSeverity : float.PositiveInfinity;
 
-            foreach (Pawn pawn in HediffBurstPawnList)
+            for (int i = 0; i < HediffApplicationPawnList.Count; i++)
             {
+                Pawn pawn = HediffApplicationPawnList[i];
                 Vector3 pawnPos = pawn.DrawPos;
                 float distance = Vector3.Distance(centerVector, pawnPos);
 
@@ -353,18 +364,16 @@ namespace ProjectManhattan
 
                 try
                 {
-                    HealthUtility.AdjustSeverity(pawn, step.hediffDef, severity);
+                    HealthUtility.AdjustSeverity(pawn, hediffDef, severity);
                 }
                 catch (Exception ex)
                 {
-                    Log.Error($"[Project Manhattan] Failed to apply sequential hediff burst ({step.hediffDef?.defName ?? "unknown"}) on {pawn?.LabelShort ?? "unknown"}: {ex}");
+                    Log.Error($"[Project Manhattan] Failed to apply sequential hediff ({hediffDef?.defName ?? "unknown"}) on {pawn?.LabelShort ?? "unknown"}: {ex}");
                 }
             }
 
-            HediffBurstPawnSet.Clear();
-            HediffBurstPawnList.Clear();
+            HediffApplicationPawnSet.Clear();
+            HediffApplicationPawnList.Clear();
         }
     }
 }
-
-

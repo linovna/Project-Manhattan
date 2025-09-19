@@ -7,6 +7,8 @@ namespace ProjectManhattan
     {
         public List<SequentialExplosionStep> compositeExplosions;
 
+        public List<SequentialHediffApplication> hediffApplications;
+
         public bool suppressPrimaryExplosion;
 
         public bool ignoreInstigatorByDefault = true;
@@ -26,65 +28,92 @@ namespace ProjectManhattan
                 yield return error;
             }
 
-            if (compositeExplosions.NullOrEmpty())
+            bool hasCompositeExplosions = !compositeExplosions.NullOrEmpty();
+            bool hasHediffApplications = !hediffApplications.NullOrEmpty();
+
+            if (!hasCompositeExplosions && !hasHediffApplications)
             {
-                yield return "requires at least one composite explosion entry.";
+                yield return "requires at least one composite explosion or hediff application entry.";
                 yield break;
             }
 
             ThingDef thingDef = cachedParentThingDef;
             ProjectileProperties props = thingDef?.projectile;
 
-            for (int i = 0; i < compositeExplosions.Count; i++)
+            if (hasCompositeExplosions)
             {
-                SequentialExplosionStep step = compositeExplosions[i];
-                if (step == null)
+                for (int i = 0; i < compositeExplosions.Count; i++)
                 {
-                    yield return $"compositeExplosions[{i}] is null.";
-                    continue;
-                }
-
-                float resolvedRadius = step.ResolveRadius(props);
-                if (resolvedRadius <= 0f)
-                {
-                    yield return $"compositeExplosions[{i}] has no valid radius.";
-                }
-
-                if (!step.HasHediffBurst && step.ResolvedDamageDef == null && props?.damageDef == null)
-                {
-                    yield return $"compositeExplosions[{i}] is missing a damageDef.";
-                }
-
-                if (step.HasHediffBurst)
-                {
-                    if (step.maxSeverity == null)
+                    SequentialExplosionStep step = compositeExplosions[i];
+                    if (step == null)
                     {
-                        yield return $"compositeExplosions[{i}] requires <maxSeverity> when <hediffDef> is defined.";
-                    }
-                    else if (step.maxSeverity.Value < 0f)
-                    {
-                        yield return $"compositeExplosions[{i}] has a negative <maxSeverity>.";
+                        yield return $"compositeExplosions[{i}] is null.";
+                        continue;
                     }
 
-                    float minSeverity = step.minSeverity ?? 0f;
+                    float resolvedRadius = step.ResolveRadius(props);
+                    if (resolvedRadius <= 0f)
+                    {
+                        yield return $"compositeExplosions[{i}] has no valid radius.";
+                    }
+
+                    if (step.ResolvedDamageDef == null && props?.damageDef == null)
+                    {
+                        yield return $"compositeExplosions[{i}] is missing a damageDef.";
+                    }
+                }
+            }
+
+            if (hasHediffApplications)
+            {
+                for (int i = 0; i < hediffApplications.Count; i++)
+                {
+                    SequentialHediffApplication application = hediffApplications[i];
+                    if (application == null)
+                    {
+                        yield return $"hediffApplications[{i}] is null.";
+                        continue;
+                    }
+
+                    float resolvedRadius = application.ResolveRadius(props);
+                    if (resolvedRadius <= 0f)
+                    {
+                        yield return $"hediffApplications[{i}] has no valid radius.";
+                    }
+
+                    if (application.hediffDef == null)
+                    {
+                        yield return $"hediffApplications[{i}] is missing <hediffDef>.";
+                    }
+
+                    if (application.maxSeverity == null)
+                    {
+                        yield return $"hediffApplications[{i}] requires <maxSeverity>.";
+                    }
+                    else if (application.maxSeverity.Value < 0f)
+                    {
+                        yield return $"hediffApplications[{i}] has a negative <maxSeverity>.";
+                    }
+
+                    float minSeverity = application.minSeverity ?? 0f;
                     if (minSeverity < 0f)
                     {
-                        yield return $"compositeExplosions[{i}] has a negative <minSeverity>.";
+                        yield return $"hediffApplications[{i}] has a negative <minSeverity>.";
                     }
 
-                    if (step.maxSeverity.HasValue && minSeverity > step.maxSeverity.Value)
+                    if (application.maxSeverity.HasValue && minSeverity > application.maxSeverity.Value)
                     {
-                        yield return $"compositeExplosions[{i}] has <minSeverity> greater than <maxSeverity>.";
+                        yield return $"hediffApplications[{i}] has <minSeverity> greater than <maxSeverity>.";
                     }
 
-                    float minFull = step.minFullSeverityRadius ?? 0f;
+                    float minFull = application.minFullSeverityRadius ?? 0f;
                     if (minFull < 0f)
                     {
-                        yield return $"compositeExplosions[{i}] has a negative <minFullSeverityRadius>.";
+                        yield return $"hediffApplications[{i}] has a negative <minFullSeverityRadius>.";
                     }
                     else if (resolvedRadius > 0f && minFull > resolvedRadius)
                     {
-                        yield return $"compositeExplosions[{i}] has <minFullSeverityRadius> greater than its radius.";
+                        yield return $"hediffApplications[{i}] has <minFullSeverityRadius> greater than its radius.";
                     }
                 }
             }
@@ -151,27 +180,7 @@ namespace ProjectManhattan
 
         public bool? ignoreInstigator;
 
-        public HediffDef hediffDef;
-
-        public bool? affectsMechanoids;
-
-        public float? maxSeverity;
-
-        public float? minSeverity;
-
-        public float? minFullSeverityRadius;
-
         public DamageDef ResolvedDamageDef => damageDef ?? damamgeDef;
-
-        public bool HasHediffBurst => hediffDef != null;
-
-        public bool AffectsMechanoids => affectsMechanoids ?? false;
-
-        public float MaxSeverityOrDefault => maxSeverity ?? 0f;
-
-        public float MinSeverityOrDefault => minSeverity ?? 0f;
-
-        public float MinFullSeverityRadiusOrDefault => minFullSeverityRadius ?? 0f;
 
         public float ResolveRadius(ProjectileProperties props)
         {
@@ -182,5 +191,44 @@ namespace ProjectManhattan
 
             return props?.explosionRadius ?? 0f;
         }
+    }
+
+    public class SequentialHediffApplication
+    {
+        public int countdown;
+
+        public bool reloadMap = false;
+
+        public float radius = -1f;
+
+        public HediffDef hediffDef;
+
+        public bool? affectsMechanoids;
+
+        public float? maxSeverity;
+
+        public float? minSeverity;
+
+        public float? minFullSeverityRadius;
+
+        public bool? ignoreInstigator;
+
+        public float ResolveRadius(ProjectileProperties props)
+        {
+            if (radius > 0f)
+            {
+                return radius;
+            }
+
+            return props?.explosionRadius ?? 0f;
+        }
+
+        public bool AffectsMechanoids => affectsMechanoids ?? false;
+
+        public float MaxSeverityOrDefault => maxSeverity ?? 0f;
+
+        public float MinSeverityOrDefault => minSeverity ?? 0f;
+
+        public float MinFullSeverityRadiusOrDefault => minFullSeverityRadius ?? 0f;
     }
 }
