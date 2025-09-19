@@ -6,6 +6,7 @@ namespace ProjectManhattan
     public class SequentialExplosionScheduler : MapComponent
     {
         private readonly List<QueuedExplosion> queuedExplosions = new List<QueuedExplosion>();
+        private readonly List<QueuedHediffBurst> queuedHediffBursts = new List<QueuedHediffBurst>();
 
         public SequentialExplosionScheduler(Map map) : base(map)
         {
@@ -13,7 +14,7 @@ namespace ProjectManhattan
 
         public override void MapComponentTick()
         {
-            if (queuedExplosions.Count == 0)
+            if (queuedExplosions.Count == 0 && queuedHediffBursts.Count == 0)
             {
                 return;
             }
@@ -47,6 +48,33 @@ namespace ProjectManhattan
                     queued.fallbackArmorPen,
                     queued.extension,
                     0);
+            }
+
+            for (int i = queuedHediffBursts.Count - 1; i >= 0; i--)
+            {
+                QueuedHediffBurst queued = queuedHediffBursts[i];
+                if (currentTick < queued.triggerTick)
+                {
+                    continue;
+                }
+
+                queuedHediffBursts.RemoveAt(i);
+
+                if (queued.step == null)
+                {
+                    continue;
+                }
+
+                Projectile_SequentialExplosive.ApplyHediffBurst(
+                    queued.step,
+                    map,
+                    queued.center,
+                    queued.instigator,
+                    queued.extension,
+                    queued.props,
+                    queued.projectileDef,
+                    queued.weapon,
+                    queued.intended);
             }
         }
 
@@ -92,6 +120,27 @@ namespace ProjectManhattan
             });
         }
 
+        public void QueueHediffBurst(SequentialExplosionStep step, IntVec3 center, Thing instigator, ThingDef weapon, ThingDef projectileDef, Thing intended, ProjectileProperties props, ModExtension_SequentialExplosions extension, int triggerTick)
+        {
+            if (step == null)
+            {
+                return;
+            }
+
+            queuedHediffBursts.Add(new QueuedHediffBurst
+            {
+                triggerTick = triggerTick,
+                step = step,
+                center = center,
+                instigator = instigator,
+                weapon = weapon,
+                projectileDef = projectileDef,
+                intended = intended,
+                props = props,
+                extension = extension
+            });
+        }
+
         private struct QueuedExplosion
         {
             public int triggerTick;
@@ -106,5 +155,20 @@ namespace ProjectManhattan
             public float fallbackArmorPen;
             public ModExtension_SequentialExplosions extension;
         }
+
+        private struct QueuedHediffBurst
+        {
+            public int triggerTick;
+            public SequentialExplosionStep step;
+            public IntVec3 center;
+            public Thing instigator;
+            public ThingDef weapon;
+            public ThingDef projectileDef;
+            public Thing intended;
+            public ProjectileProperties props;
+            public ModExtension_SequentialExplosions extension;
+        }
     }
 }
+
+

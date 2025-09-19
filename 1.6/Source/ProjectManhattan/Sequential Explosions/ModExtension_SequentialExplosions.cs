@@ -44,15 +44,48 @@ namespace ProjectManhattan
                     continue;
                 }
 
-                if (step.ResolvedDamageDef == null && props?.damageDef == null)
+                float resolvedRadius = step.ResolveRadius(props);
+                if (resolvedRadius <= 0f)
+                {
+                    yield return $"compositeExplosions[{i}] has no valid radius.";
+                }
+
+                if (!step.HasHediffBurst && step.ResolvedDamageDef == null && props?.damageDef == null)
                 {
                     yield return $"compositeExplosions[{i}] is missing a damageDef.";
                 }
 
-                float resolvedRadius = step.radius > 0f ? step.radius : props?.explosionRadius ?? 0f;
-                if (resolvedRadius <= 0f)
+                if (step.HasHediffBurst)
                 {
-                    yield return $"compositeExplosions[{i}] has no valid radius.";
+                    if (step.maxSeverity == null)
+                    {
+                        yield return $"compositeExplosions[{i}] requires <maxSeverity> when <hediffDef> is defined.";
+                    }
+                    else if (step.maxSeverity.Value < 0f)
+                    {
+                        yield return $"compositeExplosions[{i}] has a negative <maxSeverity>.";
+                    }
+
+                    float minSeverity = step.minSeverity ?? 0f;
+                    if (minSeverity < 0f)
+                    {
+                        yield return $"compositeExplosions[{i}] has a negative <minSeverity>.";
+                    }
+
+                    if (step.maxSeverity.HasValue && minSeverity > step.maxSeverity.Value)
+                    {
+                        yield return $"compositeExplosions[{i}] has <minSeverity> greater than <maxSeverity>.";
+                    }
+
+                    float minFull = step.minFullSeverityRadius ?? 0f;
+                    if (minFull < 0f)
+                    {
+                        yield return $"compositeExplosions[{i}] has a negative <minFullSeverityRadius>.";
+                    }
+                    else if (resolvedRadius > 0f && minFull > resolvedRadius)
+                    {
+                        yield return $"compositeExplosions[{i}] has <minFullSeverityRadius> greater than its radius.";
+                    }
                 }
             }
         }
@@ -118,7 +151,27 @@ namespace ProjectManhattan
 
         public bool? ignoreInstigator;
 
+        public HediffDef hediffDef;
+
+        public bool? affectsMechanoids;
+
+        public float? maxSeverity;
+
+        public float? minSeverity;
+
+        public float? minFullSeverityRadius;
+
         public DamageDef ResolvedDamageDef => damageDef ?? damamgeDef;
+
+        public bool HasHediffBurst => hediffDef != null;
+
+        public bool AffectsMechanoids => affectsMechanoids ?? false;
+
+        public float MaxSeverityOrDefault => maxSeverity ?? 0f;
+
+        public float MinSeverityOrDefault => minSeverity ?? 0f;
+
+        public float MinFullSeverityRadiusOrDefault => minFullSeverityRadius ?? 0f;
 
         public float ResolveRadius(ProjectileProperties props)
         {

@@ -69,7 +69,7 @@
     <Compile Include="Sequential Explosions\SequentialExplosionScheduler.cs" />
     <Compile Include="Radiation Hediff\HediffComp_ImmunizableRadiation.cs" />
     <Compile Include="Potassium Iodide\HediffCompProperties_TargetedSeverityPerDay.cs" />
-    <Compile Include="Radiation Hediff\Hediff_FatalRad.cs" />
+    <Compile Include="Radiation Hediff\Hediff_RadiationBurn.cs" />
     <Compile Include="Potassium Iodide\HediffComp_ChangeSeverity.cs" />
     <Compile Include="Nuclear Reactor\CompRefuelableScaledConsumption.cs" />
     <Compile Include="Nuclear Reactor\CompPowerPlantNuclear.cs" />
