@@ -52,7 +52,8 @@
     <ThingDef ParentName="ShellBase">
         <defName>PM_Shell_TacticalNuke</defName>
         <label>tactical nuclear warhead</label>
-        <description>A rudimentary nuclear warhead designed for use in artillery. While not as powerful as its high-yield counterparts, it is still capable of causing massive destruction.</description>
+        <description>A rudimentary nuclear warhead designed for use in artillery. While not as powerful as its high-yield counterparts, it is still capable of causing massive destruction. 
+            \nAs with most low-yield nuclear weapons, its lethal radius from neutron radiation extends beyond that of the blast.</description>
         <graphicData>
             <texPath>ProjectManhattan/Things/TacticalNuke</texPath>
             <graphicClass>Graphic_StackCount</graphicClass>

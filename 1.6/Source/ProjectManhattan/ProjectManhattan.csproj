@@ -56,12 +56,14 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="PM_SmokeThrown.cs" />
     <Compile Include="PM_PlaceWorker_CompCauseHediffSeverity_AoE.cs" />
     <Compile Include="PM_CompProperties_CompCauseHediffSeverity_AoE.cs" />
     <Compile Include="PM_GameCondition_RadioactiveFallout.cs" />
     <Compile Include="PM_IncidentWorker_RadioactiveLeak.cs" />
     <Compile Include="PM_CompCauseHediffSeverity_AoE.cs" />
     <Compile Include="PM_RadioactiveIncidentUtility.cs" />
+    <Compile Include="PM_Projectile_SequentialExplosive.cs" />
     <Compile Include="PM_HediffComp_ImmunizableRadiation.cs" />
     <Compile Include="PM_HediffCompProperties_TargetedSeverityPerDay.cs" />
     <Compile Include="PM_Hediff_FatalRad.cs" />

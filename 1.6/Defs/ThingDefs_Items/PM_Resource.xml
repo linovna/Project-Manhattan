@@ -107,7 +107,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>PM_EnrichedUranium</defName>
     <label>enriched uranium</label>
-    <description>A small amount of enriched uranium, refined to concentrations suitable for civilian nuclear power. Extremely radioactive and hazardous to handle, it requires specialized equipment and strict precautions to store or use safely.</description>
+    <description>A small amount of enriched uranium, refined to concentrations suitable for civilian nuclear power (3-5%). Radioactive and hazardous to handle, it requires specialized equipment and strict precautions to store or use safely.</description>
     <graphicData>
       <texPath>ProjectManhattan/Things/EnrichedUranium</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
@@ -132,8 +132,8 @@
   <!-- ======== Military-grade Uranium ======== -->
   <ThingDef ParentName="ResourceBase">
     <defName>PM_MilitaryUranium</defName>
-    <label>military-grade uranium</label>
-    <description>A small amount of highly enriched uranium, refined to concentrations suitable for military applications. Extremely radioactive and hazardous to handle, it requires specialized equipment and strict precautions to store or use safely.</description>
+    <label>weapons-grade uranium</label>
+    <description>A small amount of highly enriched uranium, refined to concentrations suitable for military applications (~90%). Extremely radioactive and hazardous to handle, it requires specialized equipment and strict precautions to store or use safely.</description>
     <graphicData>
       <texPath>ProjectManhattan/Things/MilitaryUranium</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>

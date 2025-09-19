@@ -199,10 +199,6 @@ test si un mec avec toxResist = 1 attrape le hediff, que ce soit buildup ou sick
 
 afficher le time to end sur iodine (avec le comp)
 
-changer l aoe pour qu elle augmenter la severité
-
-crater avec AOE radio et long time to deconstruct, et desscription
-
 incident de manipulation de l uranium si il y en a dans la colonie
   terminer la creation de l incient contamination radioactive que j'avais commencé avec la class PM_RadioactiveIncidentUtility
 
@@ -219,13 +215,10 @@ Hazamt suit de VE armors --> affecte ToxicEnvironmentResistance mais pas ToxicRe
 
 custom effect desc pour le cancer sur les hediff de rad? hardcoded dans le hediff fatal
 
-test bodypart specific hediff sur hediffAoE
-test toxResistance sur hediffAoE
-
-compare PostPostMake et PostExposeData avec le customHediffAoE de VEF et optimiser/clean le mien
-
 remove partie rouge de la desc du rtg si il est plus dangereux
 
-TEST AoE, depuis le changement de PowerComp elle s'active pas direct il faut poser plein de bats
+ajouter la suggestion steam pour le mod des genes
+et retirer awful social des dwarfs dans xenogenesis 2
+tester et commenter le mod Research Tree (Continued) Forked
 
-quand un pawn qui resiste au tox est affecté, l'hediff apparait une micro sec
+custom nuke class : plusieurs explosions, radiation qui passe a travers tous les murs ect..
