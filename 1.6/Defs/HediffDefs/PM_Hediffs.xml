@@ -13,7 +13,7 @@
         <lethalSeverity>10</lethalSeverity>
         <defaultLabelColor>(1, 0.35, 0.35)</defaultLabelColor>
         <makesSickThought>true</makesSickThought>
-        <hediffClass>ProjectManhattan.Hediff_FatalRad</hediffClass>
+        <hediffClass>ProjectManhattan.Hediff_RadiationBurn</hediffClass>
         <comps>
             <li Class="HediffCompProperties_Immunizable">
                 <immunityPerDayNotSick>0</immunityPerDayNotSick>
