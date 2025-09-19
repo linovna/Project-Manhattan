@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using RimWorld;
 using Verse;
 
 namespace ProjectManhattan
@@ -8,6 +9,8 @@ namespace ProjectManhattan
         public List<SequentialExplosionStep> compositeExplosions;
 
         public List<SequentialHediffApplication> hediffApplications;
+
+        public List<SequentialGameConditionApplication> gameConditionApplications;
 
         public bool suppressPrimaryExplosion;
 
@@ -30,10 +33,11 @@ namespace ProjectManhattan
 
             bool hasCompositeExplosions = !compositeExplosions.NullOrEmpty();
             bool hasHediffApplications = !hediffApplications.NullOrEmpty();
+            bool hasGameConditionApplications = !gameConditionApplications.NullOrEmpty();
 
-            if (!hasCompositeExplosions && !hasHediffApplications)
+            if (!hasCompositeExplosions && !hasHediffApplications && !hasGameConditionApplications)
             {
-                yield return "requires at least one composite explosion or hediff application entry.";
+                yield return "requires at least one composite explosion, hediff application, or game condition application entry.";
                 yield break;
             }
 
@@ -114,6 +118,39 @@ namespace ProjectManhattan
                     else if (resolvedRadius > 0f && minFull > resolvedRadius)
                     {
                         yield return $"hediffApplications[{i}] has <minFullSeverityRadius> greater than its radius.";
+                    }
+                }
+            }
+
+            if (hasGameConditionApplications)
+            {
+                for (int i = 0; i < gameConditionApplications.Count; i++)
+                {
+                    SequentialGameConditionApplication application = gameConditionApplications[i];
+                    if (application == null)
+                    {
+                        yield return $"gameConditionApplications[{i}] is null.";
+                        continue;
+                    }
+
+                    if (application.gameConditionDef == null)
+                    {
+                        yield return $"gameConditionApplications[{i}] is missing <gameConditionDef>.";
+                    }
+
+                    float chance = application.ChancePercentOrDefault;
+                    if (chance < 0f)
+                    {
+                        yield return $"gameConditionApplications[{i}] has a negative <chancePercent>.";
+                    }
+                    else if (chance > 100f)
+                    {
+                        yield return $"gameConditionApplications[{i}] has <chancePercent> greater than 100.";
+                    }
+
+                    if (application.durationTicks.max <= 0 && application.durationTicks.min <= 0)
+                    {
+                        yield return $"gameConditionApplications[{i}] requires a positive <duration>.";
                     }
                 }
             }
@@ -231,4 +268,54 @@ namespace ProjectManhattan
 
         public float MinFullSeverityRadiusOrDefault => minFullSeverityRadius ?? 0f;
     }
+
+    public class SequentialGameConditionApplication
+    {
+        public int countdown;
+
+        public bool reloadMap = false;
+
+        public GameConditionDef gameConditionDef;
+
+        public IntRange durationTicks = new IntRange(0, 0);
+
+        public float? chancePercent;
+
+        public float ChancePercentOrDefault => chancePercent ?? 100f;
+
+        public float ChanceFraction
+        {
+            get
+            {
+                float value = ChancePercentOrDefault;
+                if (value <= 0f)
+                {
+                    return 0f;
+                }
+
+                if (value >= 100f)
+                {
+                    return 1f;
+                }
+
+                return value / 100f;
+            }
+        }
+
+        public int ResolveDurationTicks()
+        {
+            if (durationTicks.max > 0)
+            {
+                return durationTicks.RandomInRange;
+            }
+
+            if (durationTicks.min > 0)
+            {
+                return durationTicks.min;
+            }
+
+            return 0;
+        }
+    }
 }
+

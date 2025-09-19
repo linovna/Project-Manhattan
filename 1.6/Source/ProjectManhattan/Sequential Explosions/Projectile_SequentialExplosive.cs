@@ -62,6 +62,14 @@ namespace ProjectManhattan
                     ScheduleHediffApplication(application, map, center, instigator, projectileDef, props, baseDelay, extension);
                 }
             }
+
+            if (!extension.gameConditionApplications.NullOrEmpty())
+            {
+                foreach (SequentialGameConditionApplication application in extension.gameConditionApplications)
+                {
+                    ScheduleGameConditionApplication(application, map, center, instigator, projectileDef, props, baseDelay, extension);
+                }
+            }
         }
 
         private void ScheduleExplosion(SequentialExplosionStep step, Map map, IntVec3 center, Thing instigator, ThingDef weapon, ThingDef projectileDef, Thing intended, ProjectileProperties props, int fallbackDamage, float fallbackArmorPen, int baseDelay, ModExtension_SequentialExplosions extension)
@@ -79,12 +87,7 @@ namespace ProjectManhattan
                 SequentialExplosionScheduler scheduler = SequentialExplosionScheduler.GetOrCreate(map);
                 if (scheduler != null)
                 {
-                    int targetTick = Find.TickManager.TicksGame + Math.Max(0, totalDelay);
-                    if (targetTick <= Find.TickManager.TicksGame)
-                    {
-                        targetTick = Find.TickManager.TicksGame + 1;
-                    }
-
+                    int targetTick = Find.TickManager.TicksGame + Math.Max(1, totalDelay);
                     scheduler.QueueExplosion(step, center, instigator, weapon, projectileDef, intended, props, fallbackDamage, fallbackArmorPen, extension, targetTick);
                     return;
                 }
@@ -93,6 +96,58 @@ namespace ProjectManhattan
             }
 
             ExecuteExplosionStep(step, map, center, instigator, weapon, projectileDef, intended, props, fallbackDamage, fallbackArmorPen, extension, totalDelay);
+        }
+
+        private void ScheduleHediffApplication(SequentialHediffApplication application, Map map, IntVec3 center, Thing instigator, ThingDef projectileDef, ProjectileProperties props, int baseDelay, ModExtension_SequentialExplosions extension)
+        {
+            if (application == null)
+            {
+                return;
+            }
+
+            int totalDelay = Math.Max(0, baseDelay) + Math.Max(0, application.countdown);
+            int currentTick = Find.TickManager.TicksGame;
+
+            if (totalDelay > 0 || application.reloadMap)
+            {
+                SequentialExplosionScheduler scheduler = SequentialExplosionScheduler.GetOrCreate(map);
+                if (scheduler != null)
+                {
+                    int targetTick = currentTick + Math.Max(1, totalDelay);
+                    scheduler.QueueHediffApplication(application, center, instigator, props, projectileDef, extension, targetTick);
+                    return;
+                }
+
+                Log.Warning("[Project Manhattan] Unable to queue sequential hediff application; applying immediately.");
+            }
+
+            ExecuteHediffApplication(application, map, center, instigator, props, projectileDef, extension);
+        }
+
+        private void ScheduleGameConditionApplication(SequentialGameConditionApplication application, Map map, IntVec3 center, Thing instigator, ThingDef projectileDef, ProjectileProperties props, int baseDelay, ModExtension_SequentialExplosions extension)
+        {
+            if (application == null)
+            {
+                return;
+            }
+
+            int totalDelay = Math.Max(0, baseDelay) + Math.Max(0, application.countdown);
+            int currentTick = Find.TickManager.TicksGame;
+
+            if (totalDelay > 0 || application.reloadMap)
+            {
+                SequentialExplosionScheduler scheduler = SequentialExplosionScheduler.GetOrCreate(map);
+                if (scheduler != null)
+                {
+                    int targetTick = currentTick + Math.Max(1, totalDelay);
+                    scheduler.QueueGameConditionApplication(application, center, instigator, props, projectileDef, extension, targetTick);
+                    return;
+                }
+
+                Log.Warning("[Project Manhattan] Unable to queue sequential game condition application; applying immediately.");
+            }
+
+            ExecuteGameConditionApplication(application, map, center, instigator, props, projectileDef);
         }
 
         internal static void ExecuteExplosionStep(SequentialExplosionStep step, Map map, IntVec3 center, Thing instigator, ThingDef weapon, ThingDef projectileDef, Thing intended, ProjectileProperties props, int fallbackDamage, float fallbackArmorPen, ModExtension_SequentialExplosions extension, int totalDelay)
@@ -194,7 +249,7 @@ namespace ProjectManhattan
 
             if (totalDelay > 0 && StartTickField != null)
             {
-                int targetTick = Find.TickManager.TicksGame + Math.Max(0, totalDelay);
+                int targetTick = Find.TickManager.TicksGame + totalDelay;
                 if (targetTick <= Find.TickManager.TicksGame)
                 {
                     targetTick = Find.TickManager.TicksGame + 1;
@@ -202,32 +257,6 @@ namespace ProjectManhattan
 
                 StartTickField.SetValue(explosion, targetTick);
             }
-        }
-
-        private void ScheduleHediffApplication(SequentialHediffApplication application, Map map, IntVec3 center, Thing instigator, ThingDef projectileDef, ProjectileProperties props, int baseDelay, ModExtension_SequentialExplosions extension)
-        {
-            if (application == null)
-            {
-                return;
-            }
-
-            int totalDelay = Math.Max(0, baseDelay) + Math.Max(0, application.countdown);
-            int currentTick = Find.TickManager.TicksGame;
-
-            if (totalDelay > 0 || application.reloadMap)
-            {
-                SequentialExplosionScheduler scheduler = SequentialExplosionScheduler.GetOrCreate(map);
-                if (scheduler != null)
-                {
-                    int targetTick = currentTick + Math.Max(1, totalDelay);
-                    scheduler.QueueHediffApplication(application, center, instigator, props, projectileDef, extension, targetTick);
-                    return;
-                }
-
-                Log.Warning("[Project Manhattan] Unable to queue sequential hediff application; applying immediately.");
-            }
-
-            ExecuteHediffApplication(application, map, center, instigator, props, projectileDef, extension);
         }
 
         internal static void ExecuteHediffApplication(SequentialHediffApplication application, Map map, IntVec3 center, Thing instigator, ProjectileProperties props, ThingDef projectileDef, ModExtension_SequentialExplosions extension)
@@ -374,6 +403,49 @@ namespace ProjectManhattan
 
             HediffApplicationPawnSet.Clear();
             HediffApplicationPawnList.Clear();
+        }
+
+        internal static void ExecuteGameConditionApplication(SequentialGameConditionApplication application, Map map, IntVec3 center, Thing instigator, ProjectileProperties props, ThingDef projectileDef)
+        {
+            if (application == null || map == null)
+            {
+                return;
+            }
+
+            GameConditionDef gameConditionDef = application.gameConditionDef;
+            if (gameConditionDef == null)
+            {
+                Log.Warning($"[Project Manhattan] Sequential game condition application skipped (missing gameConditionDef) on {projectileDef?.defName ?? "unknown"}.");
+                return;
+            }
+
+            float chance = application.ChanceFraction;
+            if (chance <= 0f)
+            {
+                return;
+            }
+
+            if (chance < 1f && !Rand.Chance(chance))
+            {
+                return;
+            }
+
+            int durationTicks = application.ResolveDurationTicks();
+            if (durationTicks <= 0)
+            {
+                Log.Warning($"[Project Manhattan] Sequential game condition application skipped (duration <= 0) on {projectileDef?.defName ?? "unknown"}.");
+                return;
+            }
+
+            GameCondition condition = GameConditionMaker.MakeCondition(gameConditionDef, durationTicks);
+            if (condition == null)
+            {
+                Log.Warning($"[Project Manhattan] Unable to create game condition {gameConditionDef?.defName ?? "unknown"}.");
+                return;
+            }
+
+            condition.conditionCauser = instigator;
+            map.gameConditionManager.RegisterCondition(condition);
         }
     }
 }

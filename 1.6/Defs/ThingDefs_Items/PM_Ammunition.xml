@@ -94,15 +94,6 @@
             <shaderType>TransparentPostLight</shaderType>
         </graphicData>
         <modExtensions>
-            <!--<li Class="Fortified.ModExtension_ExpolsionWithConditions">
-                <conditions>
-                    <li>
-                        <conditionDef>PM_RadioactiveFallout</conditionDef>
-                        <percent>100</percent>
-                        <duration>150000~600000</duration> <!- 2.5-10 days ->
-                    </li>
-                </conditions>
-            </li>-->
             <li Class="ProjectManhattan.ModExtension_SequentialExplosions">
                 <compositeExplosions>
                     <!-- Not visible because of the flash, and radius is fixed
@@ -162,6 +153,14 @@
                         <affectsMechanoids>false</affectsMechanoids>
                     </li>
                 </hediffApplications>
+                <gameConditionApplications>
+                    <li>
+                        <countdown>2</countdown>
+                        <gameConditionDef>PM_RadioactiveFallout</gameConditionDef>
+                        <duration>150000~600000</duration>
+                        <chancePercent>100</chancePercent>
+                    </li>
+                </gameConditionApplications>
             </li>
         </modExtensions>
         <projectile>
