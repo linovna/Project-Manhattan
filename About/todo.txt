@@ -226,3 +226,5 @@ custom nuke class : plusieurs explosions, radiation qui passe a travers tous les
 refactor settings name to match base game projectiles settings
 
 test fallout game condition on shell
+
+fatalrad utilise rimatomics

@@ -58,7 +58,7 @@ namespace ProjectManhattan
             }
 
             int totalDelay = Math.Max(0, baseDelay) + Math.Max(0, step.countdown);
-            bool reloadMap = step.reloadMap ?? false;
+            bool reloadMap = step.reloadMap;
 
             if (reloadMap)
             {

@@ -112,14 +112,18 @@
                         <damageDef>Vaporize</damageDef>
                     </li>-->
                     <li>
-                        <countdown>1</countdown>
+                        <countdown>600</countdown>
                         <radius>45</radius>
                         <damageDef>Stun</damageDef>
+                        <doVisualEffects>true</doVisualEffects>
+                        <doSoundEffects>true</doSoundEffects>
                         <amount>50</amount>
                         <chanceToStartFire>0.6</chanceToStartFire>
                     </li>
                     <li>
-                        <countdown>2</countdown>
+                        <countdown>800</countdown>
+                        <doVisualEffects>false</doVisualEffects>
+                        <doSoundEffects>true</doSoundEffects>
                         <radius>67</radius>
                         <damageDef>Stun</damageDef>
                         <amount>15</amount>
@@ -128,6 +132,8 @@
                     <li>
                         <reloadMap>true</reloadMap>
                         <countdown>400</countdown>
+                        <doVisualEffects>true</doVisualEffects>
+                        <doSoundEffects>false</doSoundEffects>
                         <radius>23</radius>
                         <damageDef>BombSuper</damageDef>
                         <amount>800</amount> <!-- damageAmount -->
