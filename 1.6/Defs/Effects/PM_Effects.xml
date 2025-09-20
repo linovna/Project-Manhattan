@@ -29,6 +29,8 @@
                 <checkInterval>5</checkInterval>  <!-- 5 rare ticks = 1/2 hour, high check interval meaning you could pass by uninjured, or be instantly affected if unlucky -->
                 <severityStart>0.01</severityStart>
                 <severityIncrement>0.01</severityIncrement>
+                <rangeAffectsSeverity>true</rangeAffectsSeverity>
+                <minFullSeverityRadius>5</minFullSeverityRadius>
                 <useToxicResistance>true</useToxicResistance>
                 <range>27</range>
             </li>

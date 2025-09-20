@@ -1,4 +1,4 @@
-﻿using Verse;
+using Verse;
 
 namespace ProjectManhattan
 {
@@ -13,6 +13,9 @@ namespace ProjectManhattan
         public float severityStart = 0.1f;
         public float severityIncrement = 0.01f;
         public bool useToxicResistance = false;
+
+        public bool rangeAffectsSeverity = false;
+        public float minFullSeverityRadius = 0f;
 
         public bool sameRoomOnly = true;
         public bool worksInside = true;

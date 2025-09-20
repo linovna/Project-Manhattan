@@ -1,4 +1,4 @@
-﻿using RimWorld;
+using RimWorld;
 using UnityEngine;
 using Verse;
 using System.Collections.Generic;
@@ -110,7 +110,7 @@ namespace ProjectManhattan
                     return;
 
                 // First, collect affected pawns in a temporary list
-                var pawnsToAffect = new List<Pawn>();
+                var pawnsToAffect = new List<(Pawn pawn, float distance)>();
 
                 foreach (Pawn pawn in parent.MapHeld.mapPawns.AllPawnsSpawned)
                 {
@@ -118,16 +118,23 @@ namespace ProjectManhattan
                         continue;
 
                     if (IsPawnAffected(pawn))
-                        pawnsToAffect.Add(pawn);
-
+                    {
+                        float distance = GetPositionRange(pawn.PositionHeld, true);
+                        if (distance != -1f)
+                            pawnsToAffect.Add((pawn, distance));
+                    }
                     if (pawn.carryTracker != null && pawn.carryTracker.CarriedThing is Pawn carriedPawn && carriedPawn.health != null && IsPawnAffected(carriedPawn))
-                        pawnsToAffect.Add(carriedPawn);
+                    {
+                        float distance = GetPositionRange(pawn.PositionHeld, true);
+                        if (distance != -1f)
+                            pawnsToAffect.Add((carriedPawn, distance));
+                    }
                 }
 
                 // Then, apply the hediffs after the iteration to avoid modifying collections during enumeration (eg. Pawn death)
-                foreach (Pawn pawn in pawnsToAffect)
+                foreach (var (pawn, distance) in pawnsToAffect)
                 {
-                    GiveOrUpdateHediff(pawn);
+                    GiveOrUpdateHediff(pawn, distance);
                 }
 
                 tempWorkingRoom = null;
@@ -172,7 +179,7 @@ namespace ProjectManhattan
                         return false;
                 }
 
-                return IsPositionInRange(target.PositionHeld, true);
+                return true;
             }
             catch (System.Exception ex)
             {
@@ -207,33 +214,60 @@ namespace ProjectManhattan
             }
         }
 
-        private bool IsPositionInRange(IntVec3 position, bool cacheRoom)
+        private float GetPositionRange(IntVec3 position, bool cacheRoom)
         {
             try
             {
-                if (Props.range > 0f && (float)position.DistanceToSquared(parent.PositionHeld) > Props.range * Props.range)
-                    return false;
+                float distance = (float)position.DistanceTo(parent.PositionHeld);
+
+                if (range > 0f && distance > range)
+                    return -1f;
 
                 if (!Props.sameRoomOnly)
-                    return true;
+                    return distance;
 
-                if (cacheRoom)
-                    return position.GetRoom(parent.MapHeld) == (tempWorkingRoom ?? (tempWorkingRoom = parent.GetRoom()));
-                return position.GetRoom(parent.MapHeld) == (tempWorkingRoom ?? parent.GetRoom());
+                Room currentRoom = position.GetRoom(parent.MapHeld);
+                Room parentRoom = cacheRoom
+                    ? (tempWorkingRoom ?? (tempWorkingRoom = parent.GetRoom()))
+                    : (tempWorkingRoom ?? parent.GetRoom());
+
+                if (currentRoom == parentRoom)
+                    return distance;
+                else
+                    return -1f;
             }
             catch (System.Exception ex)
             {
-                Log.Error($"[CompRadioactive] Error in IsPositionInRange for position {position} : {ex}");
-                return false;
+                Log.Error($"[CompRadioactive] Error in GetPositionRange for position {position} : {ex}");
+                return -1f;
             }
         }
 
-        private void GiveOrUpdateHediff(Pawn target)
+        private float CalculateSeverityFactor(Pawn target, float distance)
+        {
+            if (!Props.rangeAffectsSeverity)
+            {
+                return 1f;
+            }
+
+            float minFull = Mathf.Clamp(Props.minFullSeverityRadius, 0f, range);
+
+            if (range <= minFull || distance <= minFull)
+            {
+                return 1f;
+            }
+
+            float t = Mathf.InverseLerp(minFull, range, distance);
+            return Mathf.Lerp(1f, 0.1f, t);
+        }
+
+        private void GiveOrUpdateHediff(Pawn target, float distance)
         {
             try
             {
                 Hediff hediff = target.health.hediffSet.GetFirstHediffOfDef(Props.hediff);
                 float maxSeverity = Props.hediff.maxSeverity;
+                float severityFactor = CalculateSeverityFactor(target, distance);
 
                 // If specified, find the target body part
                 BodyPartRecord targetBodyPart = null;
@@ -246,7 +280,7 @@ namespace ProjectManhattan
                 if (hediff == null)
                 {
                     // Calculate initial severity with resistance if specified
-                    float startSeverity = Props.severityStart;
+                    float startSeverity = Props.severityStart * severityFactor;
                     if (Props.useToxicResistance)
                     {
                         startSeverity *= Mathf.Max(1f - target.GetStatValue(StatDefOf.ToxicResistance), 0f);
@@ -267,7 +301,7 @@ namespace ProjectManhattan
                 else
                 {
                     // Calculate severity increment with resistance if specified
-                    float severityToApply = Props.severityIncrement;
+                    float severityToApply = Props.severityIncrement * severityFactor;
                     if (Props.useToxicResistance)
                     {
                         severityToApply *= Mathf.Max(1f - target.GetStatValue(StatDefOf.ToxicResistance), 0f);
