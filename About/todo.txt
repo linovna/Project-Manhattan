@@ -225,4 +225,12 @@ custom nuke class : plusieurs explosions, radiation qui passe a travers tous les
 
 refactor settings name to match base game projectiles settings
 
-test fallout game condition on shell
+changer description de nuke pour dire que les radiations sont penetrantes
+
+reduire la radiation avec distance
+
+parametres comme spawn filth a ne pas heriter de l explosion principale
+
+seul le premier effect s'est joué
+
+mise en cache de room pour hediff aoe

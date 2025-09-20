@@ -86,21 +86,6 @@
     <thingCategories>
       <li>Manufactured</li>
     </thingCategories>
-
-    <tickerType>Normal</tickerType>
-    <comps>
-			<li Class="ProjectManhattan.CompProperties_CompCauseHediffSeverity_AoE">
-          <hediff>PM_RadiationBuildup</hediff>
-          <checkInterval>200</checkInterval>
-          <severityStart>0.05</severityStart>
-          <severityIncrement>0.05</severityIncrement>
-          <range>4</range>
-      </li>
-		</comps>
-    <placeWorkers>
-			<li>ProjectManhattan.PlaceWorker_CompCauseHediffSeverity_AoE</li>
-		</placeWorkers>
-    <drawPlaceWorkersWhileSelected>true</drawPlaceWorkersWhileSelected>
   </ThingDef>
 
   <!-- ======== Enriched Uranium ======== -->
