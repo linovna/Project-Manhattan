@@ -15,7 +15,11 @@ namespace ProjectManhattan
 
         private CompPowerTrader powerTrader;
 
-        private static Room tempWorkingRoom;
+        private readonly List<(Pawn pawn, float distance)> pawnsInRangeBuffer = new List<(Pawn pawn, float distance)>();
+        private Map cachedParentMap;
+        private Room cachedParentRoom;
+        private bool cachedParentRoomOutdoors;
+        private IntVec3 cachedParentPosition;
 
         private int ticksUntilNextCheck = -1;
 
@@ -48,6 +52,14 @@ namespace ProjectManhattan
                     ticksUntilNextCheck = GetInitialCountdownOffset();
                 }
             }
+        }
+
+        private void CacheParentSpatialContext()
+        {
+            cachedParentMap = parent.MapHeld;
+            cachedParentPosition = parent.PositionHeld;
+            cachedParentRoom = parent.GetRoom();
+            cachedParentRoomOutdoors = cachedParentRoom?.PsychologicallyOutdoors ?? true;
         }
 
         private bool ShouldProcessThisCall()
@@ -109,39 +121,62 @@ namespace ProjectManhattan
                 if (!parent.SpawnedOrAnyParentSpawned)
                     return;
 
-                // First, collect affected pawns in a temporary list
-                var pawnsToAffect = new List<(Pawn pawn, float distance)>();
+                CacheParentSpatialContext();
 
-                foreach (Pawn pawn in parent.MapHeld.mapPawns.AllPawnsSpawned)
+                if (cachedParentMap == null)
+                    return;
+
+                var allPawns = cachedParentMap.mapPawns?.AllPawnsSpawned;
+                if (allPawns == null || allPawns.Count == 0)
+                    return;
+
+                pawnsInRangeBuffer.Clear();
+
+                foreach (Pawn pawn in allPawns)
                 {
                     if (pawn == null || pawn.health == null)
                         continue;
 
+                    bool distanceComputed = false;
+                    float distance = -1f;
+
                     if (IsPawnAffected(pawn))
                     {
-                        float distance = GetPositionRange(pawn.PositionHeld, true);
+                        distance = GetPositionRange(pawn.PositionHeld);
+                        distanceComputed = true;
                         if (distance != -1f)
-                            pawnsToAffect.Add((pawn, distance));
+                            pawnsInRangeBuffer.Add((pawn, distance));
                     }
-                    if (pawn.carryTracker != null && pawn.carryTracker.CarriedThing is Pawn carriedPawn && carriedPawn.health != null && IsPawnAffected(carriedPawn))
+
+                    Pawn carriedPawn = pawn.carryTracker?.CarriedThing as Pawn;
+                    if (carriedPawn != null && carriedPawn.health != null && IsPawnAffected(carriedPawn))
                     {
-                        float distance = GetPositionRange(pawn.PositionHeld, true);
+                        if (!distanceComputed)
+                        {
+                            distance = GetPositionRange(pawn.PositionHeld);
+                            distanceComputed = true;
+                        }
+
                         if (distance != -1f)
-                            pawnsToAffect.Add((carriedPawn, distance));
+                            pawnsInRangeBuffer.Add((carriedPawn, distance));
                     }
                 }
 
-                // Then, apply the hediffs after the iteration to avoid modifying collections during enumeration (eg. Pawn death)
-                foreach (var (pawn, distance) in pawnsToAffect)
+                for (int i = 0; i < pawnsInRangeBuffer.Count; i++)
                 {
+                    var (pawn, distance) = pawnsInRangeBuffer[i];
                     GiveOrUpdateHediff(pawn, distance);
                 }
-
-                tempWorkingRoom = null;
             }
             catch (System.Exception ex)
             {
                 Log.Error($"[CompRadioactive] Error in CompTick : {ex}");
+            }
+            finally
+            {
+                pawnsInRangeBuffer.Clear();
+                cachedParentMap = null;
+                cachedParentRoom = null;
             }
         }
 
@@ -149,10 +184,7 @@ namespace ProjectManhattan
         {
             try
             {
-                if (powerTrader != null && !powerTrader.PowerOn)
-                    return false;
-
-                if (target.Dead || target.health == null)
+                if (target == null || target.Dead || target.health == null)
                     return false;
 
                 if (target == parent && !Props.canTargetSelf)
@@ -161,21 +193,17 @@ namespace ProjectManhattan
                 if (!IsAllowedPawnType(target))
                     return false;
 
-                // Room/indoor/outdoor checks
                 if (!Props.worksInside)
                 {
                     if (!Props.worksOutside)
                         return false;
 
-                    tempWorkingRoom = parent.GetRoom();
-                    Room room = tempWorkingRoom;
-                    if (room != null && !room.PsychologicallyOutdoors)
+                    if (cachedParentRoom != null && !cachedParentRoomOutdoors)
                         return false;
                 }
                 else if (!Props.worksOutside)
                 {
-                    tempWorkingRoom = parent.GetRoom();
-                    if (tempWorkingRoom == null || tempWorkingRoom.PsychologicallyOutdoors)
+                    if (cachedParentRoom == null || cachedParentRoomOutdoors)
                         return false;
                 }
 
@@ -214,27 +242,20 @@ namespace ProjectManhattan
             }
         }
 
-        private float GetPositionRange(IntVec3 position, bool cacheRoom)
+        private float GetPositionRange(IntVec3 position)
         {
             try
             {
-                float distance = (float)position.DistanceTo(parent.PositionHeld);
+                float distance = position.DistanceTo(cachedParentPosition);
 
                 if (range > 0f && distance > range)
                     return -1f;
 
-                if (!Props.sameRoomOnly)
+                if (!Props.sameRoomOnly || cachedParentMap == null)
                     return distance;
 
-                Room currentRoom = position.GetRoom(parent.MapHeld);
-                Room parentRoom = cacheRoom
-                    ? (tempWorkingRoom ?? (tempWorkingRoom = parent.GetRoom()))
-                    : (tempWorkingRoom ?? parent.GetRoom());
-
-                if (currentRoom == parentRoom)
-                    return distance;
-                else
-                    return -1f;
+                Room currentRoom = position.GetRoom(cachedParentMap);
+                return currentRoom == cachedParentRoom ? distance : -1f;
             }
             catch (System.Exception ex)
             {
@@ -245,7 +266,7 @@ namespace ProjectManhattan
 
         private float CalculateSeverityFactor(Pawn target, float distance)
         {
-            if (!Props.rangeAffectsSeverity)
+            if (!Props.severityFalloff)
             {
                 return 1f;
             }
@@ -276,16 +297,19 @@ namespace ProjectManhattan
                     targetBodyPart = target.RaceProps.body.AllParts.Find(p => p.def == Props.affectedBodyPart);
                 }
 
+                float resistanceFactor = 1f;
+                if (Props.useToxicResistance)
+                {
+                    float toxicResistance = target.GetStatValue(StatDefOf.ToxicResistance);
+                    float environmentResistance = target.GetStatValue(StatDefOf.ToxicEnvironmentResistance);
+                    resistanceFactor = Mathf.Max(1f - toxicResistance, 0f) * Mathf.Max(1f - environmentResistance, 0f);
+                }
+
                 // Add hediff if not present
                 if (hediff == null)
                 {
                     // Calculate initial severity with resistance if specified
-                    float startSeverity = Props.severityStart * severityFactor;
-                    if (Props.useToxicResistance)
-                    {
-                        startSeverity *= Mathf.Max(1f - target.GetStatValue(StatDefOf.ToxicResistance), 0f);
-                        startSeverity *= Mathf.Max(1f - target.GetStatValue(StatDefOf.ToxicEnvironmentResistance), 0f);
-                    }
+                    float startSeverity = Props.severityStart * severityFactor * resistanceFactor;
 
                     // Add Hediff with initial severity
                     hediff = target.health.AddHediff(Props.hediff, targetBodyPart);
@@ -301,12 +325,7 @@ namespace ProjectManhattan
                 else
                 {
                     // Calculate severity increment with resistance if specified
-                    float severityToApply = Props.severityIncrement * severityFactor;
-                    if (Props.useToxicResistance)
-                    {
-                        severityToApply *= Mathf.Max(1f - target.GetStatValue(StatDefOf.ToxicResistance), 0f);
-                        severityToApply *= Mathf.Max(1f - target.GetStatValue(StatDefOf.ToxicEnvironmentResistance), 0f);
-                    }
+                    float severityToApply = Props.severityIncrement * severityFactor * resistanceFactor;
 
                     // Increase severity
                     hediff.Severity = Mathf.Min(hediff.Severity + severityToApply, maxSeverity);

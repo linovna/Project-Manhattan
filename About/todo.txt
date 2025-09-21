@@ -241,3 +241,7 @@ redondants à des fonctions et améliorer la mise en cache pour améliorer les p
 mettre un countdown sur ajout de hediff pour pas  knock les pawns avant la shockwave
 
 tester si CE Tweaks est obselete et si CE support vehicules
+
+mettre toutes les textures en 128x128 minimum
+
+show pourcentage sur rad sickness

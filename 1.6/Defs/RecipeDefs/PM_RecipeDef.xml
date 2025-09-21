@@ -230,4 +230,38 @@
     <researchPrerequisite>PM_MilitaryApplications</researchPrerequisite>
   </RecipeDef>
 
+  <!-- ======== Neutron Source ======== -->
+  <RecipeDef>
+    <defName>PM_Make_NeutronSource</defName>
+    <label>make neutron source</label>
+    <description>Craft a neutron source for use in advanced scientific applications.</description> <!-- TODO -->
+    <jobString>crafting a neutron source</jobString>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_Machining</soundWorking>
+    <workAmount>8000</workAmount>
+    <recipeUsers>
+      <li>PM_ProcessingPlant</li>
+    </recipeUsers>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>PM_Yellowcake</li>
+          </thingDefs>
+        </filter>
+        <count>20</count>
+      </li>
+    </ingredients>
+    <products>
+      <PM_DURound>30</PM_DURound>
+    </products>
+    <skillRequirements>
+      <Crafting>6</Crafting>
+    </skillRequirements>
+    <workSkill>Crafting</workSkill>
+    <displayPriority>100</displayPriority>
+    <researchPrerequisite>PM_MilitaryApplications</researchPrerequisite>
+  </RecipeDef>
+
 </Defs>

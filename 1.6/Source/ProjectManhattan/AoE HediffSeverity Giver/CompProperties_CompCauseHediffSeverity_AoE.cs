@@ -14,7 +14,7 @@ namespace ProjectManhattan
         public float severityIncrement = 0.01f;
         public bool useToxicResistance = false;
 
-        public bool rangeAffectsSeverity = false;
+        public bool severityFalloff = false;
         public float minFullSeverityRadius = 0f;
 
         public bool sameRoomOnly = true;
