@@ -143,14 +143,12 @@ namespace ProjectManhattan
             return component;
         }
 
-        public void QueueExplosion(SequentialExplosionStep step, IntVec3 center, Thing instigator, ThingDef weapon, ThingDef projectileDef, Thing intended, ProjectileProperties props, int fallbackDamage, float fallbackArmorPen, ModExtension_SequentialExplosions extension, int triggerTick)
+        public void QueueExplosion(SequentialExplosionStep step, int stepIndex, IntVec3 center, Thing instigator, ThingDef weapon, ThingDef projectileDef, Thing intended, ProjectileProperties props, int fallbackDamage, float fallbackArmorPen, ModExtension_SequentialExplosions extension, int triggerTick)
         {
             if (step == null)
             {
                 return;
             }
-
-            int stepIndex = extension?.compositeExplosions?.IndexOf(step) ?? -1;
 
             queuedExplosions.Add(new QueuedExplosion
             {
@@ -169,14 +167,12 @@ namespace ProjectManhattan
             });
         }
 
-        public void QueueHediffApplication(SequentialHediffApplication application, IntVec3 center, Thing instigator, ProjectileProperties props, ThingDef projectileDef, ModExtension_SequentialExplosions extension, int triggerTick)
+        public void QueueHediffApplication(SequentialHediffApplication application, int applicationIndex, IntVec3 center, Thing instigator, ProjectileProperties props, ThingDef projectileDef, ModExtension_SequentialExplosions extension, int triggerTick)
         {
             if (application == null)
             {
                 return;
             }
-
-            int applicationIndex = extension?.hediffApplications?.IndexOf(application) ?? -1;
 
             queuedHediffApplications.Add(new QueuedHediffApplication
             {
@@ -191,14 +187,12 @@ namespace ProjectManhattan
             });
         }
 
-        public void QueueGameConditionApplication(SequentialGameConditionApplication application, IntVec3 center, Thing instigator, ProjectileProperties props, ThingDef projectileDef, ModExtension_SequentialExplosions extension, int triggerTick)
+        public void QueueGameConditionApplication(SequentialGameConditionApplication application, int applicationIndex, IntVec3 center, Thing instigator, ProjectileProperties props, ThingDef projectileDef, ModExtension_SequentialExplosions extension, int triggerTick)
         {
             if (application == null)
             {
                 return;
             }
-
-            int applicationIndex = extension?.gameConditionApplications?.IndexOf(application) ?? -1;
 
             queuedGameConditionApplications.Add(new QueuedGameConditionApplication
             {
