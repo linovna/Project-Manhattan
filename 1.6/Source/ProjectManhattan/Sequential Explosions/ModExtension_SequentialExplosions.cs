@@ -162,8 +162,6 @@ namespace ProjectManhattan
     {
         public int countdown;
 
-        public bool reloadMap = false;
-
         public float radius = -1f;
 
         public DamageDef damageDef;
@@ -234,8 +232,6 @@ namespace ProjectManhattan
     public class SequentialHediffApplication
     {
         public int countdown;
-
-        public bool reloadMap = false;
 
         public float radius = -1f;
 

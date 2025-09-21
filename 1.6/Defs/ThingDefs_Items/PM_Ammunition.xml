@@ -95,17 +95,33 @@
         </graphicData>
         <modExtensions>
             <li Class="ProjectManhattan.ModExtension_SequentialExplosions">
-                <suppressPrimaryExplosion>true</suppressPrimaryExplosion>
+                <suppressPrimaryExplosion>false</suppressPrimaryExplosion>
                 <compositeExplosions>
                     <li>
-                        <countdown>3</countdown>
+                        <countdown>0</countdown>
                         <radius>33</radius>
                         <damageDef>Bomb</damageDef>
                         <damageAmount>5</damageAmount> <!-- was 75 -->
                         <armorPenetration>1.3</armorPenetration>
                         <doVisualEffects>true</doVisualEffects>
                         <doSoundEffects>true</doSoundEffects>
-                        <explosionEffect>PM_NukeExplosion</explosionEffect>
+                        <explosionEffect>PM_NukeExplosion</explosionEffect> <!-- requires reloadMap to function properly -->
+                        <explosionSound>Explosion_GiantBomb</explosionSound>
+                        <preExplosionSpawnThingCount>1</preExplosionSpawnThingCount>
+                        <postExplosionSpawnSingleThingDef>PM_RadioactiveCraterHuge</postExplosionSpawnSingleThingDef>
+                        <postExplosionSpawnThingDef>Filth_Ash</postExplosionSpawnThingDef>
+                        <postExplosionSpawnChance>0.40</postExplosionSpawnChance>
+                        <postExplosionSpawnThingCount>1</postExplosionSpawnThingCount>
+                    </li>
+                    <li>
+                        <countdown>0</countdown>
+                        <radius>33</radius>
+                        <damageDef>Bomb</damageDef>
+                        <damageAmount>5</damageAmount> <!-- was 75 -->
+                        <armorPenetration>1.3</armorPenetration>
+                        <doVisualEffects>true</doVisualEffects>
+                        <doSoundEffects>true</doSoundEffects>
+                        <explosionEffect>PM_NukeExplosion</explosionEffect> <!-- requires reloadMap to function properly -->
                         <explosionSound>Explosion_GiantBomb</explosionSound>
                         <preExplosionSpawnThingCount>1</preExplosionSpawnThingCount>
                         <postExplosionSpawnSingleThingDef>PM_RadioactiveCraterHuge</postExplosionSpawnSingleThingDef>
@@ -146,8 +162,8 @@
                 </compositeExplosions>
                 <hediffApplications>
                     <li>
-                        <countdown>2</countdown>
-                        <radius>45</radius>
+                        <countdown>0</countdown>
+                        <radius>33</radius> <!-- was 45 -->
                         <hediffDef>PM_FatalRadiationExposure</hediffDef>
                         <maxSeverity>3</maxSeverity>
                         <minSeverity>1</minSeverity>
@@ -155,18 +171,18 @@
                         <affectsMechanoids>false</affectsMechanoids>
                     </li>
                     <li>
-                        <countdown>2</countdown>
-                        <radius>80</radius>
+                        <countdown>600</countdown>
+                        <radius>33</radius> <!-- was 80 -->
                         <hediffDef>PM_RadiationExposure</hediffDef>
                         <maxSeverity>10</maxSeverity>
                         <minSeverity>1</minSeverity>
-                        <minFullSeverityRadius>40</minFullSeverityRadius>
+                        <minFullSeverityRadius>33</minFullSeverityRadius> <!-- was 40 -->
                         <affectsMechanoids>false</affectsMechanoids>
                     </li>
                 </hediffApplications>
                 <gameConditionApplications>
                     <li>
-                        <countdown>1000</countdown>
+                        <countdown>600</countdown>
                         <gameConditionDef>PM_RadioactiveFallout</gameConditionDef>
                         <durationMin>150000</durationMin> <!-- 2.5 days -->
                         <durationMax>600000</durationMax> <!-- 10  days -->
@@ -178,11 +194,11 @@
         <projectile>
             <!-- Damage -->
             <damageDef>Bomb</damageDef>
-            <damageAmountBase>1000</damageAmountBase>
+            <damageAmountBase>2</damageAmountBase>
             <stoppingPower>1.5</stoppingPower>
             <!--<armorPenetrationBase>1.3</armorPenetrationBase>-->
             <explosionRadius>33</explosionRadius>
-            <explosionDelay>200</explosionDelay>
+            <explosionDelay>0</explosionDelay>
             <!-- Misc -->
             <flyOverhead>true</flyOverhead>
             <speed>41</speed>
@@ -191,7 +207,6 @@
             <soundImpactAnticipate>MortarRound_PreImpact</soundImpactAnticipate>
             <soundAmbient>MortarRound_Ambient</soundAmbient>
             <!-- Ash and crater -->
-            <postExplosionSpawnSingleThingDef>PM_RadioactiveCraterHuge</postExplosionSpawnSingleThingDef>
             <postExplosionSpawnThingDef>Filth_Fuel</postExplosionSpawnThingDef>
             <postExplosionSpawnChance>0.40</postExplosionSpawnChance>
             <preExplosionSpawnThingCount>1</preExplosionSpawnThingCount>
@@ -199,3 +214,4 @@
     </ThingDef>
 
 </Defs>
+ 

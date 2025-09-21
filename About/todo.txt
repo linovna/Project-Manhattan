@@ -236,3 +236,24 @@ seul le premier effect s'est joué
 mise en cache de room pour hediff aoe
 
 tester la decroissance de hediff aoe selon la range, et test aussi pour pawn porté
+
+demander a gpt de comprendre et optimiser mon code de manière à éviter les répétitions de la logique, les appels 
+redondants à des fonctions et améliorer la mise en cache pour améliorer les performances
+
+besoin d'un reloadmap avant d'appliquer les hediffs
+
+test si c'est le dernier reload qui est utilisé ou le premier impact
+
+mettre un countdown sur ajout de hediff pour pas  knock les pawns avant la shockwave
+
+radiation sickness seems to kill
+
+essayer game cond seule sans exp ni hediff
+
+
+tester des delais de 0, avec plusieurs explosions sur 0 (voir si scheduler.QueueExplosion supporte les délais de 0)
+voir si il y a toujours besoin de reloadmap ou pas
+Adapter l'ajout de hediff (supprimer le if et reload map ?)
+
+
+utilité de totalDelay dans ExecuteExplosionStep ????????? tjrs mis a 0

@@ -37,19 +37,7 @@ namespace ProjectManhattan
                     continue;
                 }
 
-                Projectile_SequentialExplosive.ExecuteExplosionStep(
-                    queued.step,
-                    map,
-                    queued.center,
-                    queued.instigator,
-                    queued.weapon,
-                    queued.projectileDef,
-                    queued.intended,
-                    queued.props,
-                    queued.fallbackDamage,
-                    queued.fallbackArmorPen,
-                    queued.extension,
-                    0);
+                Projectile_SequentialExplosive.ExecuteExplosionStep(queued.step, map, queued.center, queued.instigator, queued.weapon, queued.projectileDef, queued.intended, queued.props, queued.fallbackDamage, queued.fallbackArmorPen, queued.extension);
             }
 
             for (int i = queuedHediffApplications.Count - 1; i >= 0; i--)
