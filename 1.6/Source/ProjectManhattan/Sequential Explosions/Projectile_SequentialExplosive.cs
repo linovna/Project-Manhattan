@@ -349,18 +349,37 @@ namespace ProjectManhattan
                 }
             }
 
-            IReadOnlyList<Pawn> pawnsOnMap = map.mapPawns?.AllPawnsSpawned;
-            if (pawnsOnMap != null)
+            if (radius > 0f && radius <= GenRadial.MaxRadialPatternRadius)
             {
-                for (int i = 0; i < pawnsOnMap.Count; i++)
+                foreach (Thing thing in GenRadial.RadialDistinctThingsAround(center, map, radius, true))
                 {
-                    Pawn pawn = pawnsOnMap[i];
-                    RegisterPawnIfEligible(pawn, pawn.DrawPos, true);
-
-                    Thing carriedThing = pawn.carryTracker?.CarriedThing;
-                    if (carriedThing is Pawn carriedPawn)
+                    if (thing is Pawn pawn)
                     {
-                        RegisterPawnIfEligible(carriedPawn, pawn.DrawPos, false);
+                        Vector3 pawnPosition = pawn.DrawPos;
+                        RegisterPawnIfEligible(pawn, pawnPosition, true);
+                        Thing carriedThing = pawn.carryTracker?.CarriedThing;
+                        if (carriedThing is Pawn carriedPawn)
+                        {
+                            RegisterPawnIfEligible(carriedPawn, pawnPosition, false);
+                        }
+                    }
+                }
+            }
+            else
+            {
+                IReadOnlyList<Pawn> pawnsOnMap = map.mapPawns?.AllPawnsSpawned;
+                if (pawnsOnMap != null)
+                {
+                    for (int i = 0; i < pawnsOnMap.Count; i++)
+                    {
+                        Pawn pawn = pawnsOnMap[i];
+                        Vector3 pawnPosition = pawn.DrawPos;
+                        RegisterPawnIfEligible(pawn, pawnPosition, true);
+                        Thing carriedThing = pawn.carryTracker?.CarriedThing;
+                        if (carriedThing is Pawn carriedPawn)
+                        {
+                            RegisterPawnIfEligible(carriedPawn, pawnPosition, false);
+                        }
                     }
                 }
             }

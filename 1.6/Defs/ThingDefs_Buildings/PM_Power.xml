@@ -72,24 +72,6 @@
 			<li>ExoticBuilding</li>
 		</tradeTags>
 		<constructionSkillPrerequisite>8</constructionSkillPrerequisite>
-
-
-		<tickerType>Rare</tickerType>
-		<comps>
-			<li Class="ProjectManhattan.CompProperties_CompCauseHediffSeverity_AoE">
-				<hediff>PM_RadiationBuildup</hediff>
-				<checkInterval>4</checkInterval>
-				<severityStart>0.05</severityStart>
-				<severityIncrement>0.05</severityIncrement>
-				<affectedBodyPart>Brain</affectedBodyPart>
-				<useToxicResistance>true</useToxicResistance>
-				<range>4</range>
-			</li>
-		</comps>
-		<placeWorkers>
-			<li>ProjectManhattan.PlaceWorker_CompCauseHediffSeverity_AoE</li>
-		</placeWorkers>
-		<drawPlaceWorkersWhileSelected>true</drawPlaceWorkersWhileSelected>
 	</ThingDef>
 
 	<!-- ======== Reactor ======== -->

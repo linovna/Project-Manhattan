@@ -9,7 +9,7 @@
             \nWithin hours to days, organs will begin to fail one after another. 
             \nThe skin blisters with radiation burns, nausea and vomiting take hold, and finally the victim will collapse into unconsciousness before death.</description>
         <minSeverity>0</minSeverity> <!-- todo label fonctionne pas -->
-        <maxSeverity>10</maxSeverity> <!-- 10 max because the DamageWorker_Extinguish (used in PM_RadiationBurst) doesn't accept values under 1 for severity. -->
+        <maxSeverity>10</maxSeverity> <!-- TODO : plus besoin de 10 max -->
         <lethalSeverity>10</lethalSeverity>
         <defaultLabelColor>(1, 0.35, 0.35)</defaultLabelColor>
         <makesSickThought>true</makesSickThought>
@@ -97,7 +97,7 @@
             \nSerious contamination can hinder ability to perform daily tasks and cause chronic pain, while extreme cases may even result in complete loss of consciousness.
             \nWhile not lethal in itself, worst cases will lead to deadly complications. High toxic resistance and potassium iodide tablets will improve resistance to radiation.</description>
         <minSeverity>0</minSeverity>
-        <maxSeverity>10</maxSeverity> <!-- 10 max because the DamageWorker_Extinguish (used in PM_RadiationBurst) doesn't accept values under 1 for severity. -->
+        <maxSeverity>10</maxSeverity> <!--  TODO : plus besoin de 10 max \\ 10 max because the DamageWorker_Extinguish (used in PM_RadiationBurst) doesn't accept values under 1 for severity. -->
         <hediffClass>HediffWithComps</hediffClass>
         <defaultLabelColor>(0.7, 1.0, 0.7)</defaultLabelColor>
         <makesSickThought>true</makesSickThought>

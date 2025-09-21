@@ -93,7 +93,7 @@
             <graphicClass>Graphic_Single</graphicClass>
             <shaderType>TransparentPostLight</shaderType>
         </graphicData>
-        <modExtensions>
+        <modExtensions> <!-- TODO -->
             <li Class="ProjectManhattan.ModExtension_SequentialExplosions">
                 <suppressPrimaryExplosion>false</suppressPrimaryExplosion>
                 <compositeExplosions>
@@ -160,7 +160,7 @@
                         <affectsMechanoids>false</affectsMechanoids>
                     </li>
                     <li>
-                        <countdown>600</countdown>
+                        <countdown>200</countdown>
                         <radius>33</radius> <!-- was 80 -->
                         <hediffDef>PM_RadiationExposure</hediffDef>
                         <maxSeverity>10</maxSeverity>

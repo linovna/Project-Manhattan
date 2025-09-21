@@ -142,7 +142,7 @@
   </ThingDef>
 
   <!-- ======== Neutron Source ======== -->
-  <ThingDef ParentName="ResourceBase">
+  <ThingDef ParentName="ResourceBase"> <!-- TODO -->
     <defName>PM_NeutronSource</defName>
     <label>neutron source</label>
     <description>A hazardous and unshielded neutron-emitting source, used in various scientific and industrial applications across the galaxy, although it is more commonly used as a torture device in Rimworlds.It is highly radioactive and requires specialized equipment and precautions to handle safely.</description>
