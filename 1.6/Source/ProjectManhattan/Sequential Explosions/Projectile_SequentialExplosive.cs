@@ -187,16 +187,6 @@ namespace ProjectManhattan
                 explosion.applyDamageToExplosionCellsNeighbors = props.applyDamageToExplosionCellsNeighbors;
                 explosion.chanceToStartFire = props.explosionChanceToStartFire;
                 explosion.damageFalloff = props.explosionDamageFalloff;
-                explosion.preExplosionSpawnThingDef = props.preExplosionSpawnThingDef;
-                explosion.preExplosionSpawnChance = props.preExplosionSpawnChance;
-                explosion.preExplosionSpawnThingCount = props.preExplosionSpawnThingCount;
-                explosion.preExplosionSpawnSingleThingDef = props.preExplosionSpawnSingleThingDef;
-                explosion.postExplosionSpawnThingDef = props.postExplosionSpawnThingDef;
-                explosion.postExplosionSpawnThingDefWater = props.postExplosionSpawnThingDefWater;
-                explosion.postExplosionSpawnChance = props.postExplosionSpawnChance;
-                explosion.postExplosionSpawnThingCount = props.postExplosionSpawnThingCount;
-                explosion.postExplosionSpawnSingleThingDef = props.postExplosionSpawnSingleThingDef;
-                explosion.postExplosionGasType = props.postExplosionGasType;
                 explosion.screenShakeFactor = props.screenShakeFactor;
             }
             else
