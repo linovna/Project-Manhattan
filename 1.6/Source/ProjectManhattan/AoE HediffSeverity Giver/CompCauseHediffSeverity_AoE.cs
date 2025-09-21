@@ -126,39 +126,32 @@ namespace ProjectManhattan
                 if (cachedParentMap == null)
                     return;
 
-                var allPawns = cachedParentMap.mapPawns?.AllPawnsSpawned;
-                if (allPawns == null || allPawns.Count == 0)
-                    return;
-
                 pawnsInRangeBuffer.Clear();
 
-                foreach (Pawn pawn in allPawns)
+                // Use radial pattern if range is within limits
+                bool usedRadialPattern = false;
+                if (range > 0f && range <= GenRadial.MaxRadialPatternRadius)
                 {
-                    if (pawn == null || pawn.health == null)
-                        continue;
-
-                    bool distanceComputed = false;
-                    float distance = -1f;
-
-                    if (IsPawnAffected(pawn))
+                    usedRadialPattern = true;
+                    foreach (Thing thing in GenRadial.RadialDistinctThingsAround(cachedParentPosition, cachedParentMap, range, true))
                     {
-                        distance = GetPositionRange(pawn.PositionHeld);
-                        distanceComputed = true;
-                        if (distance != -1f)
-                            pawnsInRangeBuffer.Add((pawn, distance));
-                    }
-
-                    Pawn carriedPawn = pawn.carryTracker?.CarriedThing as Pawn;
-                    if (carriedPawn != null && carriedPawn.health != null && IsPawnAffected(carriedPawn))
-                    {
-                        if (!distanceComputed)
+                        if (thing is Pawn pawn)
                         {
-                            distance = GetPositionRange(pawn.PositionHeld);
-                            distanceComputed = true;
+                            EvaluatePawnCandidate(pawn);
                         }
+                    }
+                }
 
-                        if (distance != -1f)
-                            pawnsInRangeBuffer.Add((carriedPawn, distance));
+                // Fallback to checking all pawns if radial pattern was not used
+                if (!usedRadialPattern)
+                {
+                    var allPawns = cachedParentMap.mapPawns?.AllPawnsSpawned;
+                    if (allPawns == null || allPawns.Count == 0)
+                        return;
+
+                    foreach (Pawn pawn in allPawns)
+                    {
+                        EvaluatePawnCandidate(pawn);
                     }
                 }
 
@@ -180,6 +173,39 @@ namespace ProjectManhattan
             }
         }
 
+        private void EvaluatePawnCandidate(Pawn pawn)
+        {
+            if (pawn == null || pawn.health == null)
+                return;
+
+            bool distanceComputed = false;
+            float distance = -1f;
+
+            if (IsPawnAffected(pawn))
+            {
+                distance = GetPositionRange(pawn.PositionHeld);
+                distanceComputed = true;
+                if (distance != -1f)
+                {
+                    pawnsInRangeBuffer.Add((pawn, distance));
+                }
+            }
+
+            Pawn carriedPawn = pawn.carryTracker?.CarriedThing as Pawn;
+            if (carriedPawn != null && carriedPawn.health != null && IsPawnAffected(carriedPawn))
+            {
+                if (!distanceComputed)
+                {
+                    distance = GetPositionRange(pawn.PositionHeld);
+                    distanceComputed = true;
+                }
+
+                if (distance != -1f)
+                {
+                    pawnsInRangeBuffer.Add((carriedPawn, distance));
+                }
+            }
+        }
         private bool IsPawnAffected(Pawn target)
         {
             try
