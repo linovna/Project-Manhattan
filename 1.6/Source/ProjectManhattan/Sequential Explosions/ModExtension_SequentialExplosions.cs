@@ -149,9 +149,17 @@ namespace ProjectManhattan
                     {
                         yield return $"gameConditionApplications[{i}] has <chancePercent> greater than 100.";
                     }
-                    if (application.GetDurationTicks() == 0)
+
+                    int minDuration = application.durationMin;
+                    int maxDuration = application.durationMax;
+                    if (minDuration <= 0)
                     {
-                        yield return $"gameConditionApplications[{i}] has an invalid duration.";
+                        yield return $"gameConditionApplications[{i}] has a non-positive <durationMin>.";
+                    }
+                    else if (maxDuration < minDuration)
+                    {
+                        Log.Warning($"[Project Manhattan] Sequential game condition duration invalid on {cachedParentThingDef?.defName ?? "unknown"}: durationMax ({maxDuration}) is less than durationMin ({minDuration}).");
+                        yield return $"gameConditionApplications[{i}] has <durationMax> less than <durationMin>.";
                     }
                 }
             }
@@ -309,3 +317,4 @@ namespace ProjectManhattan
         }
     }
 }
+
