@@ -231,8 +231,6 @@ reduire la radiation avec distance
 
 parametres comme spawn filth a ne pas heriter de l explosion principale
 
-seul le premier effect s'est joué
-
 mise en cache de room pour hediff aoe
 
 tester la decroissance de hediff aoe selon la range, et test aussi pour pawn porté

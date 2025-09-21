@@ -98,7 +98,7 @@
                 <suppressPrimaryExplosion>false</suppressPrimaryExplosion>
                 <compositeExplosions>
                     <li>
-                        <countdown>0</countdown>
+                        <countdown>300</countdown>
                         <radius>33</radius>
                         <damageDef>Bomb</damageDef>
                         <damageAmount>5</damageAmount> <!-- was 75 -->
@@ -114,20 +114,8 @@
                         <postExplosionSpawnThingCount>1</postExplosionSpawnThingCount>
                     </li>
                     <li>
-                        <countdown>0</countdown>
-                        <radius>33</radius>
-                        <damageDef>Bomb</damageDef>
-                        <damageAmount>5</damageAmount> <!-- was 75 -->
-                        <armorPenetration>1.3</armorPenetration>
-                        <doVisualEffects>true</doVisualEffects>
-                        <doSoundEffects>true</doSoundEffects>
-                        <explosionEffect>PM_NukeExplosion</explosionEffect> <!-- requires reloadMap to function properly -->
-                        <explosionSound>Explosion_GiantBomb</explosionSound>
-                        <preExplosionSpawnThingCount>1</preExplosionSpawnThingCount>
-                        <postExplosionSpawnSingleThingDef>PM_RadioactiveCraterHuge</postExplosionSpawnSingleThingDef>
-                        <postExplosionSpawnThingDef>Filth_Ash</postExplosionSpawnThingDef>
-                        <postExplosionSpawnChance>0.40</postExplosionSpawnChance>
-                        <postExplosionSpawnThingCount>1</postExplosionSpawnThingCount>
+                        <countdown>400</countdown>
+                        <radius>45</radius>
                     </li>
                     <!--<li>
                         <countdown>600</countdown>
