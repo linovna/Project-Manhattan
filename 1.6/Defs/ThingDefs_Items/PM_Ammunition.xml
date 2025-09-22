@@ -108,70 +108,98 @@
                         <doSoundEffects>true</doSoundEffects>
                         <explosionEffect>PM_NukeExplosion</explosionEffect> <!-- requires reloadMap to function properly -->
                         <explosionSound>Explosion_GiantBomb</explosionSound>
-                        <preExplosionSpawnThingCount>1</preExplosionSpawnThingCount>
-                        <postExplosionSpawnSingleThingDef>PM_RadioactiveCraterHuge</postExplosionSpawnSingleThingDef>
-                        <postExplosionSpawnThingDef>Filth_Ash</postExplosionSpawnThingDef>
-                        <postExplosionSpawnChance>0.40</postExplosionSpawnChance>
-                        <postExplosionSpawnThingCount>1</postExplosionSpawnThingCount>
                     </li>
                     <li>
                         <countdown>400</countdown>
                         <radius>45</radius>
                     </li>
-                    <!--<li>
-                        <countdown>600</countdown>
+                    <li> <!-- Core explosion 1 -->
+                        <countdown>10</countdown>
+                        <doVisualEffects>false</doVisualEffects>
+                        <doSoundEffects>false</doSoundEffects>
+                        <radius>23</radius>
+                        <damageDef>BombSuper</damageDef>
+                        <damageAmount>800</damageAmount>
+                        <explosionEffect>PM_NukeExplosion</explosionEffect>
+                        <explosionSound>Explosion_GiantBomb</explosionSound>
+                    </li>
+                    <li> <!-- Core explosion 2 -->
+                        <countdown>2</countdown>
+                        <doVisualEffects>false</doVisualEffects>
+                        <doSoundEffects>false</doSoundEffects>
+                        <radius>12</radius>
+                        <damageDef>BombSuper</damageDef>
+                        <damageAmount>800</damageAmount>
+                    </li>
+                    <li> <!-- Main explosion 1 -->
+                        <countdown>10</countdown>
+                        <doVisualEffects>true</doVisualEffects>
+                        <doSoundEffects>false</doSoundEffects>
+                        <radius>23</radius>
+                        <damageDef>Bomb</damageDef>
+                        <damageAmount>300</damageAmount>
+                        <damageFalloff>true</damageFalloff> <!-- Falls up to 20% of max value -->
+                        <postExplosionSpawnThingDef>Filth_Ash</postExplosionSpawnThingDef>
+                        <postExplosionSpawnChance>0.1</postExplosionSpawnChance>
+                        <postExplosionSpawnThingCount>1</postExplosionSpawnThingCount>
+                    </li>
+                    <li> <!-- Main explosion 2 -->
+                        <countdown>12</countdown>
+                        <doVisualEffects>true</doVisualEffects>
+                        <doSoundEffects>false</doSoundEffects>
+                        <explosionSound>Explosion_GiantBomb</explosionSound>
+                        <radius>33</radius>
+                        <damageDef>Bomb</damageDef>
+                        <damageFalloff>true</damageFalloff>
+                        <damageAmount>200</damageAmount>
+                        <postExplosionSpawnThingDef>Filth_Ash</postExplosionSpawnThingDef>
+                        <postExplosionSpawnChance>0.4</postExplosionSpawnChance>
+                        <postExplosionSpawnThingCount>1</postExplosionSpawnThingCount>
+                    </li>
+                    <li> <!-- Stun 1 -->
+                        <countdown>14</countdown>
                         <radius>45</radius>
                         <damageDef>Stun</damageDef>
                         <doVisualEffects>true</doVisualEffects>
-                        <doSoundEffects>true</doSoundEffects>
+                        <doSoundEffects>false</doSoundEffects>
                         <damageAmount>50</damageAmount>
                         <chanceToStartFire>0.6</chanceToStartFire>
                     </li>
-                    <li>
-                        <countdown>800</countdown>
-                        <doVisualEffects>false</doVisualEffects>
-                        <doSoundEffects>true</doSoundEffects>
+                    <li> <!-- Stun 2 -->
+                        <countdown>16</countdown>
+                        <damageDef>Stun</damageDef>
+                        <doVisualEffects>true</doVisualEffects>
+                        <doSoundEffects>false</doSoundEffects>
                         <radius>67</radius>
                         <damageDef>Stun</damageDef>
                         <damageAmount>15</damageAmount>
                         <chanceToStartFire>0.2</chanceToStartFire>
                     </li>
-                    <li>
-                        <reloadMap>true</reloadMap>
-                        <countdown>400</countdown>
-                        <doVisualEffects>true</doVisualEffects>
-                        <doSoundEffects>false</doSoundEffects>
-                        <radius>23</radius>
-                        <damageDef>BombSuper</damageDef>
-                        <damageAmount>800</damageAmount>
-                        <postExplosionSpawnThingDef>Filth_Ash</postExplosionSpawnThingDef>
-                        <postExplosionSpawnChance>0.4</postExplosionSpawnChance>
-                        <postExplosionSpawnThingCount>1</postExplosionSpawnThingCount>
-                    </li>-->
                 </compositeExplosions>
-                <hediffApplications>
-                    <li>
+                <hediffApplications> <!-- TODO : pour améliorer la clareté, ajouter un param <severity> utilisé si <severityFalloff>false -->
+                    <li> <!-- Fatal Radiation-->
                         <countdown>0</countdown>
-                        <radius>33</radius> <!-- was 45 -->
+                        <radius>45</radius> <!-- was 45 -->
                         <hediffDef>PM_FatalRadiationExposure</hediffDef>
-                        <maxSeverity>3</maxSeverity>
+                        <!-- <maxSeverity>1</maxSeverity> TODO test de ne pas le mettre -->
                         <minSeverity>1</minSeverity>
                         <minFullSeverityRadius>20</minFullSeverityRadius>
                         <affectsMechanoids>false</affectsMechanoids>
                     </li>
-                    <li>
-                        <countdown>200</countdown>
-                        <radius>33</radius> <!-- was 80 -->
+                    <li> <!-- Radiation Sickness -->
+                        <countdown>0</countdown>
+                        <radius>80</radius> <!-- was 80 -->
                         <hediffDef>PM_RadiationExposure</hediffDef>
-                        <maxSeverity>10</maxSeverity>
-                        <minSeverity>1</minSeverity>
-                        <minFullSeverityRadius>33</minFullSeverityRadius> <!-- was 40 -->
+                        <severityFalloff>true</severityFalloff>
+                        <maxSeverity>0.8</maxSeverity>
+                        <minSeverity>0.2</minSeverity>
+                        <minFullSeverityRadius>45</minFullSeverityRadius> <!-- was 40 -->
                         <affectsMechanoids>false</affectsMechanoids>
                     </li>
                 </hediffApplications>
                 <gameConditionApplications>
                     <li>
-                        <countdown>600</countdown>
+                        <countdown>1400</countdown>
                         <gameConditionDef>PM_RadioactiveFallout</gameConditionDef>
                         <durationMin>150000</durationMin> <!-- 2.5 days -->
                         <durationMax>600000</durationMax> <!-- 10  days -->
@@ -196,9 +224,11 @@
             <soundImpactAnticipate>MortarRound_PreImpact</soundImpactAnticipate>
             <soundAmbient>MortarRound_Ambient</soundAmbient>
             <!-- Ash and crater -->
-            <postExplosionSpawnThingDef>Filth_Fuel</postExplosionSpawnThingDef>
-            <postExplosionSpawnChance>0.40</postExplosionSpawnChance>
+            <postExplosionSpawnSingleThingDef>PM_RadioactiveCraterHuge</postExplosionSpawnSingleThingDef>
             <preExplosionSpawnThingCount>1</preExplosionSpawnThingCount>
+            <postExplosionSpawnThingDef>Filth_Ash</postExplosionSpawnThingDef>
+            <postExplosionSpawnChance>0.40</postExplosionSpawnChance>
+            <postExplosionSpawnThingCount>1</postExplosionSpawnThingCount>
         </projectile>
     </ThingDef>
 
