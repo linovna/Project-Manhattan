@@ -125,7 +125,7 @@
             <li>
                 <becomeVisible>true</becomeVisible>
                 <label>minor</label>
-                <minSeverity>2</minSeverity>
+                <minSeverity>0.2</minSeverity>
                 <hediffGivers>
                     <li Class="HediffGiver_Random">
                         <hediff>Carcinoma</hediff>

@@ -404,6 +404,7 @@ namespace ProjectManhattan
             }
 
             float hediffMax = hediffDef.maxSeverity > 0f ? hediffDef.maxSeverity : float.PositiveInfinity;
+            bool applyToxicResistance = application.UseToxicResistance;
 
             for (int i = 0; i < HediffApplicationPawnList.Count; i++)
             {
@@ -428,6 +429,14 @@ namespace ProjectManhattan
                 else
                 {
                     severity = fixedSeverity;
+                }
+
+                if (applyToxicResistance)
+                {
+                    float toxicResistance = pawn.GetStatValue(StatDefOf.ToxicResistance);
+                    float environmentResistance = pawn.GetStatValue(StatDefOf.ToxicEnvironmentResistance);
+                    float resistanceFactor = Mathf.Max(0f, 1f - toxicResistance) * Mathf.Max(0f, 1f - environmentResistance);
+                    severity *= resistanceFactor;
                 }
 
                 if (severity <= 0f)

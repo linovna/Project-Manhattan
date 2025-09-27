@@ -4,7 +4,9 @@
   <ThingDef ParentName="MakeableDrugPillBase">
     <defName>PM_PotassiumIodide</defName>
     <label>potassium iodide</label>
-    <description>Potassium iodide tablets, issued for emergency use during nuclear incidents. By saturating the thyroid with stable iodine, they help block the absorption of radioactive iodine, reducing the risk of long-term radiation damage.</description>
+    <description>Potassium iodide tablets, issued for emergency use during nuclear incidents. By saturating the thyroid with stable iodine, they help block the absorption of radioactive iodine, reducing the risk of long-term radiation damage.
+      \nThe treatment will slowly reduce the severity of radiation-related health issues, but it is not an instant cure and does not reverse damage already done. Pawns will need to take a daily dose during a few days or even weeks in order to fully recover.
+      \nUseful against radiation sickness and radiation buildup.</description>
     <graphicData>
       <texPath>ProjectManhattan/Things/PotassiumIodide</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
@@ -50,7 +52,8 @@
     <defName>PM_PotassiumIodide</defName>
     <label>Potassium iodide</label>
     <description>Potassium iodide tablets, issued for emergency use during nuclear incidents. By saturating the thyroid with stable iodine, they help block the absorption of radioactive iodine, reducing the risk of long-term radiation damage.
-      \nThe treatment will slowly reduce the severity of radiation-related health issues, but it is not an instant cure and does not reverse damage already done. Pawns will need to take a daily dose during a few days or even weeks in order to fully recover.</description>
+      \nThe treatment will slowly reduce the severity of radiation-related health issues, but it is not an instant cure and does not reverse damage already done. Pawns will need to take a daily dose during a few days or even weeks in order to fully recover.
+      \nUseful against radiation sickness and radiation buildup.</description> <!-- todo check desc, et retour a la ligne pr derniere phrase -->
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(1,0,0.5)</defaultLabelColor>
     <scenarioCanAdd>true</scenarioCanAdd>
@@ -69,11 +72,11 @@
         <affectedHediffs>
           <li>
             <hediffDef>PM_RadiationExposure</hediffDef>
-            <severityPerDay>-0.6</severityPerDay>
+            <severityPerDay>-0.06</severityPerDay>
           </li>
           <li>
             <hediffDef>PM_RadiationBuildup</hediffDef>
-            <severityPerDay>-0.035</severityPerDay>
+            <severityPerDay>-0.03</severityPerDay>
           </li>
         </affectedHediffs>
       </li>

@@ -290,6 +290,8 @@ namespace ProjectManhattan
 
         public bool? ignoreInstigator;
 
+        public bool? useToxicResistance;
+
         public float ResolveRadius(ProjectileProperties props)
         {
             if (radius > 0f)
@@ -303,6 +305,8 @@ namespace ProjectManhattan
         public bool AffectsMechanoids => affectsMechanoids ?? false;
 
         public bool SeverityFalloffEnabled => severityFalloff ?? true;
+        
+        public bool UseToxicResistance => useToxicResistance ?? false;
 
         public float SeverityOrDefault => severity ?? 0f;
 

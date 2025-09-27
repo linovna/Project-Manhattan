@@ -51,7 +51,7 @@
     <!-- ======== Tactical Nuclear Warhead ======== -->
     <ThingDef ParentName="ShellBase">
         <defName>PM_Shell_TacticalNuke</defName>
-        <label>tactical nuclear warhead</label>
+        <label>tactical nuclear warhead</label> <!-- todo : vaporize bodies and equipement, vaporize anyone caught in the blast and irradiates anyone in a large radius, no matter if they are hiding behind thick walls or not (neutron radiation passes through thick armor and walls) -->
         <description>A rudimentary nuclear warhead designed with what's. While not as powerful as its high-yield counterparts, it is still capable of causing massive destruction. 
             \nAs with most low-yield nuclear weapons, its lethal radius from neutron radiation extends beyond that of the blast.</description>
         <graphicData>
@@ -70,7 +70,7 @@
                 <explosionEffect>GiantExplosion</explosionEffect>
                 <explosionSound>Explosion_GiantBomb</explosionSound>
 
-                <explosiveRadius>27</explosiveRadius>
+                <explosiveRadius>34</explosiveRadius>
                 <explosiveDamageType>BombSuper</explosiveDamageType>
                 <chanceToStartFire>0.6</chanceToStartFire>
                 <damageFalloff>false</damageFalloff>
@@ -194,6 +194,7 @@
                         <maxSeverity>1.0</maxSeverity>
                         <minSeverity>0.2</minSeverity>
                         <minFullSeverityRadius>15</minFullSeverityRadius>
+                        <useToxicResistance>true</useToxicResistance>
                         <affectsMechanoids>false</affectsMechanoids>
                     </li>
                     <li> <!-- Radiation Sickness -->
@@ -204,6 +205,7 @@
                         <maxSeverity>0.8</maxSeverity>
                         <minSeverity>0.2</minSeverity>
                         <minFullSeverityRadius>45</minFullSeverityRadius>
+                        <useToxicResistance>true</useToxicResistance>
                         <affectsMechanoids>false</affectsMechanoids>
                     </li>
                 </hediffApplications>
