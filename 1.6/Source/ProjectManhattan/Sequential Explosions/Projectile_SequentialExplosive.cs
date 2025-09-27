@@ -28,8 +28,6 @@ namespace ProjectManhattan
             Thing intended = intendedTarget.Thing;
             ThingDef projectileDef = def;
             ProjectileProperties props = projectileDef?.projectile;
-            int fallbackDamage = DamageAmount;
-            float fallbackArmorPen = ArmorPenetration;
             ModExtension_SequentialExplosions extension = projectileDef?.GetModExtension<ModExtension_SequentialExplosions>();
             int baseDelay = props?.explosionDelay ?? 0;
 
@@ -54,7 +52,7 @@ namespace ProjectManhattan
             {
                 for (int i = 0; i < compositeExplosions.Count; i++)
                 {
-                    ScheduleExplosion(compositeExplosions[i], i, map, ref scheduler, center, instigator, weapon, projectileDef, intended, props, fallbackDamage, fallbackArmorPen, baseDelay, extension);
+                    ScheduleExplosion(compositeExplosions[i], i, map, ref scheduler, center, instigator, weapon, projectileDef, intended, baseDelay, extension);
                 }
             }
 
@@ -77,7 +75,7 @@ namespace ProjectManhattan
             }
         }
 
-        private void ScheduleExplosion(SequentialExplosionStep step, int stepIndex, Map map, ref SequentialExplosionScheduler scheduler, IntVec3 center, Thing instigator, ThingDef weapon, ThingDef projectileDef, Thing intended, ProjectileProperties props, int fallbackDamage, float fallbackArmorPen, int baseDelay, ModExtension_SequentialExplosions extension)
+        private void ScheduleExplosion(SequentialExplosionStep step, int stepIndex, Map map, ref SequentialExplosionScheduler scheduler, IntVec3 center, Thing instigator, ThingDef weapon, ThingDef projectileDef, Thing intended, int baseDelay, ModExtension_SequentialExplosions extension)
         {
             if (step == null)
                 return;
@@ -85,7 +83,7 @@ namespace ProjectManhattan
             int totalDelay = Math.Max(0, baseDelay) + Math.Max(0, step.countdown);
             if (totalDelay <= 0)
             {
-                ExecuteExplosionStep(step, map, center, instigator, weapon, projectileDef, intended, props, fallbackDamage, fallbackArmorPen, extension);
+                ExecuteExplosionStep(step, map, center, instigator, weapon, projectileDef, intended, extension);
                 return;
             }
 
@@ -97,12 +95,12 @@ namespace ProjectManhattan
             if (scheduler != null)
             {
                 int triggerTick = Find.TickManager.TicksGame + Math.Max(1, totalDelay);
-                scheduler.QueueExplosion(step, stepIndex, center, instigator, weapon, projectileDef, intended, props, fallbackDamage, fallbackArmorPen, extension, triggerTick);
+                scheduler.QueueExplosion(step, stepIndex, center, instigator, weapon, projectileDef, intended, extension, triggerTick);
             }
             else
             {
                 Log.Warning("[Project Manhattan] Unable to queue sequential explosion; applying immediately.");
-                ExecuteExplosionStep(step, map, center, instigator, weapon, projectileDef, intended, props, fallbackDamage, fallbackArmorPen, extension);
+                ExecuteExplosionStep(step, map, center, instigator, weapon, projectileDef, intended, extension);
             }
         }
 
@@ -168,15 +166,15 @@ namespace ProjectManhattan
             }
         }
 
-        internal static void ExecuteExplosionStep(SequentialExplosionStep step, Map map, IntVec3 center, Thing instigator, ThingDef weapon, ThingDef projectileDef, Thing intended, ProjectileProperties props, int fallbackDamage, float fallbackArmorPen, ModExtension_SequentialExplosions extension)
+        internal static void ExecuteExplosionStep(SequentialExplosionStep step, Map map, IntVec3 center, Thing instigator, ThingDef weapon, ThingDef projectileDef, Thing intended, ModExtension_SequentialExplosions extension)
         {
             if (step == null || map == null)
             {
                 return;
             }
 
-            float resolvedRadius = step.ResolveRadius();
-            if (resolvedRadius <= 0f)
+            float radius = step.ResolveRadius();
+            if (radius <= 0f)
             {
                 Log.Warning($"[Project Manhattan] Sequential explosion skipped (radius <= 0) on {projectileDef?.defName ?? "unknown"}.");
                 return;
@@ -205,23 +203,31 @@ namespace ProjectManhattan
 
             Explosion explosion = (Explosion)GenSpawn.Spawn(ThingDefOf.Explosion, center, map);
 
-            int resolvedDamage = step.damageAmount ?? Math.Max(0, damageDef.defaultDamage);
-            float resolvedArmorPenetration = step.armorPenetration ?? (damageDef.defaultArmorPenetration >= 0f ? damageDef.defaultArmorPenetration : 0f);
+            int damageAmount = Mathf.Max(0, step.damageAmount ?? damageDef.defaultDamage);
+            float armorPenetration = Mathf.Max(0f, step.armorPenetration ?? (damageDef.defaultArmorPenetration >= 0f ? damageDef.defaultArmorPenetration : 0f));
+            float chanceToStartFire = Mathf.Clamp01(step.chanceToStartFire ?? damageDef.igniteCellChance);
+            bool damageFalloff = step.damageFalloff ?? false;
             bool applyDamageToNeighbors = step.applyDamageToNeighbors ?? false;
-            float resolvedChanceToStartFire = step.chanceToStartFire ?? damageDef.igniteCellChance;
-            bool resolvedDamageFalloff = step.damageFalloff ?? false;
-            float resolvedScreenShake = step.screenShakeFactor ?? 0f;
-            float resolvedPropagationSpeed = step.propagationSpeed ?? damageDef.expolosionPropagationSpeed;
 
-            explosion.radius = resolvedRadius;
+            float propagationDefault = damageDef.expolosionPropagationSpeed > 0f ? damageDef.expolosionPropagationSpeed : 1f;
+            float propagationSpeed = Mathf.Max(0f, step.propagationSpeed ?? propagationDefault);
+            float screenShakeFactor = step.screenShakeFactor ?? 0f;
+            float excludeRadius = Mathf.Max(0f, step.excludeRadius ?? 0f);
+            bool doSoundEffects = step.doSoundEffects ?? true;
+            bool doVisualEffects = step.doVisualEffects ?? true;
+
+            explosion.radius = radius;
             explosion.damType = damageDef;
-            explosion.damAmount = resolvedDamage;
-            explosion.armorPenetration = resolvedArmorPenetration;
+            explosion.damAmount = damageAmount;
+            explosion.armorPenetration = armorPenetration;
             explosion.applyDamageToExplosionCellsNeighbors = applyDamageToNeighbors;
-            explosion.chanceToStartFire = resolvedChanceToStartFire;
-            explosion.damageFalloff = resolvedDamageFalloff;
-            explosion.screenShakeFactor = resolvedScreenShake;
-            explosion.propagationSpeed = resolvedPropagationSpeed;
+            explosion.chanceToStartFire = chanceToStartFire;
+            explosion.damageFalloff = damageFalloff;
+            explosion.screenShakeFactor = screenShakeFactor;
+            explosion.propagationSpeed = propagationSpeed;
+            explosion.excludeRadius = excludeRadius;
+            explosion.doSoundEffects = doSoundEffects;
+            explosion.doVisualEffects = doVisualEffects;
             explosion.instigator = instigator;
             explosion.weapon = weapon;
             explosion.projectile = projectileDef;
@@ -236,9 +242,6 @@ namespace ProjectManhattan
             step.postExplosionSpawnChance.SetIfValue(v => explosion.postExplosionSpawnChance = v);
             step.postExplosionSpawnThingCount.SetIfValue(v => explosion.postExplosionSpawnThingCount = v);
             step.postExplosionSpawnSingleThingDef.SetIfNotNull(v => explosion.postExplosionSpawnSingleThingDef = v);
-            step.doSoundEffects.SetIfValue(v => explosion.doSoundEffects = v);
-            step.doVisualEffects.SetIfValue(v => explosion.doVisualEffects = v);
-            step.excludeRadius.SetIfValue(v => explosion.excludeRadius = v);
 
             if (step.postExplosionGasType.HasValue)
             {
@@ -251,7 +254,7 @@ namespace ProjectManhattan
             }
 
             List<Thing> ignoredThings = null;
-            bool ignoreInstigator = step.ignoreInstigator ?? extension.ignoreInstigatorByDefault;
+            bool ignoreInstigator = step.ignoreInstigator ?? extension?.ignoreInstigatorByDefault ?? false;
             if (ignoreInstigator && instigator != null)
             {
                 ignoredThings = new List<Thing> { instigator };
@@ -495,4 +498,3 @@ namespace ProjectManhattan
         }
     }
 }
-

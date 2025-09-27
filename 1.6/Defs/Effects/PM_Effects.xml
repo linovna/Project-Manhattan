@@ -32,7 +32,7 @@
                 <severityFalloff>true</severityFalloff>
                 <minFullSeverityRadius>5</minFullSeverityRadius>
                 <useToxicResistance>true</useToxicResistance>
-                <range>27</range>
+                <range>29</range>
             </li>
 		</comps>
 		<placeWorkers>

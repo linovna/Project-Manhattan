@@ -97,7 +97,7 @@
             \nSerious contamination can hinder ability to perform daily tasks and cause chronic pain, while extreme cases may even result in complete loss of consciousness.
             \nWhile not lethal in itself, worst cases will lead to deadly complications. High toxic resistance and potassium iodide tablets will improve resistance to radiation.</description>
         <minSeverity>0</minSeverity>
-        <maxSeverity>10</maxSeverity> <!--  TODO : plus besoin de 10 max \\ 10 max because the DamageWorker_Extinguish (used in PM_RadiationBurst) doesn't accept values under 1 for severity. -->
+        <maxSeverity>1</maxSeverity> <!--  TODO : plus besoin de 10 max \\ 10 max because the DamageWorker_Extinguish (used in PM_RadiationBurst) doesn't accept values under 1 for severity. -->
         <hediffClass>HediffWithComps</hediffClass>
         <defaultLabelColor>(0.7, 1.0, 0.7)</defaultLabelColor>
         <makesSickThought>true</makesSickThought>
@@ -112,7 +112,7 @@
             <li>
                 <becomeVisible>false</becomeVisible>
                 <label>initial</label>
-                <minSeverity>0.4</minSeverity>
+                <minSeverity>0.04</minSeverity>
                 <hediffGivers>
                     <li Class="HediffGiver_Random">
                         <hediff>Carcinoma</hediff>
@@ -138,7 +138,7 @@
             <li>
                 <becomeVisible>true</becomeVisible>
                 <label>moderate</label>
-                <minSeverity>4</minSeverity>
+                <minSeverity>0.4</minSeverity>
                 <capMods>
                 <li>
                     <capacity>Consciousness</capacity>
@@ -168,7 +168,7 @@
             <li>
                 <becomeVisible>true</becomeVisible>
                 <label>serious</label>
-                <minSeverity>6</minSeverity>
+                <minSeverity>0.6</minSeverity>
                 <painOffset>0.1</painOffset>
                 <vomitMtbDays>1</vomitMtbDays>
                 <capMods>
@@ -199,7 +199,7 @@
 
             <li>
                 <label>extreme</label>
-                <minSeverity>8</minSeverity>
+                <minSeverity>0.8</minSeverity>
                 <becomeVisible>true</becomeVisible>
                 <painOffset>0.3</painOffset>
                 <vomitMtbDays>0.4</vomitMtbDays>
@@ -231,7 +231,7 @@
 
             <li>
                 <label>life threatening</label>
-                <minSeverity>9.5</minSeverity>
+                <minSeverity>0.95</minSeverity>
                 <becomeVisible>true</becomeVisible>
                 <painOffset>0.4</painOffset>
                 <vomitMtbDays>0.2</vomitMtbDays>

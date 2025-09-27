@@ -52,7 +52,7 @@
     <ThingDef ParentName="ShellBase">
         <defName>PM_Shell_TacticalNuke</defName>
         <label>tactical nuclear warhead</label>
-        <description>A rudimentary nuclear warhead designed for use in artillery. While not as powerful as its high-yield counterparts, it is still capable of causing massive destruction. 
+        <description>A rudimentary nuclear warhead designed with what's. While not as powerful as its high-yield counterparts, it is still capable of causing massive destruction. 
             \nAs with most low-yield nuclear weapons, its lethal radius from neutron radiation extends beyond that of the blast.</description>
         <graphicData>
             <texPath>ProjectManhattan/Things/TacticalNuke</texPath>
@@ -67,18 +67,21 @@
         </thingSetMakerTags>
         <comps>
             <li Class="CompProperties_Explosive"> <!-- TODO -->
-                <explosiveRadius>26</explosiveRadius>
-                <explosiveDamageType>BombSuper</explosiveDamageType>
-                <explosiveExpandPerStackcount>0.4</explosiveExpandPerStackcount>
-                <startWickHitPointsPercent>0.4</startWickHitPointsPercent> <!-- 0.7 for most shells -->
-                <chanceToStartFire>0.22</chanceToStartFire>
-                <damageFalloff>true</damageFalloff>
                 <explosionEffect>GiantExplosion</explosionEffect>
                 <explosionSound>Explosion_GiantBomb</explosionSound>
+
+                <explosiveRadius>27</explosiveRadius>
+                <explosiveDamageType>BombSuper</explosiveDamageType>
+                <chanceToStartFire>0.6</chanceToStartFire>
+                <damageFalloff>false</damageFalloff>
+                
                 <wickTicks>60~120</wickTicks>
-                <preExplosionSpawnSingleThingDef>PM_CraterHuge</preExplosionSpawnSingleThingDef>
+                <startWickHitPointsPercent>0.4</startWickHitPointsPercent> <!-- 0.7 for most shells -->
+                <explosiveExpandPerStackcount>0.4</explosiveExpandPerStackcount>
+                
+                <preExplosionSpawnSingleThingDef>PM_RadioactiveCraterHuge</preExplosionSpawnSingleThingDef>
                 <postExplosionSpawnThingDef>Filth_Ash</postExplosionSpawnThingDef>
-                <postExplosionSpawnChance>0.25</postExplosionSpawnChance>
+                <postExplosionSpawnChance>0.4</postExplosionSpawnChance>
             </li>
         </comps>
         <projectileWhenLoaded>PM_Bullet_TacticalNuke</projectileWhenLoaded>
@@ -93,7 +96,7 @@
             <graphicClass>Graphic_Single</graphicClass>
             <shaderType>TransparentPostLight</shaderType>
         </graphicData>
-        <modExtensions> <!-- TODO -->
+        <modExtensions>
             <li Class="ProjectManhattan.ModExtension_SequentialExplosions">
                 <suppressPrimaryExplosion>true</suppressPrimaryExplosion>
                 <compositeExplosions>
@@ -111,7 +114,6 @@
                         <explosionSound>Explosion_GiantBomb</explosionSound>
 
                         <preExplosionSpawnSingleThingDef>PM_RadioactiveCraterHuge</preExplosionSpawnSingleThingDef>
-                        <preExplosionSpawnThingCount>1</preExplosionSpawnThingCount>
                     </li>
                     <li> <!-- Core explosion 2 -->
                         <countdown>2</countdown>
@@ -186,7 +188,7 @@
                 <hediffApplications> <!-- todo incorporer la tox resist (nouvelle option bool) -->
                     <li> <!-- Fatal Radiation-->
                         <countdown>0</countdown>
-                        <radius>45</radius> <!-- was 45 -->
+                        <radius>45</radius>
                         <hediffDef>PM_FatalRadiationExposure</hediffDef>
                         <severityFalloff>true</severityFalloff>
                         <maxSeverity>1.0</maxSeverity>
@@ -201,7 +203,7 @@
                         <severityFalloff>true</severityFalloff>
                         <maxSeverity>0.8</maxSeverity>
                         <minSeverity>0.2</minSeverity>
-                        <minFullSeverityRadius>45</minFullSeverityRadius> <!-- was 40 -->
+                        <minFullSeverityRadius>45</minFullSeverityRadius>
                         <affectsMechanoids>false</affectsMechanoids>
                     </li>
                 </hediffApplications>

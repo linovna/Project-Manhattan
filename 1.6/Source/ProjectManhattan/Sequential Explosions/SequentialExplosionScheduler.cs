@@ -52,7 +52,7 @@ namespace ProjectManhattan
 
                 queuedExplosions.RemoveAt(i);
 
-                if (!queued.TryResolve(out SequentialExplosionStep step, out ModExtension_SequentialExplosions extension, out ProjectileProperties props))
+                if (!queued.TryResolve(out SequentialExplosionStep step, out ModExtension_SequentialExplosions extension))
                 {
                     Log.Warning($"[Project Manhattan] Dropping delayed explosion queued for {queued.projectileDef?.defName ?? "unknown"}; configuration could not be resolved.");
                     continue;
@@ -66,9 +66,6 @@ namespace ProjectManhattan
                     queued.weapon,
                     queued.projectileDef,
                     queued.intended,
-                    props,
-                    queued.fallbackDamage,
-                    queued.fallbackArmorPen,
                     extension);
             }
 
@@ -143,7 +140,7 @@ namespace ProjectManhattan
             return component;
         }
 
-        public void QueueExplosion(SequentialExplosionStep step, int stepIndex, IntVec3 center, Thing instigator, ThingDef weapon, ThingDef projectileDef, Thing intended, ProjectileProperties props, int fallbackDamage, float fallbackArmorPen, ModExtension_SequentialExplosions extension, int triggerTick)
+        public void QueueExplosion(SequentialExplosionStep step, int stepIndex, IntVec3 center, Thing instigator, ThingDef weapon, ThingDef projectileDef, Thing intended, ModExtension_SequentialExplosions extension, int triggerTick)
         {
             if (step == null)
             {
@@ -160,9 +157,6 @@ namespace ProjectManhattan
                 weapon = weapon,
                 projectileDef = projectileDef,
                 intended = intended,
-                props = props,
-                fallbackDamage = fallbackDamage,
-                fallbackArmorPen = fallbackArmorPen,
                 extension = extension
             });
         }
@@ -217,9 +211,6 @@ namespace ProjectManhattan
             public ThingDef weapon;
             public ThingDef projectileDef;
             public Thing intended;
-            public ProjectileProperties props;
-            public int fallbackDamage;
-            public float fallbackArmorPen;
             public ModExtension_SequentialExplosions extension;
 
             public QueuedExplosion()
@@ -235,29 +226,22 @@ namespace ProjectManhattan
                 Scribe_Defs.Look(ref weapon, "weapon");
                 Scribe_Defs.Look(ref projectileDef, "projectileDef");
                 Scribe_References.Look(ref intended, "intended", true);
-                Scribe_Values.Look(ref fallbackDamage, "fallbackDamage", 0);
-                Scribe_Values.Look(ref fallbackArmorPen, "fallbackArmorPen", 0f);
 
                 if (Scribe.mode == LoadSaveMode.PostLoadInit)
                 {
                     step = null;
-                    props = null;
                     extension = null;
                 }
             }
 
-            public bool TryResolve(out SequentialExplosionStep resolvedStep, out ModExtension_SequentialExplosions resolvedExtension, out ProjectileProperties resolvedProps)
+            public bool TryResolve(out SequentialExplosionStep resolvedStep, out ModExtension_SequentialExplosions resolvedExtension)
             {
                 resolvedStep = step;
                 resolvedExtension = extension;
-                resolvedProps = props;
 
-                if (projectileDef != null)
+                if (projectileDef != null && resolvedExtension == null)
                 {
-                    if (resolvedExtension == null)
-                        resolvedExtension = projectileDef.GetModExtension<ModExtension_SequentialExplosions>();
-                    if (resolvedProps == null)
-                        resolvedProps = projectileDef.projectile;
+                    resolvedExtension = projectileDef.GetModExtension<ModExtension_SequentialExplosions>();
                 }
 
                 if (resolvedStep == null && resolvedExtension != null && !resolvedExtension.compositeExplosions.NullOrEmpty() && stepIndex >= 0 && stepIndex < resolvedExtension.compositeExplosions.Count)
@@ -267,7 +251,6 @@ namespace ProjectManhattan
 
                 step = resolvedStep;
                 extension = resolvedExtension;
-                props = resolvedProps;
 
                 return resolvedStep != null;
             }
@@ -390,4 +373,3 @@ namespace ProjectManhattan
         }
     }
 }
-
