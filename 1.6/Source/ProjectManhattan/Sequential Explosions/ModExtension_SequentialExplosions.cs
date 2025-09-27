@@ -92,24 +92,55 @@ namespace ProjectManhattan
                         yield return $"hediffApplications[{i}] is missing <hediffDef>.";
                     }
 
-                    if (application.maxSeverity == null)
-                    {
-                        yield return $"hediffApplications[{i}] requires <maxSeverity>.";
-                    }
-                    else if (application.maxSeverity.Value < 0f)
-                    {
-                        yield return $"hediffApplications[{i}] has a negative <maxSeverity>.";
-                    }
+                    bool useFalloff = application.SeverityFalloffEnabled;
 
-                    float minSeverity = application.minSeverity ?? 0f;
-                    if (minSeverity < 0f)
+                    if (useFalloff)
                     {
-                        yield return $"hediffApplications[{i}] has a negative <minSeverity>.";
-                    }
+                        if (application.maxSeverity == null)
+                        {
+                            yield return $"hediffApplications[{i}] requires <maxSeverity> when <severityFalloff> is true.";
+                        }
+                        else if (application.maxSeverity.Value < 0f)
+                        {
+                            yield return $"hediffApplications[{i}] has a negative <maxSeverity>.";
+                        }
 
-                    if (application.maxSeverity.HasValue && minSeverity > application.maxSeverity.Value)
+                        float minSeverity = application.minSeverity ?? 0f;
+                        if (minSeverity < 0f)
+                        {
+                            yield return $"hediffApplications[{i}] has a negative <minSeverity>.";
+                        }
+
+                        if (application.maxSeverity.HasValue && minSeverity > application.maxSeverity.Value)
+                        {
+                            yield return $"hediffApplications[{i}] has <minSeverity> greater than <maxSeverity>.";
+                        }
+
+                        if (application.severity.HasValue)
+                        {
+                            yield return $"hediffApplications[{i}] should not define <severity> when <severityFalloff> is true.";
+                        }
+                    }
+                    else
                     {
-                        yield return $"hediffApplications[{i}] has <minSeverity> greater than <maxSeverity>.";
+                        if (!application.severity.HasValue)
+                        {
+                            yield return $"hediffApplications[{i}] requires <severity> when <severityFalloff> is false.";
+                        }
+                        else if (application.severity.Value <= 0f)
+                        {
+                            yield return $"hediffApplications[{i}] has a non-positive <severity>.";
+                        }
+
+                        if (application.maxSeverity.HasValue)
+                        {
+                            yield return $"hediffApplications[{i}] should not define <maxSeverity> when <severityFalloff> is false.";
+                        }
+
+                        if (application.minSeverity.HasValue)
+                        {
+                            yield return $"hediffApplications[{i}] should not define <minSeverity> when <severityFalloff> is false.";
+                        }
                     }
 
                     float minFull = application.minFullSeverityRadius ?? 0f;
@@ -247,6 +278,10 @@ namespace ProjectManhattan
 
         public bool? affectsMechanoids;
 
+        public bool? severityFalloff;
+
+        public float? severity;
+
         public float? maxSeverity;
 
         public float? minSeverity;
@@ -266,6 +301,10 @@ namespace ProjectManhattan
         }
 
         public bool AffectsMechanoids => affectsMechanoids ?? false;
+
+        public bool SeverityFalloffEnabled => severityFalloff ?? true;
+
+        public float SeverityOrDefault => severity ?? 0f;
 
         public float MaxSeverityOrDefault => maxSeverity ?? 0f;
 

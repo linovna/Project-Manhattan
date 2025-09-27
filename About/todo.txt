@@ -134,8 +134,6 @@ La "Tox Rain" est intéressante car elle envoie un message d'alerte et le "radio
 
 Radioactivité :
 
-Ajouter un hediff de radioactivité.
-
 S'inspirer de la méthode "AffectCell" du comps "CompPowerPlantNuclear" de VE Power pour que la ToxicResistance du jeu de base protège aussi de la radioactivité que j'ajoute.
 
 Faire en sorte que l'enriched uranium, le yellowcake et le damaged reactor produisent tous des radiations dans un rayon autour d'eux.

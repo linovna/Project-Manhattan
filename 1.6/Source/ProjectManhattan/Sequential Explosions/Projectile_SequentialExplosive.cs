@@ -291,14 +291,32 @@ namespace ProjectManhattan
                 return;
             }
 
-            float maxSeverity = application.MaxSeverityOrDefault;
-            if (maxSeverity <= 0f)
-            {
-                return;
-            }
+            bool useFalloff = application.SeverityFalloffEnabled;
 
-            float minSeverity = Mathf.Clamp(application.MinSeverityOrDefault, 0f, maxSeverity);
-            float minFullRadius = Mathf.Clamp(application.MinFullSeverityRadiusOrDefault, 0f, radius);
+            float maxSeverity = 0f;
+            float minSeverity = 0f;
+            float minFullRadius = 0f;
+            float fixedSeverity = 0f;
+
+            if (useFalloff)
+            {
+                maxSeverity = application.MaxSeverityOrDefault;
+                if (maxSeverity <= 0f)
+                {
+                    return;
+                }
+
+                minSeverity = Mathf.Clamp(application.MinSeverityOrDefault, 0f, maxSeverity);
+                minFullRadius = Mathf.Clamp(application.MinFullSeverityRadiusOrDefault, 0f, radius);
+            }
+            else
+            {
+                fixedSeverity = Mathf.Max(0f, application.SeverityOrDefault);
+                if (fixedSeverity <= 0f)
+                {
+                    return;
+                }
+            }
 
             bool affectsMechanoids = application.AffectsMechanoids;
             bool ignoreInstigator = application.ignoreInstigator ?? extension?.ignoreInstigatorByDefault ?? false;
@@ -400,15 +418,22 @@ namespace ProjectManhattan
                 float distance = Vector3.Distance(centerVector, pawnPos);
 
                 float severity;
-                if (radius <= minFullRadius || distance <= minFullRadius)
+                if (useFalloff)
                 {
-                    severity = maxSeverity;
+                    if (radius <= minFullRadius || distance <= minFullRadius)
+                    {
+                        severity = maxSeverity;
+                    }
+                    else
+                    {
+                        float clampedDistance = Mathf.Min(distance, radius);
+                        float t = Mathf.InverseLerp(minFullRadius, radius, clampedDistance);
+                        severity = Mathf.Lerp(maxSeverity, minSeverity, t);
+                    }
                 }
                 else
                 {
-                    float clampedDistance = Mathf.Min(distance, radius);
-                    float t = Mathf.InverseLerp(minFullRadius, radius, clampedDistance);
-                    severity = Mathf.Lerp(maxSeverity, minSeverity, t);
+                    severity = fixedSeverity;
                 }
 
                 if (severity <= 0f)

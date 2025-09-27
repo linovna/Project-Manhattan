@@ -66,7 +66,7 @@
             <li>RewardStandardCore</li>
         </thingSetMakerTags>
         <comps>
-            <li Class="CompProperties_Explosive">
+            <li Class="CompProperties_Explosive"> <!-- TODO -->
                 <explosiveRadius>26</explosiveRadius>
                 <explosiveDamageType>BombSuper</explosiveDamageType>
                 <explosiveExpandPerStackcount>0.4</explosiveExpandPerStackcount>
@@ -95,100 +95,107 @@
         </graphicData>
         <modExtensions> <!-- TODO -->
             <li Class="ProjectManhattan.ModExtension_SequentialExplosions">
-                <suppressPrimaryExplosion>false</suppressPrimaryExplosion>
+                <suppressPrimaryExplosion>true</suppressPrimaryExplosion>
                 <compositeExplosions>
-                    <li>
-                        <countdown>300</countdown>
-                        <radius>33</radius>
-                        <damageDef>Bomb</damageDef>
-                        <damageAmount>5</damageAmount> <!-- was 75 -->
-                        <damageFalloff>true</damageFalloff> <!-- fall to 20% at max range -->
-                        <armorPenetration>1.3</armorPenetration>
-                        <doVisualEffects>true</doVisualEffects>
-                        <doSoundEffects>true</doSoundEffects>
-                        <explosionEffect>PM_NukeExplosion</explosionEffect> <!-- requires reloadMap to function properly -->
-                        <explosionSound>Explosion_GiantBomb</explosionSound>
-                    </li>
-                    <li>
-                        <countdown>400</countdown>
-                        <radius>45</radius>
-                    </li>
                     <li> <!-- Core explosion 1 -->
-                        <countdown>10</countdown>
+                        <countdown>0</countdown>
+                        <propagationSpeed>999</propagationSpeed>
+
                         <doVisualEffects>false</doVisualEffects>
-                        <doSoundEffects>false</doSoundEffects>
-                        <radius>23</radius>
+                        <doSoundEffects>true</doSoundEffects>
+
+                        <radius>20</radius>
                         <damageDef>BombSuper</damageDef>
                         <damageAmount>800</damageAmount>
                         <explosionEffect>PM_NukeExplosion</explosionEffect>
                         <explosionSound>Explosion_GiantBomb</explosionSound>
+
+                        <preExplosionSpawnSingleThingDef>PM_RadioactiveCraterHuge</preExplosionSpawnSingleThingDef>
+                        <preExplosionSpawnThingCount>1</preExplosionSpawnThingCount>
                     </li>
                     <li> <!-- Core explosion 2 -->
                         <countdown>2</countdown>
+                        <propagationSpeed>999</propagationSpeed>
+
                         <doVisualEffects>false</doVisualEffects>
-                        <doSoundEffects>false</doSoundEffects>
-                        <radius>12</radius>
+                        <doSoundEffects>true</doSoundEffects>
+
+                        <radius>20</radius>
                         <damageDef>BombSuper</damageDef>
                         <damageAmount>800</damageAmount>
                     </li>
                     <li> <!-- Main explosion 1 -->
-                        <countdown>10</countdown>
+                        <countdown>4</countdown>
+                        <propagationSpeed>2</propagationSpeed>
+
                         <doVisualEffects>true</doVisualEffects>
-                        <doSoundEffects>false</doSoundEffects>
-                        <radius>23</radius>
+                        <doSoundEffects>true</doSoundEffects>
+
+                        <radius>27</radius>
                         <damageDef>Bomb</damageDef>
-                        <damageAmount>300</damageAmount>
+                        <damageAmount>800</damageAmount>
                         <damageFalloff>true</damageFalloff> <!-- Falls up to 20% of max value -->
+
                         <postExplosionSpawnThingDef>Filth_Ash</postExplosionSpawnThingDef>
                         <postExplosionSpawnChance>0.1</postExplosionSpawnChance>
                         <postExplosionSpawnThingCount>1</postExplosionSpawnThingCount>
                     </li>
                     <li> <!-- Main explosion 2 -->
-                        <countdown>12</countdown>
+                        <countdown>20</countdown>
+                        <propagationSpeed>2</propagationSpeed>
+
                         <doVisualEffects>true</doVisualEffects>
                         <doSoundEffects>false</doSoundEffects>
+
                         <explosionSound>Explosion_GiantBomb</explosionSound>
-                        <radius>33</radius>
+                        <radius>34</radius>
                         <damageDef>Bomb</damageDef>
+                        <damageAmount>400</damageAmount>
                         <damageFalloff>true</damageFalloff>
-                        <damageAmount>200</damageAmount>
+
                         <postExplosionSpawnThingDef>Filth_Ash</postExplosionSpawnThingDef>
                         <postExplosionSpawnChance>0.4</postExplosionSpawnChance>
                         <postExplosionSpawnThingCount>1</postExplosionSpawnThingCount>
                     </li>
                     <li> <!-- Stun 1 -->
-                        <countdown>14</countdown>
-                        <radius>45</radius>
-                        <damageDef>Stun</damageDef>
+                        <countdown>36</countdown>
+                        <propagationSpeed>1.0</propagationSpeed>
+
                         <doVisualEffects>true</doVisualEffects>
-                        <doSoundEffects>false</doSoundEffects>
+                        <doSoundEffects>true</doSoundEffects>
+
+                        <radius>46</radius>
+                        <damageDef>Stun</damageDef>
                         <damageAmount>50</damageAmount>
                         <chanceToStartFire>0.6</chanceToStartFire>
                     </li>
                     <li> <!-- Stun 2 -->
-                        <countdown>16</countdown>
-                        <damageDef>Stun</damageDef>
+                        <countdown>40</countdown>
+                        <propagationSpeed>1.0</propagationSpeed>
+
                         <doVisualEffects>true</doVisualEffects>
                         <doSoundEffects>false</doSoundEffects>
-                        <radius>67</radius>
+
+                        <damageDef>Stun</damageDef>
+                        <radius>68</radius>
                         <damageDef>Stun</damageDef>
                         <damageAmount>15</damageAmount>
                         <chanceToStartFire>0.2</chanceToStartFire>
                     </li>
                 </compositeExplosions>
-                <hediffApplications> <!-- TODO : pour améliorer la clareté, ajouter un param <severity> utilisé si <severityFalloff>false -->
+                <hediffApplications>
                     <li> <!-- Fatal Radiation-->
                         <countdown>0</countdown>
                         <radius>45</radius> <!-- was 45 -->
                         <hediffDef>PM_FatalRadiationExposure</hediffDef>
-                        <!-- <maxSeverity>1</maxSeverity> TODO test de ne pas le mettre -->
-                        <minSeverity>1</minSeverity>
+                        <severityFalloff>false</severityFalloff>
+                        <severity>1</severity>
                         <minFullSeverityRadius>20</minFullSeverityRadius>
                         <affectsMechanoids>false</affectsMechanoids>
                     </li>
                     <li> <!-- Radiation Sickness -->
                         <countdown>0</countdown>
-                        <radius>80</radius> <!-- was 80 -->
+                        <radius>70</radius> <!-- was 80 -->
                         <hediffDef>PM_RadiationExposure</hediffDef>
                         <severityFalloff>true</severityFalloff>
                         <maxSeverity>0.8</maxSeverity>
@@ -211,10 +218,10 @@
         <projectile>
             <!-- Damage -->
             <damageDef>Bomb</damageDef>
-            <damageAmountBase>2</damageAmountBase>
+            <damageAmountBase>2</damageAmountBase> <!-- todo test heritabilité -->
             <stoppingPower>1.5</stoppingPower>
             <!--<armorPenetrationBase>1.3</armorPenetrationBase>-->
-            <explosionRadius>33</explosionRadius>
+            <explosionRadius>35</explosionRadius>
             <explosionDelay>0</explosionDelay>
             <!-- Misc -->
             <flyOverhead>true</flyOverhead>
@@ -223,14 +230,7 @@
             <soundHitThickRoof>Artillery_HitThickRoof</soundHitThickRoof>
             <soundImpactAnticipate>MortarRound_PreImpact</soundImpactAnticipate>
             <soundAmbient>MortarRound_Ambient</soundAmbient>
-            <!-- Ash and crater -->
-            <postExplosionSpawnSingleThingDef>PM_RadioactiveCraterHuge</postExplosionSpawnSingleThingDef>
-            <preExplosionSpawnThingCount>1</preExplosionSpawnThingCount>
-            <postExplosionSpawnThingDef>Filth_Ash</postExplosionSpawnThingDef>
-            <postExplosionSpawnChance>0.40</postExplosionSpawnChance>
-            <postExplosionSpawnThingCount>1</postExplosionSpawnThingCount>
         </projectile>
     </ThingDef>
 
 </Defs>
- 
