@@ -57,13 +57,13 @@ namespace ProjectManhattan
                         continue;
                     }
 
-                    float resolvedRadius = step.ResolveRadius(props);
+                    float resolvedRadius = step.ResolveRadius();
                     if (resolvedRadius <= 0f)
                     {
                         yield return $"compositeExplosions[{i}] has no valid radius.";
                     }
 
-                    if (step.damageDef == null && props?.damageDef == null)
+                    if (step.damageDef == null)
                     {
                         yield return $"compositeExplosions[{i}] is missing a damageDef.";
                     }
@@ -257,14 +257,14 @@ namespace ProjectManhattan
 
         public bool? ignoreInstigator;
 
-        public float ResolveRadius(ProjectileProperties props)
+        public float ResolveRadius()
         {
             if (radius > 0f)
             {
                 return radius;
             }
 
-            return props?.explosionRadius ?? 0f;
+            return 0f;
         }
     }
 

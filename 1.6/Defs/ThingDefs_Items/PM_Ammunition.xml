@@ -183,14 +183,15 @@
                         <chanceToStartFire>0.2</chanceToStartFire>
                     </li>
                 </compositeExplosions>
-                <hediffApplications>
+                <hediffApplications> <!-- todo incorporer la tox resist (nouvelle option bool) -->
                     <li> <!-- Fatal Radiation-->
                         <countdown>0</countdown>
                         <radius>45</radius> <!-- was 45 -->
                         <hediffDef>PM_FatalRadiationExposure</hediffDef>
-                        <severityFalloff>false</severityFalloff>
-                        <severity>1</severity>
-                        <minFullSeverityRadius>20</minFullSeverityRadius>
+                        <severityFalloff>true</severityFalloff>
+                        <maxSeverity>1.0</maxSeverity>
+                        <minSeverity>0.2</minSeverity>
+                        <minFullSeverityRadius>15</minFullSeverityRadius>
                         <affectsMechanoids>false</affectsMechanoids>
                     </li>
                     <li> <!-- Radiation Sickness -->

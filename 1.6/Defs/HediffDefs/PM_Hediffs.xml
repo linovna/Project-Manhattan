@@ -9,7 +9,7 @@
             \nWithin hours to days, organs will begin to fail one after another. 
             \nThe skin blisters with radiation burns, nausea and vomiting take hold, and finally the victim will collapse into unconsciousness before death.</description>
         <minSeverity>0</minSeverity> <!-- todo label fonctionne pas -->
-        <maxSeverity>1</maxSeverity> <!-- TODO : plus besoin de 10 max -->
+        <maxSeverity>1</maxSeverity>
         <lethalSeverity>1</lethalSeverity>
         <defaultLabelColor>(1, 0.35, 0.35)</defaultLabelColor>
         <makesSickThought>true</makesSickThought>
@@ -271,8 +271,8 @@
             \nRadiation buildup may trigger malignant tumors, progressive organ failure, and cognitive decline while serious contamination can result in complete loss of consciousness shortly followed by death.
             \nThe effects gradually fade once exposure ends, and potassium iodide tablets or high toxic resistance provide additional protection against radiation.</description>
         <minSeverity>0</minSeverity>
-        <maxSeverity>1</maxSeverity> <!-- Hard coded severityOffset by radiationFallout game condition. -->
-        <lethalSeverity>1</lethalSeverity>
+        <maxSeverity>1</maxSeverity> <!-- There is a hard coded severityOffset by radiationFallout game condition. -->
+        <lethalSeverity>1</lethalSeverity> <!-- todo , maybe shouldn't kill -->
         <hediffClass>HediffWithComps</hediffClass>
         <defaultLabelColor>(0.7, 1.0, 0.7)</defaultLabelColor>
         <makesSickThought>true</makesSickThought>
@@ -282,7 +282,7 @@
                 <compClass>ProjectManhattan.HediffComp_ImmunizableRadiationFallout</compClass> <!-- Severity change will be influenced by toxic resistance, and will be stopped if the pawn is under a roof -->
                 <severityPerDayNotImmune>-0.06</severityPerDayNotImmune>
             </li>
-            <li Class="HediffCompProperties_SurgeryInspectable">
+            <li Class="HediffCompProperties_SurgeryInspectable"> <!-- todo regarder ca in game et si c'est bien l'incorporer pour rad sickness, aussi faire en sorte que sickness affiche le % d'avancement  -->
                 <surgicalDetectionDesc>{PAWN_nameDef} is showing early signs of radiation buildup. Keep {PAWN_objective} away from nuclear fallout.</surgicalDetectionDesc>
             </li>
         </comps>

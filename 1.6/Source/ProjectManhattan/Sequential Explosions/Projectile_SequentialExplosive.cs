@@ -175,14 +175,14 @@ namespace ProjectManhattan
                 return;
             }
 
-            float resolvedRadius = step.ResolveRadius(props);
+            float resolvedRadius = step.ResolveRadius();
             if (resolvedRadius <= 0f)
             {
                 Log.Warning($"[Project Manhattan] Sequential explosion skipped (radius <= 0) on {projectileDef?.defName ?? "unknown"}.");
                 return;
             }
 
-            DamageDef damageDef = step.damageDef ?? props?.damageDef;
+            DamageDef damageDef = step.damageDef;
             if (damageDef == null)
             {
                 Log.Warning($"[Project Manhattan] Sequential explosion skipped (missing damageDef) on {projectileDef?.defName ?? "unknown"}.");
@@ -205,35 +205,28 @@ namespace ProjectManhattan
 
             Explosion explosion = (Explosion)GenSpawn.Spawn(ThingDefOf.Explosion, center, map);
 
-            if (props != null)
-            {
-                explosion.radius = props.explosionRadius;
-                explosion.damType = props.damageDef;
-                explosion.damAmount = fallbackDamage;
-                explosion.armorPenetration = fallbackArmorPen;
-                explosion.applyDamageToExplosionCellsNeighbors = props.applyDamageToExplosionCellsNeighbors;
-                explosion.chanceToStartFire = props.explosionChanceToStartFire;
-                explosion.damageFalloff = props.explosionDamageFalloff;
-                explosion.screenShakeFactor = props.screenShakeFactor;
-            }
-            else
-            {
-                explosion.damAmount = fallbackDamage;
-                explosion.armorPenetration = fallbackArmorPen;
-            }
+            int resolvedDamage = step.damageAmount ?? Math.Max(0, damageDef.defaultDamage);
+            float resolvedArmorPenetration = step.armorPenetration ?? (damageDef.defaultArmorPenetration >= 0f ? damageDef.defaultArmorPenetration : 0f);
+            bool applyDamageToNeighbors = step.applyDamageToNeighbors ?? false;
+            float resolvedChanceToStartFire = step.chanceToStartFire ?? damageDef.igniteCellChance;
+            bool resolvedDamageFalloff = step.damageFalloff ?? false;
+            float resolvedScreenShake = step.screenShakeFactor ?? 0f;
+            float resolvedPropagationSpeed = step.propagationSpeed ?? damageDef.expolosionPropagationSpeed;
 
             explosion.radius = resolvedRadius;
             explosion.damType = damageDef;
+            explosion.damAmount = resolvedDamage;
+            explosion.armorPenetration = resolvedArmorPenetration;
+            explosion.applyDamageToExplosionCellsNeighbors = applyDamageToNeighbors;
+            explosion.chanceToStartFire = resolvedChanceToStartFire;
+            explosion.damageFalloff = resolvedDamageFalloff;
+            explosion.screenShakeFactor = resolvedScreenShake;
+            explosion.propagationSpeed = resolvedPropagationSpeed;
             explosion.instigator = instigator;
             explosion.weapon = weapon;
             explosion.projectile = projectileDef;
             explosion.intendedTarget = intended;
 
-            step.damageAmount.SetIfValue(v => explosion.damAmount = v);
-            step.armorPenetration.SetIfValue(v => explosion.armorPenetration = v);
-            step.applyDamageToNeighbors.SetIfValue(v => explosion.applyDamageToExplosionCellsNeighbors = v);
-            step.damageFalloff.SetIfValue(v => explosion.damageFalloff = v);
-            step.chanceToStartFire.SetIfValue(v => explosion.chanceToStartFire = v);
             step.preExplosionSpawnThingDef.SetIfNotNull(v => explosion.preExplosionSpawnThingDef = v);
             step.preExplosionSpawnChance.SetIfValue(v => explosion.preExplosionSpawnChance = v);
             step.preExplosionSpawnThingCount.SetIfValue(v => explosion.preExplosionSpawnThingCount = v);
@@ -243,10 +236,8 @@ namespace ProjectManhattan
             step.postExplosionSpawnChance.SetIfValue(v => explosion.postExplosionSpawnChance = v);
             step.postExplosionSpawnThingCount.SetIfValue(v => explosion.postExplosionSpawnThingCount = v);
             step.postExplosionSpawnSingleThingDef.SetIfNotNull(v => explosion.postExplosionSpawnSingleThingDef = v);
-            step.screenShakeFactor.SetIfValue(v => explosion.screenShakeFactor = v);
             step.doSoundEffects.SetIfValue(v => explosion.doSoundEffects = v);
             step.doVisualEffects.SetIfValue(v => explosion.doVisualEffects = v);
-            step.propagationSpeed.SetIfValue(v => explosion.propagationSpeed = v);
             step.excludeRadius.SetIfValue(v => explosion.excludeRadius = v);
 
             if (step.postExplosionGasType.HasValue)
@@ -266,7 +257,7 @@ namespace ProjectManhattan
                 ignoredThings = new List<Thing> { instigator };
             }
 
-            SoundDef sound = step.explosionSound ?? props?.soundExplode;
+            SoundDef sound = step.explosionSound ?? damageDef.soundExplosion;
             explosion.StartExplosion(sound, ignoredThings);
         }
 
@@ -504,3 +495,4 @@ namespace ProjectManhattan
         }
     }
 }
+
