@@ -56,7 +56,7 @@ NOTE : penser a utiliser le excel pour l'équilibrage des prix et coûts
 
 Bordel :
 
-add max temperature aux RTG ?
+reverifier la dependance a VFE
 
 tester le heat des calutron on dirait qu il y a rien
 
@@ -98,3 +98,5 @@ test si un mec avec toxResist = 1 attrape le hediff, que ce soit buildup ou sick
 --->>> oui il apparait 1ms et disparait aussitot avec le wasterat, corriger pour que l'hediff ne soit pas ajouté si le facteur est de 0
 
 Hazamt suit de VE armors --> affecte ToxicEnvironmentResistance mais pas ToxicResistance
+
+patch hazmat et tox mask

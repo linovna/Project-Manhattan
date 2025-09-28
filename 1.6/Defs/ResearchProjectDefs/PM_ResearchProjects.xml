@@ -108,10 +108,10 @@
   </ResearchProjectDef>
 
   <ResearchProjectDef>
-    <defName>PM_RadiationTreatment</defName>
-    <label>radiation treatment</label>
+    <defName>PM_RadiationProtection</defName>
+    <label>radiation protection</label>
     <description>Research into medical treatments for radiation exposure, specifically the production of potassium iodide.</description> <!-- TODO-->
-    <baseCost>1500</baseCost>
+    <baseCost>2000</baseCost>
     <techLevel>Industrial</techLevel>
     <tab>PM_NuclearResearch</tab>
     <prerequisites>

@@ -29,7 +29,7 @@
       </outcomeDoers>
     </ingestible>
     <recipeMaker>
-      <researchPrerequisite>PM_RadiationTreatment</researchPrerequisite>
+      <researchPrerequisite>PM_RadiationProtection</researchPrerequisite>
       <recipeUsers>
         <li>DrugLab</li>
       </recipeUsers>
