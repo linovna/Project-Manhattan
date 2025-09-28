@@ -15,4 +15,12 @@
     </value>
   </Operation>
 
+  <!-- just a personnal taste modification, with a little more realistic mass for an artillery shell, as real-life 105mm shells weigh around 15/20kg (155mm artillery shells weigh around 40/50kg) -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>/Defs/ThingDef[@Name="ShellBase"]/statBases/Mass</xpath>
+    <value>
+      <Mass>7</Mass>
+    </value>
+  </Operation>
+
 </Patch>

@@ -4,11 +4,11 @@
     <HediffDef>
         <defName>PM_FatalRadiationExposure</defName>
         <label>Fatal Radiation Exposure</label>
-        <description>Exposition to a lethal dose of ionizing radiation. 
+        <description>&lt;i&gt;&lt;color=#ff5959&gt;Exposition to a lethal dose of ionizing radiation.&lt;/color&gt;&lt;/i&gt;
             \nThe damage is overwhelming: cells are destroyed faster than they can regenerate, and no treatment can reverse it. 
             \nWithin hours to days, organs will begin to fail one after another. 
             \nThe skin blisters with radiation burns, nausea and vomiting take hold, and finally the victim will collapse into unconsciousness before death.</description>
-        <minSeverity>0</minSeverity> <!-- todo label fonctionne pas -->
+        <minSeverity>0</minSeverity>
         <maxSeverity>1</maxSeverity>
         <lethalSeverity>1</lethalSeverity>
         <defaultLabelColor>(1, 0.35, 0.35)</defaultLabelColor>
@@ -89,22 +89,21 @@
     </HediffDef>
 
     <HediffDef>
-        <defName>PM_RadiationExposure</defName> <!-- defName hardcoded in radioactive leak incident -->
+        <defName>PM_RadiationExposure</defName> <!-- warning: defName hardcoded in radioactive leak incident -->
         <label>radiation sickness</label>
-        <description>Internal contamination by radioactive particles led to ionizing radiation penetrating living tissue and damaging cellular DNA, disrupting normal cell function.
-            \nEarly stages may be barely noticeable, but if left untreated, the accumulated particles can cause severe complications.  
+        <description>&lt;i&gt;&lt;color=#b3ffb4&gt;Contamination will naturally worsen as radiactive particles accumulate if not treated with potassium iodide tablets. High toxic resistance will improve resistance to radiation.&lt;/color&gt;&lt;/i&gt;
+            \nInternal contamination by radioactive particles led to ionizing radiation penetrating deep into living tissues and damaging cellular DNA, disrupting normal cell function.
             \nOver time, radiation sickness may trigger malignant tumors, progressive organ failure, or cognitive decline.  
-            \nSerious contamination can hinder ability to perform daily tasks and cause chronic pain, while extreme cases may even result in complete loss of consciousness.
-            \nWhile not lethal in itself, worst cases will lead to deadly complications. High toxic resistance and potassium iodide tablets will improve resistance to radiation.</description>
+            \nWhile not lethal in itself, serious contamination can hinder ability to perform daily tasks and cause chronic pain, while extreme cases may even result in complete loss of consciousness.</description>
         <minSeverity>0</minSeverity>
-        <maxSeverity>1</maxSeverity> <!--  TODO : plus besoin de 10 max \\ 10 max because the DamageWorker_Extinguish (used in PM_RadiationBurst) doesn't accept values under 1 for severity. -->
+        <maxSeverity>1</maxSeverity>
         <hediffClass>HediffWithComps</hediffClass>
         <defaultLabelColor>(0.7, 1.0, 0.7)</defaultLabelColor>
         <makesSickThought>true</makesSickThought>
         <comps>
             <li Class="HediffCompProperties_Immunizable">
                 <compClass>ProjectManhattan.HediffComp_ImmunizableRadiation</compClass> <!-- Severity change will be influenced by toxic resistance -->
-                <severityPerDayNotImmune>0.25</severityPerDayNotImmune>                 <!-- 40 days to go from 0 to 10 severity if untreated -->
+                <severityPerDayNotImmune>0.025</severityPerDayNotImmune>                <!-- 40 days to go from 0 to 10 severity if untreated -->
             </li>
         </comps>
         <stages>
@@ -125,7 +124,7 @@
             <li>
                 <becomeVisible>true</becomeVisible>
                 <label>minor</label>
-                <minSeverity>0.2</minSeverity>
+                <minSeverity>0.1</minSeverity>
                 <hediffGivers>
                     <li Class="HediffGiver_Random">
                         <hediff>Carcinoma</hediff>
@@ -138,7 +137,7 @@
             <li>
                 <becomeVisible>true</becomeVisible>
                 <label>moderate</label>
-                <minSeverity>0.4</minSeverity>
+                <minSeverity>0.35</minSeverity>
                 <capMods>
                 <li>
                     <capacity>Consciousness</capacity>
@@ -168,7 +167,7 @@
             <li>
                 <becomeVisible>true</becomeVisible>
                 <label>serious</label>
-                <minSeverity>0.6</minSeverity>
+                <minSeverity>0.55</minSeverity>
                 <painOffset>0.1</painOffset>
                 <vomitMtbDays>1</vomitMtbDays>
                 <capMods>
@@ -266,13 +265,12 @@
     <HediffDef>
         <defName>PM_RadiationBuildup</defName>
         <label>radiation buildup</label>
-        <description>Exposure to ionizing radiation from radioactive fallout has damaged cellular DNA and disrupted normal cell function.
+        <description>&lt;i&gt;&lt;color=#b3ffb4&gt;The effects slowly fade once exposure ends, potassium iodide tablets and high toxic resistance provide additional protection against radiation.&lt;/color&gt;&lt;/i&gt;
+            \nExposure to ionizing radiation from radioactive fallout or contaminated materials has damaged cellular DNA and disrupted normal cell function.
             \nEarly stages may be barely noticeable, but if exposition is prolonged, the accumulated damage can cause severe complications.
-            \nRadiation buildup may trigger malignant tumors, progressive organ failure, and cognitive decline while serious contamination can result in complete loss of consciousness shortly followed by death.
-            \nThe effects gradually fade once exposure ends, and potassium iodide tablets or high toxic resistance provide additional protection against radiation.</description>
+            \nWhile not lethal in itself, radiation buildup may trigger malignant tumors, progressive organ failure, and cognitive decline; serious contamination can even result in complete loss of consciousness and overwhelming tumor growth.</description>
         <minSeverity>0</minSeverity>
-        <maxSeverity>1</maxSeverity> <!-- There is a hard coded severityOffset by radiationFallout game condition. -->
-        <lethalSeverity>1</lethalSeverity> <!-- todo , maybe shouldn't kill -->
+        <maxSeverity>1</maxSeverity> <!-- warning: there is a hard coded severityOffset by radiationFallout game condition. -->
         <hediffClass>HediffWithComps</hediffClass>
         <defaultLabelColor>(0.7, 1.0, 0.7)</defaultLabelColor>
         <makesSickThought>true</makesSickThought>
@@ -280,9 +278,9 @@
         <comps>
             <li Class="HediffCompProperties_Immunizable">
                 <compClass>ProjectManhattan.HediffComp_ImmunizableRadiationFallout</compClass> <!-- Severity change will be influenced by toxic resistance, and will be stopped if the pawn is under a roof -->
-                <severityPerDayNotImmune>-0.06</severityPerDayNotImmune>
+                <severityPerDayNotImmune>-0.05</severityPerDayNotImmune>
             </li>
-            <li Class="HediffCompProperties_SurgeryInspectable"> <!-- todo regarder ca in game et si c'est bien l'incorporer pour rad sickness, aussi faire en sorte que sickness affiche le % d'avancement  -->
+            <li Class="HediffCompProperties_SurgeryInspectable">
                 <surgicalDetectionDesc>{PAWN_nameDef} is showing early signs of radiation buildup. Keep {PAWN_objective} away from nuclear fallout.</surgicalDetectionDesc>
             </li>
         </comps>
@@ -306,7 +304,7 @@
 
             <li>
                 <label>minor</label>
-                <minSeverity>0.2</minSeverity>
+                <minSeverity>0.1</minSeverity>
                 <vomitMtbDays>5</vomitMtbDays>
                 <capMods>
                 <li>
@@ -325,7 +323,7 @@
 
             <li>
                 <label>moderate</label>
-                <minSeverity>0.4</minSeverity>
+                <minSeverity>0.35</minSeverity>
                 <painOffset>0.1</painOffset>
                 <vomitMtbDays>2</vomitMtbDays>
                 <capMods>
@@ -356,7 +354,7 @@
 
             <li>
                 <label>serious</label>
-                <minSeverity>0.6</minSeverity>
+                <minSeverity>0.55</minSeverity>
                 <painOffset>0.3</painOffset>
                 <vomitMtbDays>0.4</vomitMtbDays>
                 <capMods>

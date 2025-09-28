@@ -12,7 +12,7 @@
         <statBases>
             <MaxHitPoints>50</MaxHitPoints>
             <MarketValue>20</MarketValue>
-            <Mass>1.0</Mass>
+            <Mass>1.2</Mass>
             <Flammability>1.0</Flammability>
             <DeteriorationRate>1.5</DeteriorationRate>
         </statBases>
@@ -51,15 +51,19 @@
     <!-- ======== Tactical Nuclear Warhead ======== -->
     <ThingDef ParentName="ShellBase">
         <defName>PM_Shell_TacticalNuke</defName>
-        <label>tactical nuclear warhead</label> <!-- todo : vaporize bodies and equipement, vaporize anyone caught in the blast and irradiates anyone in a large radius, no matter if they are hiding behind thick walls or not (neutron radiation passes through thick armor and walls) -->
-        <description>A rudimentary nuclear warhead designed with what's. While not as powerful as its high-yield counterparts, it is still capable of causing massive destruction. 
-            \nAs with most low-yield nuclear weapons, its lethal radius from neutron radiation extends beyond that of the blast.</description>
+        <label>tactical nuclear warhead</label>
+        <description>&lt;i&gt;&lt;color=#ff5959&gt;Evacuation of all personnel within 70 tiles of the impact is recommanded for safe operation.&lt;/color&gt;&lt;/i&gt;
+            \nA rudimentary tactical nuclear warhead, while not as powerful as its high-yield counterparts, it is still capable of causing massive destruction.
+            \nAny structure or equipement caught in the blast will be utterly destroyed, and living beings will be incinerated by the intense heat and overpressure. This same heat will also ignite any flammable materials in the area, causing widespread fires.
+            \nAs with most low-yield nuclear weapons, its lethal radius from neutron radiation extends beyond that of the blast, and no amount of cover can protect against it, so precautions should be taken to evacuate all personnel from the area before detonation.
+            \nIn the aftermath, the area will be contaminated with a radioactive fallout, exposing anyone without proper protection or shelter to ionizing radiation for multiple days. A hazardous crater will be left at ground zero as a grim reminder of the destructive power of nuclear weapons.</description>
         <graphicData>
             <texPath>ProjectManhattan/Things/TacticalNuke</texPath>
             <graphicClass>Graphic_StackCount</graphicClass>
         </graphicData>
         <tradeability>Sellable</tradeability>
         <statBases>
+            <Mass>14</Mass>
             <MarketValue>4000</MarketValue>
         </statBases>
         <thingSetMakerTags>
@@ -185,7 +189,7 @@
                         <chanceToStartFire>0.2</chanceToStartFire>
                     </li>
                 </compositeExplosions>
-                <hediffApplications> <!-- todo incorporer la tox resist (nouvelle option bool) -->
+                <hediffApplications>
                     <li> <!-- Fatal Radiation-->
                         <countdown>0</countdown>
                         <radius>45</radius>
@@ -223,9 +227,9 @@
         <projectile>
             <!-- Damage -->
             <damageDef>Bomb</damageDef>
-            <damageAmountBase>2</damageAmountBase> <!-- todo test heritabilité -->
+            <!--<damageAmountBase>2</damageAmountBase>
             <stoppingPower>1.5</stoppingPower>
-            <!--<armorPenetrationBase>1.3</armorPenetrationBase>-->
+            <armorPenetrationBase>1.3</armorPenetrationBase>-->
             <explosionRadius>35</explosionRadius>
             <explosionDelay>0</explosionDelay>
             <!-- Misc -->

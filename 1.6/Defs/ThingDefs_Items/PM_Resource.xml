@@ -172,11 +172,11 @@
             <hediff>PM_RadiationExposure</hediff>
             <checkInterval>1</checkInterval>
             <severityStart>0.01</severityStart>
-            <severityIncrement>0.01</severityIncrement>
+            <severityIncrement>0.02</severityIncrement>
             <severityFalloff>true</severityFalloff>
-            <minFullSeverityRadius>5</minFullSeverityRadius>
+            <minFullSeverityRadius>3</minFullSeverityRadius>
             <useToxicResistance>true</useToxicResistance>
-            <range>5</range>
+            <range>8</range> <!-- todo test range-->
         </li>
 		</comps>
 		<placeWorkers>

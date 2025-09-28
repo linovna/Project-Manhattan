@@ -4,9 +4,9 @@
   <ThingDef ParentName="MakeableDrugPillBase">
     <defName>PM_PotassiumIodide</defName>
     <label>potassium iodide</label>
-    <description>Potassium iodide tablets, issued for emergency use during nuclear incidents. By saturating the thyroid with stable iodine, they help block the absorption of radioactive iodine, reducing the risk of long-term radiation damage.
-      \nThe treatment will slowly reduce the severity of radiation-related health issues, but it is not an instant cure and does not reverse damage already done. Pawns will need to take a daily dose during a few days or even weeks in order to fully recover.
-      \nUseful against radiation sickness and radiation buildup.</description>
+    <description>&lt;i&gt;&lt;color=#b3ffb4&gt;Useful against radiation sickness and radiation buildup.&lt;/color&gt;&lt;/i&gt;
+      \nPotassium iodide tablets, issued for emergency use during nuclear incidents. By saturating the thyroid with stable iodine, they help block the absorption of radioactive iodine, reducing the risk of long-term radiation damage.
+      \nThe treatment will slowly reduce the severity of radiation-related health issues, but it is not an instant cure and does not reverse damage already done. Pawns will need to take a daily dose during a few days or even weeks in order to fully recover.</description>
     <graphicData>
       <texPath>ProjectManhattan/Things/PotassiumIodide</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
@@ -51,18 +51,15 @@
   <HediffDef>
     <defName>PM_PotassiumIodide</defName>
     <label>Potassium iodide</label>
-    <description>Potassium iodide tablets, issued for emergency use during nuclear incidents. By saturating the thyroid with stable iodine, they help block the absorption of radioactive iodine, reducing the risk of long-term radiation damage.
-      \nThe treatment will slowly reduce the severity of radiation-related health issues, but it is not an instant cure and does not reverse damage already done. Pawns will need to take a daily dose during a few days or even weeks in order to fully recover.
-      \nUseful against radiation sickness and radiation buildup.</description> <!-- todo check desc, et retour a la ligne pr derniere phrase -->
+    <description>&lt;i&gt;&lt;color=#b3ffb4&gt;Useful against radiation sickness and radiation buildup.&lt;/color&gt;&lt;/i&gt;
+      \nPotassium iodide tablets, issued for emergency use during nuclear incidents. By saturating the thyroid with stable iodine, they help block the absorption of radioactive iodine, reducing the risk of long-term radiation damage.
+      \nThe treatment will slowly reduce the severity of radiation-related health issues, but it is not an instant cure and does not reverse damage already done. Pawns will need to take a daily dose during a few days or even weeks in order to fully recover.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(1,0,0.5)</defaultLabelColor>
     <scenarioCanAdd>true</scenarioCanAdd>
     <maxSeverity>1.0</maxSeverity>
     <isBad>false</isBad>
     <comps>
-      <!--<li Class="HediffCompProperties_SeverityPerDay">
-        <severityPerDay>-0.25</severityPerDay>
-      </li> -->
       <li Class="HediffCompProperties_Disappears">
         <disappearsAfterTicks>60000</disappearsAfterTicks> <!-- 1 day -->
         <showRemainingTime>true</showRemainingTime>
@@ -76,25 +73,11 @@
           </li>
           <li>
             <hediffDef>PM_RadiationBuildup</hediffDef>
-            <severityPerDay>-0.03</severityPerDay>
+            <severityPerDay>-0.04</severityPerDay>
           </li>
         </affectedHediffs>
       </li>
     </comps>
  </HediffDef>
-
- <!-- <WorkGiverDef> todo administer potassium iodide
-    <defName>FeedHemogen</defName>
-    <label>administer hemogen</label>
-    <giverClass>Workgiver_AdministerHemogen</giverClass>
-    <workType>Doctor</workType>
-    <verb>administer hemogen to</verb>
-    <gerund>administering hemogen to</gerund>
-    <priorityInType>65</priorityInType>
-    <requiredCapacities>
-      <li>Manipulation</li>
-    </requiredCapacities>
-    <prioritizeSustains>true</prioritizeSustains>
-  </WorkGiverDef> -->
 
 </Defs>

@@ -18,7 +18,7 @@
     <ThingDef ParentName="PM_CraterHuge">
         <defName>PM_RadioactiveCraterHuge</defName>
         <label>radioactive crater</label>
-        <description>A nuclear blast has left a deep crater, the soil faintly irradiated. Pawns who come within a few dozen meters may suffer from radiation sickness.</description>
+        <description>A nuclear blast has left a deep crater, the soil faintly irradiated. Pawns who come within a few dozen meters expose themselves to ionizing radiation.</description>
         <building>
             <uninstallWork>21000</uninstallWork> <!-- a bit more than 8h at x1 speed -->
         </building>
@@ -26,11 +26,11 @@
         <comps>
             <li Class="ProjectManhattan.CompProperties_CompCauseHediffSeverity_AoE">
                 <hediff>PM_RadiationBuildup</hediff>
-                <checkInterval>5</checkInterval>  <!-- 5 rare ticks = 1/2 hour, high check interval meaning you could pass by uninjured, or be instantly affected if unlucky -->
-                <severityStart>0.01</severityStart>
-                <severityIncrement>0.01</severityIncrement>
+                <checkInterval>4</checkInterval>  <!-- 5 rare ticks = 1/2 hour, high check interval meaning you could pass by uninjured, or be instantly affected if unlucky -->
+                <severityStart>0.02</severityStart>
+                <severityIncrement>0.02</severityIncrement>
                 <severityFalloff>true</severityFalloff>
-                <minFullSeverityRadius>5</minFullSeverityRadius>
+                <minFullSeverityRadius>12</minFullSeverityRadius>
                 <useToxicResistance>true</useToxicResistance>
                 <range>29</range>
             </li>
