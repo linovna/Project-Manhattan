@@ -4,7 +4,7 @@
   <ThingDef ParentName="MakeableDrugPillBase">
     <defName>PM_PotassiumIodide</defName>
     <label>potassium iodide</label>
-    <description>&lt;i&gt;&lt;color=#b3ffb4&gt;Useful against radiation sickness and radiation buildup.&lt;/color&gt;&lt;/i&gt;
+    <description>&lt;i&gt;&lt;color=#ff007f&gt;Useful against radiation sickness and radiation buildup.&lt;/color&gt;&lt;/i&gt;
       \nPotassium iodide tablets, issued for emergency use during nuclear incidents. By saturating the thyroid with stable iodine, they help block the absorption of radioactive iodine, reducing the risk of long-term radiation damage.
       \nThe treatment will slowly reduce the severity of radiation-related health issues, but it is not an instant cure and does not reverse damage already done. Pawns will need to take a daily dose during a few days or even weeks in order to fully recover.</description>
     <graphicData>
@@ -51,7 +51,7 @@
   <HediffDef>
     <defName>PM_PotassiumIodide</defName>
     <label>Potassium iodide</label>
-    <description>&lt;i&gt;&lt;color=#b3ffb4&gt;Useful against radiation sickness and radiation buildup.&lt;/color&gt;&lt;/i&gt;
+    <description>&lt;i&gt;&lt;color=#ff007f&gt;Useful against radiation sickness and radiation buildup.&lt;/color&gt;&lt;/i&gt;
       \nPotassium iodide tablets, issued for emergency use during nuclear incidents. By saturating the thyroid with stable iodine, they help block the absorption of radioactive iodine, reducing the risk of long-term radiation damage.
       \nThe treatment will slowly reduce the severity of radiation-related health issues, but it is not an instant cure and does not reverse damage already done. Pawns will need to take a daily dose during a few days or even weeks in order to fully recover.</description>
     <hediffClass>HediffWithComps</hediffClass>

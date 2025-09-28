@@ -1,106 +1,5 @@
 -------------------------------------------------------------------------------------
 
-Faire un pipesystem pour ajouter une mecanique de vapeur et de refroidissement : 
-
-    <!-- ======== Cooler ======== -->
-	<ThingDef ParentName="BuildingBase">
-		<defName>PM_Cooler</defName>
-		<label>cooling tower</label>
-		<description>A cooling tower designed to dissipate excess heat from nuclear reactors.</description>
-		<thingClass>Building</thingClass>
-		<graphicData>
-            <texPath>ProjectManhattan/Building/CoolingTower/CoolingTower</texPath>
-            <graphicClass>Graphic_Single</graphicClass>
-            <shaderType>CutoutComplex</shaderType>
-            <drawSize>(5,7.5)</drawSize>
-            <shadowData>
-                <volume>(0.9, 0.9, 0.9)</volume>
-                <offset>(0,0,0)</offset>       
-            </shadowData>
-            <color>(0.658,0.615,0.525, 1)</color>
-        </graphicData> 
-		<altitudeLayer>BuildingOnTop</altitudeLayer>
-		<passability>Impassable</passability>
-		<pathCost>450</pathCost>
-		<blockWind>true</blockWind>
-		<scatterableOnMapGen>false</scatterableOnMapGen>
-		<fillPercent>1.0</fillPercent>
-		<blockLight>false</blockLight>
-		<canOverlapZones>false</canOverlapZones>
-        <drawOffscreen>false</drawOffscreen>
-		<statBases>
-			<MarketValue>1200</MarketValue>
-			<MaxHitPoints>1000</MaxHitPoints>
-			<Flammability>0</Flammability>
-			<WorkToBuild>30000</WorkToBuild>
-		</statBases>
-		<tickerType>Normal</tickerType>
-		<size>(5, 5)</size>
-		<costList>
-			<Steel>280</Steel>
-			<ComponentIndustrial>6</ComponentIndustrial>
-		</costList>
-		<comps>
-			<li Class="CompProperties_Breakdownable"/>
-			<li Class="PipeSystem.CompProperties_ResourceProcessor">
-                <pipeNet>PM_SteamNet</pipeNet>
-                <showBufferInfo>false</showBufferInfo>
-                <results>
-                <li>
-                    <countNeeded>5</countNeeded>
-                    <eachTicks>300</eachTicks>
-
-                    <net>VCHE_DeepchemNet</net>
-                    <netCount>0</netCount>
-                </li>
-                </results>
-            </li>
-            <li Class="PipeSystem.CompProperties_ResourceStorage">
-                <pipeNet>PM_SteamNet</pipeNet>
-                <storageCapacity>500</storageCapacity>
-                <barSize>(1.3, 0.25)</barSize>
-                <margin>0.1</margin>
-                <centerOffset>(0, 0, 0.45)</centerOffset>
-            </li>
-		</comps>
-		<rotatable>false</rotatable>
-		<terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
-		<designationCategory>Power</designationCategory>
-		<leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
-
-		<building>
-			<ai_chillDestination>false</ai_chillDestination>
-            <allowAutoroof>false</allowAutoroof>
-		</building>
-		<constructEffect>ConstructMetal</constructEffect>
-    	<researchPrerequisites>
-			<li>PM_NuclearEnergy</li>
-		</researchPrerequisites>
-		<constructionSkillPrerequisite>5</constructionSkillPrerequisite>
-	</ThingDef>
-
-    <!-- ======== Comps a ajouter au réacteur nucléaire ======== -->
-    <comps>
-        <li Class="CompProperties_Breakdownable"/>
-        <li Class="PipeSystem.CompProperties_ResourceProcessor">
-            <pipeNet>VCHE_DeepchemNet</pipeNet>
-            <showBufferInfo>false</showBufferInfo>
-            <results>
-            <li>
-                <countNeeded>0</countNeeded>
-                <eachTicks>300</eachTicks>
-
-                <net>VCHE_DeepchemNet</net>
-                <netCount>5</netCount>
-            </li>
-            </results>
-            <soundAmbient>VCHE_RefineryAmbient</soundAmbient>
-            <notWorkingKey>VCHE_CantRefine</notWorkingKey>
-        </li>
-    </comps>
-
--------------------------------------------------------------------------------------
-
 Pour la cooling tower :
 
 Calquer sur Rimatomics pour ajouter un effet de fumée.
@@ -129,20 +28,6 @@ Cdcher ce "damaged reactor" de la Architect tab grâce à "VEF.Buildings.HiddenD
 Ajouter une condition meteo "radioactive fallout" en cas d'incident nucleaire.
 Regarder comment fonctionne le "radioactive fog" de VE Power et la "Tox Rain" de Core.
 La "Tox Rain" est intéressante car elle envoie un message d'alerte et le "radioactive for" est intéressant pour ces conditions de déclanchement.
-
--------------------------------------------------------------------------------------
-
-Radioactivité :
-
-S'inspirer de la méthode "AffectCell" du comps "CompPowerPlantNuclear" de VE Power pour que la ToxicResistance du jeu de base protège aussi de la radioactivité que j'ajoute.
-
-Faire en sorte que l'enriched uranium, le yellowcake et le damaged reactor produisent tous des radiations dans un rayon autour d'eux.
-Ajouter un coffre blindé utilisé pour stocker de manière sécurisée les matières radioactives.
-Potentiellement réutiliser la texture de la piscine de stockage de Rimatomics pour un deuxième stockage de plus grande capacité.
-
-Ajouter des pillules de Potassium iodide et une Combinaison hazmat. (cf. Rimatomics)
-
-Rendre dangereux (ou plutot très radioactif) la combustion de matières radioactives.
 
 -------------------------------------------------------------------------------------
 
@@ -179,59 +64,25 @@ tablets textures
 tabs recipe
 tabs tech
 
-changer desc nuke pour preciser la radiation dans un VERY LARGE radius if not under cover
-
-update desc du rtg prq il est radioactif (uncomplete containment)
-
-check parmi toutes les table ou se fait la nuke
-
 ajouter painkillers
-
-fallout et rtg radioactifs
-check text color
-
 
 tester le mod sans biotech (j ai enlevé une condition pr biotech dans HediffComp_ImmunizableRadiationFallout)
 
-test si un mec avec toxResist = 1 attrape le hediff, que ce soit buildup ou sickness
-
-afficher le time to end sur iodine (avec le comp)
-
 incident de manipulation de l uranium si il y en a dans la colonie
-  terminer la creation de l incient contamination radioactive que j'avais commencé avec la class PM_RadioactiveIncidentUtility
-
-PM_Mote_NukeCloud hard coded a recuperer 
+verifier que l'incident contamination rad fonctionne bien
 
 ajouter plus de tales pour les évenements et notifications comme : contracted radiation sickness, radiation buildup, nuke created a radioactive cloud -> fallout ...
 Actuellement je crois que les tales ne fonctionnent pas
 
-mettre VS en anglais
-
-ajouter des mecaniques de stockage des ressources de protection des radiations de manière a pouvoir manipuler les substances dangereuses
-
-Hazamt suit de VE armors --> affecte ToxicEnvironmentResistance mais pas ToxicResistance
-
 custom effect desc pour le cancer sur les hediff de rad? hardcoded dans le hediff fatal
-
-remove partie rouge de la desc du rtg si il est plus dangereux
 
 ajouter la suggestion steam pour le mod des genes
 et retirer awful social des dwarfs dans xenogenesis 2
 tester et commenter le mod Research Tree (Continued) Forked
 
-custom nuke class : plusieurs explosions, radiation qui passe a travers tous les murs ect..
-
-refactor settings name to match base game projectiles settings
-
-changer description de nuke pour dire que les radiations sont penetrantes
-
-reduire la radiation avec distance
-
 parametres comme spawn filth a ne pas heriter de l explosion principale
 
 tester la decroissance de hediff aoe selon la range, et test aussi pour pawn porté
-
-mettre un countdown sur ajout de hediff pour pas  knock les pawns avant la shockwave
 
 tester si CE Tweaks est obselete et si CE support vehicules
 
@@ -242,3 +93,8 @@ show pourcentage sur rad sickness
 harmoniser la qualité de toutes les textures
 
 modifier texture de neutron source pour en changer la couleur pour plus de coherence graphique du mod
+
+test si un mec avec toxResist = 1 attrape le hediff, que ce soit buildup ou sickness
+--->>> oui il apparait 1ms et disparait aussitot avec le wasterat, corriger pour que l'hediff ne soit pas ajouté si le facteur est de 0
+
+Hazamt suit de VE armors --> affecte ToxicEnvironmentResistance mais pas ToxicResistance

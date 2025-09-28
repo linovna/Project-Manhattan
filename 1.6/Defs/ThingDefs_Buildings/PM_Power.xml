@@ -6,9 +6,7 @@
 		<defName>PM_RTG</defName>
 		<label>R.T.G.</label>
 		<description>A radioisotope thermoelectric generator (RTG) that converts the residual heat of decaying isotopes into electricity.
-            \nA steady and long-lasting power source that requires no refueling and only basic nuclear knowledge to build.
-			\n&lt;i&gt;&lt;color=#ad2c30&gt;WARNING: This rudimentary RTG has poor radiation shielding. Prolonged exposure can lead to health issues for nearby pawns.
-			\nIt is advised to build proper containment around the generator, and to provide iodine tablets to anyone who has been exposed.&lt;/color&gt;&lt;/i&gt;</description>
+            \nA steady and long-lasting power source that requires no refueling and only basic nuclear knowledge to build.</description>
 		<graphicData>
 			<texPath>ProjectManhattan/Building/RTG</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
@@ -78,7 +76,7 @@
 	<ThingDef ParentName="BuildingBase">
 		<defName>PM_Reactor</defName>
 		<label>nuclear reactor</label>
-		<description>A compact-designed full automatic nuclear reactor for the far-colony base, very reliable in safety and stability.</description>
+		<description>A compact-designed full automatic nuclear reactor for the far-colony base, very reliable in safety and stability.</description> <!-- todo improve-->
 		<thingClass>Building</thingClass>
 		<graphicData>
 			<texPath>ProjectManhattan/Building/NuclearReactor</texPath>
