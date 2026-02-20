@@ -14,7 +14,7 @@
         <lethalSeverity>1</lethalSeverity>
         <defaultLabelColor>(1, 0.35, 0.35)</defaultLabelColor>
         <makesSickThought>true</makesSickThought>
-        <hediffClass>ProjectManhattan.Hediff_RadiationBurn</hediffClass>
+        <hediffClass>ProjectManhattan.Hediff_RadiationBurn</hediffClass> <!-- Having this hediff will cause random burns to appear at regular intervals -->
         <comps>
             <li Class="HediffCompProperties_Immunizable">
                 <immunityPerDayNotSick>0</immunityPerDayNotSick>
@@ -92,7 +92,7 @@
     <HediffDef>
         <defName>PM_RadiationExposure</defName> <!-- warning: defName hardcoded in radioactive leak incident -->
         <label>radiation sickness</label>
-        <description>&lt;i&gt;&lt;color=#b3ffb4&gt;Contamination will naturally worsen as radiactive particles accumulate if not treated with potassium iodide tablets. High toxic resistance will improve resistance to radiation.&lt;/color&gt;&lt;/i&gt;
+        <description>&lt;i&gt;&lt;color=#b3ffb4&gt;Contamination will naturally worsen as radiactive particles accumulate if not treated with potassium iodide tablets. High toxic resistance will improve resistance to radiation sickness.&lt;/color&gt;&lt;/i&gt;
             \nInternal contamination by radioactive particles led to ionizing radiation penetrating deep into living tissues and damaging cellular DNA, disrupting normal cell function.
             \nOver time, radiation sickness may trigger malignant tumors, progressive organ failure, or cognitive decline.  
             \nWhile not lethal in itself, serious contamination can hinder ability to perform daily tasks and cause chronic pain, while extreme cases may even result in complete loss of consciousness.</description>
@@ -103,7 +103,7 @@
         <makesSickThought>true</makesSickThought>
         <comps>
             <li Class="HediffCompProperties_Immunizable">
-                <compClass>ProjectManhattan.HediffComp_ImmunizableRadiation</compClass> <!-- Severity change will be influenced by toxic resistance -->
+                <compClass>ProjectManhattan.HediffComp_ImmunizableRadiation</compClass> <!-- Severity change will be influenced by toxic resistance, not toxic environnement resistance -->
                 <severityPerDayNotImmune>0.025</severityPerDayNotImmune>                <!-- 40 days to go from 0 to 10 severity if untreated -->
             </li>
         </comps>

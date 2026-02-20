@@ -38,6 +38,8 @@ Compatibilité avec Combat Extended.
 
 Divers :
 
+hazmat ou HAZMAT
+
 nuclear container ?
 
 texture plus simpliste, avec moins de details pour la neutron source ?
@@ -55,6 +57,10 @@ NOTE : penser a utiliser le excel pour l'équilibrage des prix et coûts
 -------------------------------------------------------------------------------------
 
 Bordel :
+
+mod icon et preview
+
+nuke container texture for neutron source ?
 
 reverifier la dependance a VFE
 
@@ -92,8 +98,6 @@ tester si CE Tweaks est obselete et si CE support vehicules
 
 mettre toutes les textures en 128x128 minimum
 
-show pourcentage sur rad sickness
-
 harmoniser la qualité de toutes les textures
 
 modifier texture de neutron source pour en changer la couleur pour plus de coherence graphique du mod
@@ -105,6 +109,10 @@ Hazamt suit de VE armors --> affecte ToxicEnvironmentResistance mais pas ToxicRe
 
 patch hazmat et tox mask
 
+hazmat suit uniquement si le mod VEA n'est pas la
+changer ses couts si le mod rimfeller est la
+
+actuellement il suffit de mettre une combi hazmat sur un malade pour arreter la radiation sickness -> la combi devrait donner de la ToxicEnvironmentResistance mais pas de ToxicResistance
 
 ------------------
 

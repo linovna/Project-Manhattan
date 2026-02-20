@@ -142,10 +142,11 @@
   </ThingDef>
 
   <!-- ======== Neutron Source ======== -->
-  <ThingDef ParentName="ResourceBase"> <!-- TODO -->
+  <ThingDef ParentName="ResourceBase">
     <defName>PM_NeutronSource</defName>
     <label>neutron source</label>
-    <description>A hazardous and unshielded neutron-emitting source, used in various scientific and industrial applications across the galaxy, although it is more commonly used as a torture device in Rimworlds.It is highly radioactive and requires specialized equipment and precautions to handle safely.</description>
+    <description>&lt;i&gt;&lt;color=#ff5959&gt;Must be stored in a secured, isolated chamber. Any pawn within 6 tiles will suffer radiation exposure; within 3 tiles, exposure reaches critical levels.&lt;/color&gt;&lt;/i&gt;
+      \nA hazardous and unshielded neutron-emitting source, used in various scientific and industrial applications across the galaxy, although it is more commonly used as a torture device in Rimworlds. It is highly radioactive and requires specialized equipment and precautions to handle safely.</description>
     <graphicData>
       <texPath>ProjectManhattan/Things/NeutronSource</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -170,9 +171,9 @@
     <comps>
         <li Class="ProjectManhattan.CompProperties_CompCauseHediffSeverity_AoE">
             <hediff>PM_RadiationExposure</hediff>
-            <checkInterval>1</checkInterval>
+            <checkInterval>2</checkInterval> <!-- Add 2.5% severity every 2 rare ticks = 500 ticks -->
             <severityStart>0.01</severityStart>
-            <severityIncrement>0.02</severityIncrement>
+            <severityIncrement>0.025</severityIncrement>
             <severityFalloff>true</severityFalloff>
             <minFullSeverityRadius>3</minFullSeverityRadius>
             <useToxicResistance>true</useToxicResistance>

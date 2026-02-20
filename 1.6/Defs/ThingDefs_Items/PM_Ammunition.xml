@@ -209,7 +209,7 @@
                         <hediffDef>PM_FatalRadiationExposure</hediffDef>
                         <severityFalloff>true</severityFalloff>
                         <maxSeverity>1.0</maxSeverity>
-                        <minSeverity>0.2</minSeverity>
+                        <minSeverity>0.1</minSeverity>
                         <minFullSeverityRadius>15</minFullSeverityRadius>
                         <useToxicResistance>true</useToxicResistance>
                         <affectsMechanoids>true</affectsMechanoids>
@@ -220,7 +220,7 @@
                         <hediffDef>PM_RadiationExposure</hediffDef>
                         <severityFalloff>true</severityFalloff>
                         <maxSeverity>0.8</maxSeverity>
-                        <minSeverity>0.2</minSeverity>
+                        <minSeverity>0.1</minSeverity>
                         <minFullSeverityRadius>45</minFullSeverityRadius>
                         <useToxicResistance>true</useToxicResistance>
                         <affectsMechanoids>false</affectsMechanoids>

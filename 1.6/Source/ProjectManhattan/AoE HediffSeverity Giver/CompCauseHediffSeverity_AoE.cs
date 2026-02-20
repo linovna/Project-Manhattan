@@ -15,7 +15,7 @@ namespace ProjectManhattan
 
         private CompPowerTrader powerTrader;
 
-        private readonly List<(Pawn pawn, float distance)> pawnsInRangeBuffer = new List<(Pawn pawn, float distance)>();
+        private readonly List<(Pawn pawn, float distance, float resistanceFactor)> pawnsInRangeBuffer = new List<(Pawn pawn, float distance, float resistanceFactor)>();
         private Map cachedParentMap;
         private Room cachedParentRoom;
         private bool cachedParentRoomOutdoors;
@@ -157,8 +157,8 @@ namespace ProjectManhattan
 
                 for (int i = 0; i < pawnsInRangeBuffer.Count; i++)
                 {
-                    var (pawn, distance) = pawnsInRangeBuffer[i];
-                    GiveOrUpdateHediff(pawn, distance);
+                    var (pawn, distance, resistanceFactor) = pawnsInRangeBuffer[i];
+                    GiveOrUpdateHediff(pawn, distance, resistanceFactor);
                 }
             }
             catch (System.Exception ex)
@@ -181,18 +181,18 @@ namespace ProjectManhattan
             bool distanceComputed = false;
             float distance = -1f;
 
-            if (IsPawnAffected(pawn))
+            if (IsPawnAffected(pawn, out float resistanceFactor))
             {
                 distance = GetPositionRange(pawn.PositionHeld);
                 distanceComputed = true;
                 if (distance != -1f)
                 {
-                    pawnsInRangeBuffer.Add((pawn, distance));
+                    pawnsInRangeBuffer.Add((pawn, distance, resistanceFactor));
                 }
             }
 
             Pawn carriedPawn = pawn.carryTracker?.CarriedThing as Pawn;
-            if (carriedPawn != null && carriedPawn.health != null && IsPawnAffected(carriedPawn))
+            if (carriedPawn != null && carriedPawn.health != null && IsPawnAffected(carriedPawn, out float carriedResistanceFactor))
             {
                 if (!distanceComputed)
                 {
@@ -202,12 +202,13 @@ namespace ProjectManhattan
 
                 if (distance != -1f)
                 {
-                    pawnsInRangeBuffer.Add((carriedPawn, distance));
+                    pawnsInRangeBuffer.Add((carriedPawn, distance, carriedResistanceFactor));
                 }
             }
         }
-        private bool IsPawnAffected(Pawn target)
+        private bool IsPawnAffected(Pawn target, out float resistanceFactor)
         {
+            resistanceFactor = 1f;
             try
             {
                 if (target == null || target.Dead || target.health == null)
@@ -231,6 +232,17 @@ namespace ProjectManhattan
                 {
                     if (cachedParentRoom == null || cachedParentRoomOutdoors)
                         return false;
+                }
+
+                if (Props.useToxicResistance)
+                {
+                    float toxicResistance = target.GetStatValue(StatDefOf.ToxicResistance);
+                    float environmentResistance = target.GetStatValue(StatDefOf.ToxicEnvironmentResistance);
+
+                    if (toxicResistance >= 1f || environmentResistance >= 1f)
+                        return false;
+
+                    resistanceFactor = Mathf.Max(1f - toxicResistance, 0f) * Mathf.Max(1f - environmentResistance, 0f);
                 }
 
                 return true;
@@ -305,10 +317,10 @@ namespace ProjectManhattan
             }
 
             float t = Mathf.InverseLerp(minFull, range, distance);
-            return Mathf.Lerp(1f, 0.1f, t);
+            return Mathf.Lerp(1f, 0.2f, t);
         }
 
-        private void GiveOrUpdateHediff(Pawn target, float distance)
+        private void GiveOrUpdateHediff(Pawn target, float distance, float resistanceFactor)
         {
             try
             {
@@ -321,14 +333,6 @@ namespace ProjectManhattan
                 if (Props.affectedBodyPart != null)
                 {
                     targetBodyPart = target.RaceProps.body.AllParts.Find(p => p.def == Props.affectedBodyPart);
-                }
-
-                float resistanceFactor = 1f;
-                if (Props.useToxicResistance)
-                {
-                    float toxicResistance = target.GetStatValue(StatDefOf.ToxicResistance);
-                    float environmentResistance = target.GetStatValue(StatDefOf.ToxicEnvironmentResistance);
-                    resistanceFactor = Mathf.Max(1f - toxicResistance, 0f) * Mathf.Max(1f - environmentResistance, 0f);
                 }
 
                 // Add hediff if not present
