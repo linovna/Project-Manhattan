@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  
+  <ProjectManhattan.RTGOverheatBreakdown>{0} broke down due to overheating ({1})</ProjectManhattan.RTGOverheatBreakdown>
+  <ProjectManhattan.TemperatureStatus>Temperature: {0} / {1}</ProjectManhattan.TemperatureStatus>
+
+</LanguageData>

@@ -114,6 +114,11 @@ changer ses couts si le mod rimfeller est la
 
 actuellement il suffit de mettre une combi hazmat sur un malade pour arreter la radiation sickness -> la combi devrait donner de la ToxicEnvironmentResistance mais pas de ToxicResistance
 
+
+fonctionne si hidden ?
+radiation du fallout a le % ? 
+pourquoi pas merge les deux?
+rtg devrait pas fonctionner s il fait trop chaud
 ------------------
 
 Equilibrage 

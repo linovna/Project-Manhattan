@@ -322,7 +322,7 @@ namespace ProjectManhattan
 
         private void GiveOrUpdateHediff(Pawn target, float distance, float resistanceFactor)
         {
-            try
+            try                                                   
             {
                 Hediff hediff = target.health.hediffSet.GetFirstHediffOfDef(Props.hediff);
                 float maxSeverity = Props.hediff.maxSeverity;

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Defs>
 
+    <!-- ======== Fatal Radiation Exposure : Prompt exposure, fatal no matter what ======== -->
     <HediffDef>
         <defName>PM_FatalRadiationExposure</defName>
         <label>Fatal Radiation Exposure</label>
@@ -89,6 +90,7 @@
         </stages>
     </HediffDef>
 
+    <!-- ======== Radiation Sickness : Prompt exposure, worsen with time if left untreated ======== -->
     <HediffDef>
         <defName>PM_RadiationExposure</defName> <!-- warning: defName hardcoded in radioactive leak incident -->
         <label>radiation sickness</label>
@@ -98,6 +100,7 @@
             \nWhile not lethal in itself, serious contamination can hinder ability to perform daily tasks and cause chronic pain, while extreme cases may even result in complete loss of consciousness.</description>
         <minSeverity>0</minSeverity>
         <maxSeverity>1</maxSeverity>
+        <alwaysShowSeverity>true</alwaysShowSeverity> <!-- Severity is shown if the hediff has a set lethalSeverity OR if this property is set to true -->
         <hediffClass>HediffWithComps</hediffClass>
         <defaultLabelColor>(0.7, 1.0, 0.7)</defaultLabelColor>
         <makesSickThought>true</makesSickThought>
@@ -263,6 +266,7 @@
         </stages>
     </HediffDef>
 
+    <!-- ======== Radiation Buildup : Long exposure, gets better with time ======== -->
     <HediffDef>
         <defName>PM_RadiationBuildup</defName>
         <label>radiation buildup</label>
@@ -272,6 +276,7 @@
             \nWhile not lethal in itself, radiation buildup may trigger malignant tumors, progressive organ failure, and cognitive decline; serious contamination can even result in complete loss of consciousness and overwhelming tumor growth.</description>
         <minSeverity>0</minSeverity>
         <maxSeverity>1</maxSeverity> <!-- warning: there is a hard coded severityOffset by radiationFallout game condition. -->
+        <alwaysShowSeverity>true</alwaysShowSeverity>
         <hediffClass>HediffWithComps</hediffClass>
         <defaultLabelColor>(0.7, 1.0, 0.7)</defaultLabelColor>
         <makesSickThought>true</makesSickThought>

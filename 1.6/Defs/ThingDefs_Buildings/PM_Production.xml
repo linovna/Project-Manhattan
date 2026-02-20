@@ -67,7 +67,7 @@
 		<statBases>
 			<Mass>2000</Mass>
 			<WorkToBuild>30000</WorkToBuild>
-			<MaxHitPoints>700</MaxHitPoints>
+			<MaxHitPoints>600</MaxHitPoints>
 			<Flammability>0.7</Flammability>
 		</statBases>
 		<costList>
@@ -158,7 +158,7 @@
 		<statBases>
 			<Mass>1500</Mass>
 			<WorkToBuild>30000</WorkToBuild> <!-- maybe equilibrer ?, ou osef ? j'ai l'impression que tous les batiments ont 30 000 -->
-			<MaxHitPoints>500</MaxHitPoints>
+			<MaxHitPoints>450</MaxHitPoints>
 			<Flammability>0.5</Flammability>
 		</statBases>
 		<size>(4,4)</size>
