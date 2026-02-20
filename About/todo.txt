@@ -38,13 +38,13 @@ Compatibilité avec Combat Extended.
 
 Divers :
 
-Refaire les textures de l'uranium appauvri.
+nuclear container ?
 
-Réincorpoer la Lathe table du mod Nuclear Down (ou autre table de crafting) au besoin.
+texture plus simpliste, avec moins de details pour la neutron source ?
+
+/Réincorpoer la Lathe table du mod Nuclear Down (ou autre table de crafting) au besoin.
 
 Faire un batiment "fundamental physics research station" similaire au multi-analizer nécessaire pour débloquer les recherches nucléaires.
-
-Supprimer le dossier FT_NuclearDown de textures une fois que je le mod est bien etabli.
 
 Refaire textures et safe storage.
 
@@ -57,6 +57,10 @@ NOTE : penser a utiliser le excel pour l'équilibrage des prix et coûts
 Bordel :
 
 reverifier la dependance a VFE
+
+explosion de la nuke au sol cause t elle des radiations ?
+
+afficher le pourcentage pour la radiation sickness
 
 tester le heat des calutron on dirait qu il y a rien
 
@@ -100,3 +104,19 @@ test si un mec avec toxResist = 1 attrape le hediff, que ce soit buildup ou sick
 Hazamt suit de VE armors --> affecte ToxicEnvironmentResistance mais pas ToxicResistance
 
 patch hazmat et tox mask
+
+
+------------------
+
+Equilibrage 
+
++ d'une nuke
+Prix en materiaux raisonnable
+Temps de travail raisonnable
+Anéanti completement n'importe quelle menace ou raid
+
+- d'une nuke
+Radiation fallout pendant plusieurs jours
+Zone de radiations dangereuses large -> utilisation difficile si l'ennemi est proche
+Cratère radioactif, difficile de s'en débarasser
+Destruction totale du loot -> certes on élimne la menace, mais on n'y gagne aucune richesse contrairement à la méthode classique

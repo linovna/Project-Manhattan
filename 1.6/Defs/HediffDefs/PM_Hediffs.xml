@@ -7,7 +7,8 @@
         <description>&lt;i&gt;&lt;color=#ff5959&gt;Exposition to a lethal dose of ionizing radiation.&lt;/color&gt;&lt;/i&gt;
             \nThe damage is overwhelming: cells are destroyed faster than they can regenerate, and no treatment can reverse it. 
             \nWithin hours to days, organs will begin to fail one after another. 
-            \nThe skin blisters with radiation burns, nausea and vomiting take hold, and finally the victim will collapse into unconsciousness before death.</description>
+            \nThe skin blisters with radiation burns, nausea and vomiting take hold, and finally the victim will collapse into unconsciousness before death.
+            \nElectronic circuits are irreparably damaged, causing short-circuits and permanent system failures.</description>
         <minSeverity>0</minSeverity>
         <maxSeverity>1</maxSeverity>
         <lethalSeverity>1</lethalSeverity>

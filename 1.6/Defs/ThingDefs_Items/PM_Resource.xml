@@ -131,7 +131,7 @@
     <healthAffectsPrice>false</healthAffectsPrice>
     <useHitPoints>false</useHitPoints>
     <statBases>
-      <MarketValue>4000</MarketValue>
+      <MarketValue>4400</MarketValue>
       <Mass>0.5</Mass>
       <Flammability>0.0</Flammability>
     </statBases>
@@ -149,7 +149,7 @@
     <graphicData>
       <texPath>ProjectManhattan/Things/NeutronSource</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>0.7</drawSize> <!-- Todo -->
+      <drawSize>0.65</drawSize> <!-- Todo -->
     </graphicData>
     <soundInteract>Metal_Drop</soundInteract>
     <soundDrop>Standard_Drop</soundDrop>
@@ -157,7 +157,7 @@
     <healthAffectsPrice>false</healthAffectsPrice>
     <useHitPoints>false</useHitPoints>
     <statBases>
-      <MarketValue>600</MarketValue>
+      <MarketValue>500</MarketValue>
       <Mass>0.5</Mass>
       <Flammability>0.0</Flammability>
     </statBases>
@@ -176,7 +176,7 @@
             <severityFalloff>true</severityFalloff>
             <minFullSeverityRadius>3</minFullSeverityRadius>
             <useToxicResistance>true</useToxicResistance>
-            <range>8</range> <!-- todo test range-->
+            <range>6</range>
         </li>
 		</comps>
 		<placeWorkers>

@@ -134,7 +134,7 @@
       <Intellectual>12</Intellectual>
     </skillRequirements>
     <workSkill>Intellectual</workSkill>
-    <researchPrerequisite>PM_MilitaryApplications</researchPrerequisite>
+    <researchPrerequisite>PM_NuclearWeapon</researchPrerequisite>
   </RecipeDef>
 
   <!-- ======== Tactical Nuclear Warhead ======== -->
@@ -146,7 +146,7 @@
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
     <effectWorking>Cook</effectWorking>
     <soundWorking>Recipe_Machining</soundWorking>
-    <workAmount>6400</workAmount>
+    <workAmount>14000</workAmount>
     <recipeUsers>
       <li>FabricationBench</li>
     </recipeUsers>
@@ -185,7 +185,7 @@
     </skillRequirements>
     <workSkill>Crafting</workSkill>
     <displayPriority>100</displayPriority>
-    <researchPrerequisite>PM_MilitaryApplications</researchPrerequisite>
+    <researchPrerequisite>PM_NuclearWeapon</researchPrerequisite>
   </RecipeDef>
 
   <!-- ======== Depleted Uranium Round ======== -->
@@ -197,7 +197,7 @@
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
     <effectWorking>Cook</effectWorking>
     <soundWorking>Recipe_Machining</soundWorking>
-    <workAmount>8000</workAmount>
+    <workAmount>12000</workAmount>
     <recipeUsers>
       <li>TableMachining</li>
     </recipeUsers>
@@ -239,7 +239,7 @@
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
     <effectWorking>Cook</effectWorking>
     <soundWorking>Recipe_Machining</soundWorking>
-    <workAmount>8000</workAmount>
+    <workAmount>12000</workAmount>
     <recipeUsers>
       <li>PM_ProcessingPlant</li>
     </recipeUsers>
@@ -250,11 +250,11 @@
             <li>PM_Yellowcake</li>
           </thingDefs>
         </filter>
-        <count>20</count>
+        <count>10</count>
       </li>
     </ingredients>
     <products>
-      <PM_DURound>30</PM_DURound>
+      <PM_NeutronSource>1</PM_NeutronSource>
     </products>
     <skillRequirements>
       <Crafting>6</Crafting>

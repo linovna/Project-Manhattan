@@ -52,10 +52,11 @@
     <ThingDef ParentName="ShellBase">
         <defName>PM_Shell_TacticalNuke</defName>
         <label>tactical nuclear warhead</label>
+        <!-- This description refers to : lethal radiation radius (45), radiation sickness raidus (70), main blast radius (34) -->
         <description>&lt;i&gt;&lt;color=#ff5959&gt;Evacuation of all personnel within 70 tiles of the impact is recommanded for safe operation.&lt;/color&gt;&lt;/i&gt;
             \nA rudimentary tactical nuclear warhead, while not as powerful as its high-yield counterparts, it is still capable of causing massive destruction.
-            \nAny structure or equipement caught in the blast will be utterly destroyed, and living beings will be incinerated by the intense heat and overpressure. This same heat will also ignite any flammable materials in the area, causing widespread fires.
-            \nAs with most low-yield nuclear weapons, its lethal radius from neutron radiation extends beyond that of the blast, and no amount of cover can protect against it, so precautions should be taken to evacuate all personnel from the area before detonation.
+            \nAny structure or equipement caught in the blast will be utterly destroyed, and living beings will be incinerated by the intense heat and overpressure. This same heat will also ignite any flammable materials in a large area, causing widespread fires.
+            \nAs with most low-yield nuclear weapons, its lethal radius from neutron radiation extends beyond that of the blast (45 tiles against 34 tiles for the main blast), and no amount of cover can protect against it, so precautions should be taken to evacuate all personnel from the area before detonation.
             \nIn the aftermath, the area will be contaminated with a radioactive fallout, exposing anyone without proper protection or shelter to ionizing radiation for multiple days. A hazardous crater will be left at ground zero as a grim reminder of the destructive power of nuclear weapons.
             \nIf the shell is damaged, it may start a fizzle reaction, resulting in a much smaller explosion, but still capable of causing significant damage and radiation.</description>
         <graphicData>
@@ -163,6 +164,18 @@
                         <postExplosionSpawnChance>0.4</postExplosionSpawnChance>
                         <postExplosionSpawnThingCount>1</postExplosionSpawnThingCount>
                     </li>
+                    <li> <!-- Large bruise radius -->
+                        <countdown>36</countdown>
+                        <propagationSpeed>1</propagationSpeed>
+
+                        <doVisualEffects>false</doVisualEffects>
+                        <doSoundEffects>false</doSoundEffects>
+
+                        <radius>68</radius>
+                        <damageDef>Bomb</damageDef>
+                        <damageAmount>40</damageAmount>
+                        <damageFalloff>true</damageFalloff>
+                    </li>
                     <li> <!-- Stun 1 -->
                         <countdown>36</countdown>
                         <propagationSpeed>1.0</propagationSpeed>
@@ -192,14 +205,14 @@
                 <hediffApplications>
                     <li> <!-- Fatal Radiation-->
                         <countdown>0</countdown>
-                        <radius>45</radius>
+                        <radius>45</radius> <!-- Radius referred to in the description; if you change this value, update the description accordingly -->
                         <hediffDef>PM_FatalRadiationExposure</hediffDef>
                         <severityFalloff>true</severityFalloff>
                         <maxSeverity>1.0</maxSeverity>
                         <minSeverity>0.2</minSeverity>
                         <minFullSeverityRadius>15</minFullSeverityRadius>
                         <useToxicResistance>true</useToxicResistance>
-                        <affectsMechanoids>false</affectsMechanoids>
+                        <affectsMechanoids>true</affectsMechanoids>
                     </li>
                     <li> <!-- Radiation Sickness -->
                         <countdown>0</countdown>
@@ -226,7 +239,7 @@
         </modExtensions>
         <projectile>
             <!-- Damage -->
-            <explosionRadius>35</explosionRadius>
+            <explosionRadius>45</explosionRadius> <!-- Has no impact other than the UI for the explosion radius -->
             <explosionDelay>0</explosionDelay>
             <!-- Misc -->
             <flyOverhead>true</flyOverhead>

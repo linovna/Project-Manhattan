@@ -94,13 +94,30 @@
     <defName>PM_MilitaryApplications</defName> <!-- todo ameliorer tous les noms et lables ect... -->
     <label>militarized applications</label> <!-- TODO-->
     <description>TODO</description> <!-- TODO-->
-    <baseCost>4000</baseCost>
+    <baseCost>2000</baseCost>
     <techLevel>Industrial</techLevel>
     <tab>PM_NuclearResearch</tab>
     <prerequisites>
       <li>PM_UraniumEnrichment</li>
     </prerequisites>
     <researchViewX>3.0</researchViewX>
+    <researchViewY>1.0</researchViewY>
+    <requiredResearchFacilities>
+      <li>MultiAnalyzer</li>
+    </requiredResearchFacilities>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>PM_NuclearWeapon</defName> <!-- todo ameliorer tous les noms et lables ect... -->
+    <label>tactical nuclear weapons</label> <!-- TODO-->
+    <description>TODO</description> <!-- TODO-->
+    <baseCost>4000</baseCost>
+    <techLevel>Industrial</techLevel>
+    <tab>PM_NuclearResearch</tab>
+    <prerequisites>
+      <li>PM_MilitaryApplications</li>
+    </prerequisites>
+    <researchViewX>4.0</researchViewX>
     <researchViewY>1.0</researchViewY>
     <requiredResearchFacilities>
       <li>MultiAnalyzer</li>
