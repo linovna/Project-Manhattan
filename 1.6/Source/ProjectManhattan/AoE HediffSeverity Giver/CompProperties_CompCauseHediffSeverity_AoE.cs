@@ -17,9 +17,9 @@ namespace ProjectManhattan
         public bool severityFalloff = false;
         public float minFullSeverityRadius = 0f;
 
-        public bool sameRoomOnly = true;
-        public bool worksInside = true;
         public bool worksOutside = true;
+        public bool sameRoomOnly = false;
+        public bool sameRoofedRoomOnly = false;
 
         public bool canTargetSelf = false;
 

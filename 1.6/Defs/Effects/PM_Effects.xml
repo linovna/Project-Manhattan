@@ -18,7 +18,8 @@
     <ThingDef ParentName="PM_CraterHuge">
         <defName>PM_RadioactiveCraterHuge</defName>
         <label>radioactive crater</label>
-        <description>A nuclear blast has left a deep crater, the soil faintly irradiated. Pawns who come within a few dozen meters expose themselves to ionizing radiation.</description>
+        <description>A nuclear blast has left a deep crater, the soil faintly irradiated. Pawns who come within a few dozen meters expose themselves to ionizing radiation.
+            \nBuilding a structure around the crater will prevent most radiation from spreading, but the soil will remain contaminated and dangerous to work with.</description>
         <building>
             <uninstallWork>21000</uninstallWork> <!-- a bit more than 8h at x1 speed -->
         </building>
@@ -32,7 +33,7 @@
                 <severityFalloff>true</severityFalloff>
                 <minFullSeverityRadius>12</minFullSeverityRadius>
                 <useToxicResistance>true</useToxicResistance>
-                <range>29</range>
+                <range>28</range>
             </li>
 		</comps>
 		<placeWorkers>

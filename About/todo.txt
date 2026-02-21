@@ -121,6 +121,11 @@ pourquoi pas merge les deux?
 rtg devrait pas fonctionner s il fait trop chaud
 
 temperature calutron
+
+temperature doit etre elevee / roof doit etre necessaire pour garder temp autour du damaged reactor / review les options du CompProperties_CompCauseHediffSeverity_AoE -> room (avec et sans roof) et sans room
+check temp max atteinte par le damaged recator
+
+vfx lors de la destruction du reacteur (+ explosion?)
 ------------------
 
 Equilibrage 

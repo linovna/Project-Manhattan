@@ -19,6 +19,7 @@ namespace ProjectManhattan
         private Map cachedParentMap;
         private Room cachedParentRoom;
         private bool cachedParentRoomOutdoors;
+        private bool cachedParentUsesOutdoorTemp;
         private IntVec3 cachedParentPosition;
 
         private int ticksUntilNextCheck = -1;
@@ -60,6 +61,7 @@ namespace ProjectManhattan
             cachedParentPosition = parent.PositionHeld;
             cachedParentRoom = parent.GetRoom();
             cachedParentRoomOutdoors = cachedParentRoom?.PsychologicallyOutdoors ?? true;
+            cachedParentUsesOutdoorTemp = cachedParentRoom?.UsesOutdoorTemperature ?? true;
         }
 
         private bool ShouldProcessThisCall()
@@ -220,17 +222,11 @@ namespace ProjectManhattan
                 if (!IsAllowedPawnType(target))
                     return false;
 
-                if (!Props.worksInside)
+                // Check worksOutside: only work if parent is in a roofed room when false
+                if (!Props.worksOutside)
                 {
-                    if (!Props.worksOutside)
-                        return false;
-
-                    if (cachedParentRoom != null && !cachedParentRoomOutdoors)
-                        return false;
-                }
-                else if (!Props.worksOutside)
-                {
-                    if (cachedParentRoom == null || cachedParentRoomOutdoors)
+                    bool parentIsInRoofedRoom = cachedParentRoom != null && !cachedParentUsesOutdoorTemp;
+                    if (!parentIsInRoofedRoom)
                         return false;
                 }
 
@@ -289,11 +285,35 @@ namespace ProjectManhattan
                 if (range > 0f && distance > range)
                     return -1f;
 
-                if (!Props.sameRoomOnly || cachedParentMap == null)
+                if (cachedParentMap == null)
                     return distance;
 
-                Room currentRoom = position.GetRoom(cachedParentMap);
-                return currentRoom == cachedParentRoom ? distance : -1f;
+                // sameRoofedRoomOnly: if parent is in a roofed room, limit to that room only
+                if (Props.sameRoofedRoomOnly)
+                {
+                    bool parentIsInRoofedRoom = cachedParentRoom != null && !cachedParentUsesOutdoorTemp;
+                    if (parentIsInRoofedRoom)
+                    {
+                        Room currentRoom = position.GetRoom(cachedParentMap);
+                        if (currentRoom != cachedParentRoom)
+                            return -1f;
+                    }
+                    // If parent is NOT in a roofed room, no room limitation (full radius)
+                }
+                // sameRoomOnly: if parent is in any room (roofed or not), limit to that room
+                else if (Props.sameRoomOnly)
+                {
+                    if (cachedParentRoom != null)
+                    {
+                        Room currentRoom = position.GetRoom(cachedParentMap);
+                        if (currentRoom != cachedParentRoom)
+                            return -1f;
+                    }
+                    // If parent is NOT in a room, no room limitation (full radius)
+                }
+                // If both are false, no room limitation at all
+
+                return distance;
             }
             catch (System.Exception ex)
             {

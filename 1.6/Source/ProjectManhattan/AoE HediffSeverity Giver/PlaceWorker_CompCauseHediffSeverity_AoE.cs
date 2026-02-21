@@ -15,19 +15,26 @@ namespace ProjectManhattan
 
             Map map = Find.CurrentMap;
             Room room = RegionAndRoomQuery.RoomAt(center, map);
-            if ((!compProperties.worksInside || !compProperties.worksOutside)
-                && (!compProperties.worksInside || room == null || room.PsychologicallyOutdoors)
-                && (!compProperties.worksOutside || (room != null && !room.PsychologicallyOutdoors)))
+            bool roomIsRoofed = room != null && !room.UsesOutdoorTemperature;
+
+            // Don't draw if worksOutside is false and parent is not in a roofed room
+            if (!compProperties.worksOutside && !roomIsRoofed)
             {
                 return;
             }
 
             float range = compProperties.range;
             bool sameRoomOnly = compProperties.sameRoomOnly;
+            bool sameRoofedRoomOnly = compProperties.sameRoofedRoomOnly;
             bool roomValid = room != null && room.AnyPassable;
+
             if (range > 0f)
             {
-                if (sameRoomOnly && roomValid)
+                if (sameRoofedRoomOnly && roomIsRoofed && roomValid)
+                {
+                    GenDraw.DrawRadiusRing(center, range, Color.white, (IntVec3 cell) => room == cell.GetRoom(map));
+                }
+                else if (sameRoomOnly && roomValid)
                 {
                     GenDraw.DrawRadiusRing(center, range, Color.white, (IntVec3 cell) => room == cell.GetRoom(map));
                 }
@@ -36,7 +43,7 @@ namespace ProjectManhattan
                     GenDraw.DrawRadiusRing(center, range);
                 }
             }
-            else if (sameRoomOnly && roomValid)
+            else if ((sameRoofedRoomOnly && roomIsRoofed && roomValid) || (sameRoomOnly && roomValid))
             {
                 GenDraw.DrawRadiusRing(center, GenRadial.MaxRadialPatternRadius - 1f, Color.white, (IntVec3 cell) => room == cell.GetRoom(map));
             }
