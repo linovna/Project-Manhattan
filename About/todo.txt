@@ -119,6 +119,8 @@ fonctionne si hidden ?
 radiation du fallout a le % ? 
 pourquoi pas merge les deux?
 rtg devrait pas fonctionner s il fait trop chaud
+
+temperature calutron
 ------------------
 
 Equilibrage 

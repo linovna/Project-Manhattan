@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
-    <!-- RTG -->
+	<!-- ======== RTG ======== -->
 	<ThingDef ParentName="BuildingBase">
 		<defName>PM_RTG</defName>
 		<label>R.T.G.</label>
@@ -65,8 +65,8 @@
 			</li>
 			<li Class="RimWorld.CompProperties_Breakdownable"/>
 			<li Class="ProjectManhattan.CompProperties_BreakdownableTemperature">
-				<temperatureThreshold>90</temperatureThreshold> 		<!-- Refered to in the mod description -->
-				<checkIntervalRareTicks>4</checkIntervalRareTicks> 		<!-- 1 rare tick -->
+				<temperatureThreshold>90</temperatureThreshold> <!-- Refered to in the mod description -->
+				<checkIntervalRareTicks>4</checkIntervalRareTicks>
 			</li>
 		</comps>
 
@@ -85,8 +85,8 @@
 	<ThingDef ParentName="BuildingBase">
 		<defName>PM_Reactor</defName>
 		<label>nuclear reactor</label>
-		<description>A compact-designed full automatic nuclear reactor for the far-colony base, very reliable in safety and stability.</description> <!-- todo improve-->
-		<thingClass>Building</thingClass>
+		<description>A compact-designed full automatic nuclear reactor for the far-colony base, very reliable in safety and stability.</description> <!-- todo improve, notamment pour la desctruction -->
+		<thingClass>VEF.Buildings.SwappableBuilding</thingClass>
 		<graphicData>
 			<texPath>ProjectManhattan/Building/NuclearReactor</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
@@ -153,7 +153,16 @@
 				<compClass>CompHeatPusherPowered</compClass>
 				<heatPerSecond>50</heatPerSecond>
 			</li>
+			<li Class="ProjectManhattan.CompProperties_TriggerSwapOnDamage">
+				<healthThresholdPercent>0.2</healthThresholdPercent>
+			</li>
 		</comps>
+		<modExtensions> <!-- Transforms into a damaged nuclear reactor when health drops below 20% -->
+			<li Class="VEF.Buildings.SwappableBuildingDetails">
+				<buildingLeft>PM_DamagedReactor</buildingLeft>
+				<deconstructSound>BuildingDestroyed</deconstructSound>
+			</li>
+		</modExtensions>
 
 		<rotatable>false</rotatable>
 		<terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
@@ -169,5 +178,45 @@
 		</researchPrerequisites>
 		<constructionSkillPrerequisite>8</constructionSkillPrerequisite>
 	</ThingDef>
+
+	<!-- ======== Damaged Reactor ======== -->
+	<ThingDef ParentName="CraterBase">
+        <defName>PM_DamagedReactor</defName>
+        <label>damaged nuclear reactor</label>
+        <description>A nuclear blast has left a deep crater, the soil faintly irradiated. Pawns who come within a few dozen meters expose themselves to ionizing radiation.</description> <!-- todo -->
+        <building>
+            <uninstallWork>15000</uninstallWork>
+        </building>
+
+        <size>(4, 4)</size>
+        <graphicData Inherit="False">
+			<graphicClass>Graphic_Single</graphicClass>
+            <texPath>ProjectManhattan/Building/NuclearReactorDamaged</texPath>
+            <drawSize>(4.5, 4.5)</drawSize>
+        </graphicData>
+        
+        <tickerType>Rare</tickerType>
+        <comps>
+			<!-- So hot that it will be necessary to break open the building and release radiation across a large area -->
+			<li Class="CompProperties_HeatPusher">
+				<heatPerSecond>120</heatPerSecond>
+			</li>
+            <li Class="ProjectManhattan.CompProperties_CompCauseHediffSeverity_AoE"> <!-- todo adjust -->
+                <hediff>PM_RadiationBuildup</hediff>
+                <checkInterval>4</checkInterval>
+                <severityStart>0.02</severityStart>
+                <severityIncrement>0.02</severityIncrement>
+                <severityFalloff>true</severityFalloff>
+                <minFullSeverityRadius>12</minFullSeverityRadius>
+                <useToxicResistance>true</useToxicResistance>
+                <range>29</range>
+            </li>
+		</comps>
+
+		<placeWorkers>
+			<li>ProjectManhattan.PlaceWorker_CompCauseHediffSeverity_AoE</li>
+		</placeWorkers>
+        <drawPlaceWorkersWhileSelected>true</drawPlaceWorkersWhileSelected>
+    </ThingDef>
 
 </Defs>

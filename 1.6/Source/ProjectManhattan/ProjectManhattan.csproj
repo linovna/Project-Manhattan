@@ -53,6 +53,10 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Building Transformation\CompProperties_TriggerSwapOnDamage.cs" />
+    <Compile Include="Building Transformation\CompTriggerSwapOnDamage.cs" />
+    <Compile Include="Temperature Breakdown\CompBreakdownableTemperature.cs" />
+    <Compile Include="Temperature Breakdown\CompProperties_BreakdownableTemperature.cs" />
     <Compile Include="NukeCloud.cs" />
     <Compile Include="AoE HediffSeverity Giver\PlaceWorker_CompCauseHediffSeverity_AoE.cs" />
     <Compile Include="AoE HediffSeverity Giver\CompProperties_CompCauseHediffSeverity_AoE.cs" />
