@@ -120,13 +120,29 @@
             </li>
             <li>
                 <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-                <moteDef>PM_Mote_NukeCloud</moteDef> <!-- has a hard coded flash effect -->
+                <moteDef>PM_Mote_NukeCloud</moteDef> <!-- has a hard coded flash effect and size -->
                 <scale>74~74</scale>
             </li>
             <li>
                 <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
                 <moteDef>PM_Mote_NukeFlash</moteDef>
                 <scale>250~250</scale>
+            </li>
+            <li>
+                <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+                <moteDef>PM_Mote_RedGlow</moteDef>
+                <scale>999~999</scale>
+            </li>
+        </children>
+    </EffecterDef>
+
+    <EffecterDef>
+        <defName>PM_ReactorExplosion</defName>
+        <children>
+            <li>
+                <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+                <moteDef>PM_Mote_NukeCloud</moteDef>
+                <scale>1~1</scale>
             </li>
             <li>
                 <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>

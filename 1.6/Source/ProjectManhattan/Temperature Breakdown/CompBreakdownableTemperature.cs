@@ -49,11 +49,17 @@ namespace ProjectManhattan
             if (currentTemp > Props.temperatureThreshold && Rand.Chance(0.2f))
             {
                 breakdownComp.DoBreakdown();
-                Messages.Message(
-                    "ProjectManhattan.RTGOverheatBreakdown".Translate(parent.Label, currentTemp.ToStringTemperature()),
-                    parent,
-                    MessageTypeDefOf.NegativeEvent
-                );
+
+                if (!Props.temperatureBreakdownMessageKey.NullOrEmpty())
+                {
+                    MessageTypeDef messageType = Props.temperatureBreakdownMessageDef ?? MessageTypeDefOf.NegativeEvent;
+
+                    Messages.Message(
+                        Props.temperatureBreakdownMessageKey.Translate(parent.Label, currentTemp.ToStringTemperature()),
+                        parent,
+                        messageType
+                    );
+                }
             }
         }
 

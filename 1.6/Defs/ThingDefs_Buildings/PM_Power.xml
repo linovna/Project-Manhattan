@@ -67,6 +67,10 @@
 			<li Class="ProjectManhattan.CompProperties_BreakdownableTemperature">
 				<temperatureThreshold>90</temperatureThreshold> <!-- Refered to in the mod description -->
 				<checkIntervalRareTicks>4</checkIntervalRareTicks>
+
+				<!-- Message type and text for the breakdown notification -->
+				<temperatureBreakdownMessageKey>ProjectManhattan.RTGOverheatBreakdown</temperatureBreakdownMessageKey>
+				<temperatureBreakdownMessageDef>NegativeEvent</temperatureBreakdownMessageDef>
 			</li>
 		</comps>
 
@@ -151,13 +155,35 @@
 			</li>
 			<li Class="CompProperties_HeatPusher">
 				<compClass>CompHeatPusherPowered</compClass>
-				<heatPerSecond>50</heatPerSecond>
+				<heatPerSecond>70</heatPerSecond>
 			</li>
-			<li Class="ProjectManhattan.CompProperties_TriggerSwapOnDamage">
+			<li Class="ProjectManhattan.CompProperties_TriggerSwap">
+				<!-- Damage trigger -->
+				<enableDamageTrigger>true</enableDamageTrigger>
 				<healthThresholdPercent>0.3</healthThresholdPercent>
+
+				<!-- Temperature trigger -->
+				<enableTemperatureTrigger>true</enableTemperatureTrigger>
+				<temperatureThreshold>130</temperatureThreshold>
+				<temperatureWarningOffset>40</temperatureWarningOffset>
+				<checkIntervalTicks>250</checkIntervalTicks>
+
+				<!-- Warning letter -->
+				<temperatureWarningLabelKey>ProjectManhattan.MeltdownWarningLetterLabel</temperatureWarningLabelKey>
+				<temperatureWarningTextKey>ProjectManhattan.MeltdownWarningLetterText</temperatureWarningTextKey>
+				<temperatureWarningLetterDef>ThreatSmall</temperatureWarningLetterDef>
+
+				<!-- Meltdown letter -->
+				<temperatureThresholdLabelKey>ProjectManhattan.MeltdownLetterLabel</temperatureThresholdLabelKey>
+				<temperatureThresholdTextKey>ProjectManhattan.MeltdownLetterText</temperatureThresholdTextKey>
+				<temperatureThresholdLetterDef>NegativeEvent</temperatureThresholdLetterDef>
+				
+				<!-- Trigger explosion -->
+				<sequentialExplosionProjectileDef>PM_Explosion_Reactor</sequentialExplosionProjectileDef>
 			</li>
 		</comps>
-		<modExtensions> <!-- Transforms into a damaged nuclear reactor when health drops below 20% -->
+		<!-- Transforms into a damaged nuclear reactor when health drops below a certain treshol or temperature rises above a certain treshold. -->
+		<modExtensions>
 			<li Class="VEF.Buildings.SwappableBuildingDetails">
 				<buildingLeft>PM_DamagedReactor</buildingLeft>
 				<deconstructSound>BuildingDestroyed</deconstructSound>
@@ -228,6 +254,93 @@
 			<li>ProjectManhattan.PlaceWorker_CompCauseHediffSeverity_AoE</li>
 		</placeWorkers>
         <drawPlaceWorkersWhileSelected>true</drawPlaceWorkersWhileSelected>
+    </ThingDef>
+
+	<!-- ======== Reactor Explosion ========-->
+	<ThingDef ParentName="BaseBullet">
+        <defName>PM_Explosion_Reactor</defName>
+        <label>nuclear reactor explosion</label>
+        <thingClass>ProjectManhattan.Projectile_SequentialExplosive</thingClass>
+		<graphicData> <!-- Placeholder, not used -->
+            <texPath>ProjectManhattan/Projectile/TacticalNuke</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+        </graphicData>
+        <modExtensions>
+            <li Class="ProjectManhattan.ModExtension_SequentialExplosions">
+                <suppressPrimaryExplosion>true</suppressPrimaryExplosion>
+                <compositeExplosions>
+                    <li> <!-- Core explosion -->
+                        <countdown>0</countdown>
+                        <propagationSpeed>1</propagationSpeed>
+
+                        <doVisualEffects>true</doVisualEffects>
+                        <doSoundEffects>true</doSoundEffects>
+
+                        <radius>9</radius>
+                        <damageDef>Bomb</damageDef>
+                        <damageAmount>70</damageAmount>
+                        <damageFalloff>false</damageFalloff>
+
+						<explosionEffect>PM_ReactorExplosion</explosionEffect>
+                        <explosionSound>Explosion_GiantBomb</explosionSound>
+
+                        <postExplosionSpawnThingDef>Filth_Ash</postExplosionSpawnThingDef>
+                        <postExplosionSpawnChance>0.1</postExplosionSpawnChance>
+                        <postExplosionSpawnThingCount>1</postExplosionSpawnThingCount>
+                    </li>
+                    <li> <!-- Large bruise radius -->
+                        <countdown>6</countdown>
+                        <propagationSpeed>1</propagationSpeed>
+
+                        <doVisualEffects>true</doVisualEffects>
+                        <doSoundEffects>false</doSoundEffects>
+
+                        <radius>16</radius>
+                        <damageDef>Bomb</damageDef>
+                        <damageAmount>40</damageAmount>
+                        <damageFalloff>true</damageFalloff>
+                    </li>
+                </compositeExplosions>
+                <hediffApplications>
+                    <li> <!-- Fatal Radiation-->
+                        <countdown>0</countdown>
+                        <radius>13</radius>
+                        <hediffDef>PM_FatalRadiationExposure</hediffDef>
+                        <severityFalloff>true</severityFalloff>
+                        <maxSeverity>0.9</maxSeverity>
+                        <minSeverity>0.1</minSeverity>
+                        <minFullSeverityRadius>4</minFullSeverityRadius>
+                        <useToxicResistance>true</useToxicResistance>
+                        <affectsMechanoids>true</affectsMechanoids>
+                    </li>
+                    <li> <!-- Radiation Sickness -->
+                        <countdown>0</countdown>
+                        <radius>32</radius>
+                        <hediffDef>PM_RadiationExposure</hediffDef>
+                        <severityFalloff>true</severityFalloff>
+                        <maxSeverity>1</maxSeverity>
+                        <minSeverity>0</minSeverity>
+                        <minFullSeverityRadius>0</minFullSeverityRadius>
+                        <useToxicResistance>true</useToxicResistance>
+                        <affectsMechanoids>false</affectsMechanoids>
+                    </li>
+                </hediffApplications>
+                <gameConditionApplications>
+                    <li>
+                        <countdown>1400</countdown>
+                        <gameConditionDef>PM_RadioactiveFallout</gameConditionDef>
+                        <durationMin>150000</durationMin> <!-- 2.5 days -->
+                        <durationMax>600000</durationMax> <!-- 10  days -->
+                        <chancePercent>100</chancePercent>
+                    </li>
+                </gameConditionApplications>
+            </li>
+        </modExtensions>
+        <projectile>
+            <!-- Damage -->
+            <explosionRadius>29</explosionRadius> <!-- Has no impact other than the UI for the explosion radius -->
+            <explosionDelay>0</explosionDelay>
+        </projectile>
     </ThingDef>
 
 </Defs>
