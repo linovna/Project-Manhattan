@@ -8,6 +8,7 @@ namespace ProjectManhattan
         private List<QueuedExplosion> queuedExplosions = new List<QueuedExplosion>();
         private List<QueuedHediffApplication> queuedHediffApplications = new List<QueuedHediffApplication>();
         private List<QueuedGameConditionApplication> queuedGameConditionApplications = new List<QueuedGameConditionApplication>();
+        private List<QueuedLetterApplication> queuedLetterApplications = new List<QueuedLetterApplication>();
 
         public SequentialExplosionScheduler(Map map) : base(map)
         {
@@ -20,22 +21,25 @@ namespace ProjectManhattan
             Scribe_Collections.Look(ref queuedExplosions, "queuedExplosions", LookMode.Deep);
             Scribe_Collections.Look(ref queuedHediffApplications, "queuedHediffApplications", LookMode.Deep);
             Scribe_Collections.Look(ref queuedGameConditionApplications, "queuedGameConditionApplications", LookMode.Deep);
+            Scribe_Collections.Look(ref queuedLetterApplications, "queuedLetterApplications", LookMode.Deep);
 
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (queuedExplosions == null) queuedExplosions = new List<QueuedExplosion>();
                 if (queuedHediffApplications == null) queuedHediffApplications = new List<QueuedHediffApplication>();
                 if (queuedGameConditionApplications == null) queuedGameConditionApplications = new List<QueuedGameConditionApplication>();
+                if (queuedLetterApplications == null) queuedLetterApplications = new List<QueuedLetterApplication>();
 
                 queuedExplosions.RemoveAll(q => q == null);
                 queuedHediffApplications.RemoveAll(q => q == null);
                 queuedGameConditionApplications.RemoveAll(q => q == null);
+                queuedLetterApplications.RemoveAll(q => q == null);
             }
         }
 
         public override void MapComponentTick()
         {
-            if (queuedExplosions.Count == 0 && queuedHediffApplications.Count == 0 && queuedGameConditionApplications.Count == 0)
+            if (queuedExplosions.Count == 0 && queuedHediffApplications.Count == 0 && queuedGameConditionApplications.Count == 0 && queuedLetterApplications.Count == 0)
             {
                 return;
             }
@@ -119,6 +123,30 @@ namespace ProjectManhattan
                     props,
                     queued.projectileDef);
             }
+
+            for (int i = queuedLetterApplications.Count - 1; i >= 0; i--)
+            {
+                QueuedLetterApplication queued = queuedLetterApplications[i];
+                if (currentTick < queued.triggerTick)
+                {
+                    continue;
+                }
+
+                queuedLetterApplications.RemoveAt(i);
+
+                if (!queued.TryResolve(out SequentialLetterApplication application, out ModExtension_SequentialExplosions extension))
+                {
+                    Log.Warning($"[Project Manhattan] Dropping delayed letter application queued for {queued.projectileDef?.defName ?? "unknown"}; configuration could not be resolved.");
+                    continue;
+                }
+
+                Projectile_SequentialExplosive.ExecuteLetterApplication(
+                    application,
+                    map,
+                    queued.center,
+                    queued.instigator,
+                    queued.projectileDef);
+            }
         }
 
         public static SequentialExplosionScheduler GetOrCreate(Map map)
@@ -196,6 +224,25 @@ namespace ProjectManhattan
                 center = center,
                 instigator = instigator,
                 props = props,
+                projectileDef = projectileDef,
+                extension = extension
+            });
+        }
+
+        public void QueueLetterApplication(SequentialLetterApplication application, int applicationIndex, IntVec3 center, Thing instigator, ThingDef projectileDef, ModExtension_SequentialExplosions extension, int triggerTick)
+        {
+            if (application == null)
+            {
+                return;
+            }
+
+            queuedLetterApplications.Add(new QueuedLetterApplication
+            {
+                triggerTick = triggerTick,
+                application = application,
+                applicationIndex = applicationIndex,
+                center = center,
+                instigator = instigator,
                 projectileDef = projectileDef,
                 extension = extension
             });
@@ -367,6 +414,57 @@ namespace ProjectManhattan
                 application = resolvedApplication;
                 extension = resolvedExtension;
                 props = resolvedProps;
+
+                return resolvedApplication != null;
+            }
+        }
+
+        private class QueuedLetterApplication : IExposable
+        {
+            public int triggerTick;
+            public int applicationIndex = -1;
+            public SequentialLetterApplication application;
+            public IntVec3 center;
+            public Thing instigator;
+            public ThingDef projectileDef;
+            public ModExtension_SequentialExplosions extension;
+
+            public QueuedLetterApplication()
+            {
+            }
+
+            public void ExposeData()
+            {
+                Scribe_Values.Look(ref triggerTick, "triggerTick", 0);
+                Scribe_Values.Look(ref applicationIndex, "applicationIndex", -1);
+                Scribe_Values.Look(ref center, "center", default(IntVec3));
+                Scribe_References.Look(ref instigator, "instigator", true);
+                Scribe_Defs.Look(ref projectileDef, "projectileDef");
+
+                if (Scribe.mode == LoadSaveMode.PostLoadInit)
+                {
+                    application = null;
+                    extension = null;
+                }
+            }
+
+            public bool TryResolve(out SequentialLetterApplication resolvedApplication, out ModExtension_SequentialExplosions resolvedExtension)
+            {
+                resolvedApplication = application;
+                resolvedExtension = extension;
+
+                if (projectileDef != null && resolvedExtension == null)
+                {
+                    resolvedExtension = projectileDef.GetModExtension<ModExtension_SequentialExplosions>();
+                }
+
+                if (resolvedApplication == null && resolvedExtension != null && !resolvedExtension.letterApplications.NullOrEmpty() && applicationIndex >= 0 && applicationIndex < resolvedExtension.letterApplications.Count)
+                {
+                    resolvedApplication = resolvedExtension.letterApplications[applicationIndex];
+                }
+
+                application = resolvedApplication;
+                extension = resolvedExtension;
 
                 return resolvedApplication != null;
             }

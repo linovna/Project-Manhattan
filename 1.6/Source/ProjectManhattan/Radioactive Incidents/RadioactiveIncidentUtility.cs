@@ -30,9 +30,9 @@ namespace ProjectManhattan
             selectedPawn.health.AddHediff(hediffDef);
 
             // Send a letter to the player
-            string letterLabel = "PM_LetterLabelRadioactiveIncident";
-            string text1 = "PM_RadioactiveIncident_One";
-            string text2 = "PM_RadioactiveIncident_Two";
+            string letterLabel = "ProjectManhattan.LetterLabelRadioactiveIncident";
+            string text1 = "ProjectManhattan.RadioactiveIncident_One";
+            string text2 = "ProjectManhattan.RadioactiveIncident_Two";
             string letterText = Rand.Value < 0.5f ? text1 : text2;
 
             Find.LetterStack.ReceiveLetter(

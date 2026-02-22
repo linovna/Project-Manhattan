@@ -76,13 +76,5 @@
     <Compile Include="Nuclear Reactor\CompPowerPlantNuclear.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
-  <ItemGroup>
-    <Content Include="Building Transformation\CompTriggerSwap_Example.xml" />
-    <Content Include="Building Transformation\CompTriggerSwap_Translations.xml" />
-    <Content Include="Temperature Breakdown\CompBreakdownableTemperature_Example.xml" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Building Transformation\CHANGEMENTS_NOTIFICATIONS.md" />
-  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

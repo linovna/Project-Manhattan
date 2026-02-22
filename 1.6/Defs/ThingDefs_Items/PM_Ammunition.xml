@@ -235,6 +235,14 @@
                         <chancePercent>100</chancePercent>
                     </li>
                 </gameConditionApplications>
+                <letterApplications>
+                    <li>
+                        <countdown>1400</countdown>
+                        <letterTitle>ProjectManhattan.FalloutLetterLabel</letterTitle>
+                        <letterText>ProjectManhattan.FalloutLetterText</letterText>
+                        <letterType>ThreatSmall</letterType>
+                    </li>
+                </letterApplications>
             </li>
         </modExtensions>
         <projectile>

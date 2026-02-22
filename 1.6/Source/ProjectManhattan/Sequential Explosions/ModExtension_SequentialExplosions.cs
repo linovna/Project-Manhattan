@@ -13,6 +13,8 @@ namespace ProjectManhattan
 
         public List<SequentialGameConditionApplication> gameConditionApplications;
 
+        public List<SequentialLetterApplication> letterApplications;
+
         public bool suppressPrimaryExplosion;
 
         public bool ignoreInstigatorByDefault = true;
@@ -36,10 +38,11 @@ namespace ProjectManhattan
             bool hasCompositeExplosions = !compositeExplosions.NullOrEmpty();
             bool hasHediffApplications = !hediffApplications.NullOrEmpty();
             bool hasGameConditionApplications = !gameConditionApplications.NullOrEmpty();
+            bool hasLetterApplications = !letterApplications.NullOrEmpty();
 
-            if (!hasCompositeExplosions && !hasHediffApplications && !hasGameConditionApplications)
+            if (!hasCompositeExplosions && !hasHediffApplications && !hasGameConditionApplications && !hasLetterApplications)
             {
-                yield return "requires at least one composite explosion, hediff application, or game condition application entry.";
+                yield return "requires at least one composite explosion, hediff application, game condition application, or letter application entry.";
                 yield break;
             }
 
@@ -191,6 +194,34 @@ namespace ProjectManhattan
                     {
                         Log.Warning($"[Project Manhattan] Sequential game condition duration invalid on {cachedParentThingDef?.defName ?? "unknown"}: durationMax ({maxDuration}) is less than durationMin ({minDuration}).");
                         yield return $"gameConditionApplications[{i}] has <durationMax> less than <durationMin>.";
+                    }
+                }
+            }
+
+            if (hasLetterApplications)
+            {
+                for (int i = 0; i < letterApplications.Count; i++)
+                {
+                    SequentialLetterApplication application = letterApplications[i];
+                    if (application == null)
+                    {
+                        yield return $"letterApplications[{i}] is null.";
+                        continue;
+                    }
+
+                    if (string.IsNullOrEmpty(application.letterText))
+                    {
+                        yield return $"letterApplications[{i}] is missing <letterText>.";
+                    }
+
+                    if (string.IsNullOrEmpty(application.letterTitle))
+                    {
+                        yield return $"letterApplications[{i}] is missing <letterTitle>.";
+                    }
+
+                    if (application.countdown < 0)
+                    {
+                        yield return $"letterApplications[{i}] has a negative <countdown>.";
                     }
                 }
             }
@@ -358,6 +389,19 @@ namespace ProjectManhattan
                 return durationMin;
             return Rand.RangeInclusive(durationMin, durationMax);
         }
+    }
+
+    public class SequentialLetterApplication
+    {
+        public int countdown;
+
+        public string letterText;
+
+        public string letterTitle;
+
+        public LetterDef letterType;
+
+        public LetterDef LetterTypeOrDefault => letterType ?? LetterDefOf.NeutralEvent;
     }
 }
 

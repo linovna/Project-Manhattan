@@ -73,6 +73,15 @@ namespace ProjectManhattan
                     ScheduleGameConditionApplication(gameConditions[i], i, map, ref scheduler, center, instigator, projectileDef, props, baseDelay, extension);
                 }
             }
+
+            List<SequentialLetterApplication> letters = extension.letterApplications;
+            if (!letters.NullOrEmpty())
+            {
+                for (int i = 0; i < letters.Count; i++)
+                {
+                    ScheduleLetterApplication(letters[i], i, map, ref scheduler, center, instigator, projectileDef, baseDelay, extension);
+                }
+            }
         }
 
         private void ScheduleExplosion(SequentialExplosionStep step, int stepIndex, Map map, ref SequentialExplosionScheduler scheduler, IntVec3 center, Thing instigator, ThingDef weapon, ThingDef projectileDef, Thing intended, int baseDelay, ModExtension_SequentialExplosions extension)
@@ -163,6 +172,37 @@ namespace ProjectManhattan
             {
                 Log.Warning("[Project Manhattan] Unable to queue sequential game condition application; applying immediately.");
                 ExecuteGameConditionApplication(application, map, center, instigator, props, projectileDef);
+            }
+        }
+
+        private void ScheduleLetterApplication(SequentialLetterApplication application, int applicationIndex, Map map, ref SequentialExplosionScheduler scheduler, IntVec3 center, Thing instigator, ThingDef projectileDef, int baseDelay, ModExtension_SequentialExplosions extension)
+        {
+            if (application == null)
+            {
+                return;
+            }
+
+            int totalDelay = Math.Max(0, baseDelay) + Math.Max(0, application.countdown);
+            if (totalDelay <= 0)
+            {
+                ExecuteLetterApplication(application, map, center, instigator, projectileDef);
+                return;
+            }
+
+            if (scheduler == null)
+            {
+                scheduler = SequentialExplosionScheduler.GetOrCreate(map);
+            }
+
+            if (scheduler != null)
+            {
+                int targetTick = Find.TickManager.TicksGame + Math.Max(1, totalDelay);
+                scheduler.QueueLetterApplication(application, applicationIndex, center, instigator, projectileDef, extension, targetTick);
+            }
+            else
+            {
+                Log.Warning("[Project Manhattan] Unable to queue sequential letter application; applying immediately.");
+                ExecuteLetterApplication(application, map, center, instigator, projectileDef);
             }
         }
 
@@ -504,6 +544,44 @@ namespace ProjectManhattan
 
             condition.conditionCauser = instigator;
             map.gameConditionManager.RegisterCondition(condition);
+        }
+
+        internal static void ExecuteLetterApplication(SequentialLetterApplication application, Map map, IntVec3 center, Thing instigator, ThingDef projectileDef)
+        {
+            if (application == null || map == null)
+            {
+                return;
+            }
+
+            if (string.IsNullOrEmpty(application.letterText))
+            {
+                Log.Warning($"[Project Manhattan] Sequential letter application skipped (missing letterText) on {projectileDef?.defName ?? "unknown"}.");
+                return;
+            }
+
+            if (string.IsNullOrEmpty(application.letterTitle))
+            {
+                Log.Warning($"[Project Manhattan] Sequential letter application skipped (missing letterTitle) on {projectileDef?.defName ?? "unknown"}.");
+                return;
+            }
+
+            LetterDef letterDef = application.LetterTypeOrDefault;
+            if (letterDef == null)
+            {
+                Log.Warning($"[Project Manhattan] Sequential letter application skipped (missing letterType) on {projectileDef?.defName ?? "unknown"}.");
+                return;
+            }
+
+            try
+            {
+                string translatedTitle = application.letterTitle.Translate();
+                string translatedText = application.letterText.Translate();
+                Find.LetterStack.ReceiveLetter(translatedTitle, translatedText, letterDef, new TargetInfo(center, map));
+            }
+            catch (Exception ex)
+            {
+                Log.Error($"[Project Manhattan] Failed to send sequential letter on {projectileDef?.defName ?? "unknown"}: {ex}");
+            }
         }
     }
 }
