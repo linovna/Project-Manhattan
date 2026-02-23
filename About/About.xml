@@ -24,7 +24,13 @@
 	<description>Project Manhattan brings the atom to the Rim — with all the promise and all the horror that comes with it.
 		\nBuild and operate automated nuclear reactors to power large colonies with stable, high-output electricity. Process and enrich uranium to produce reactor fuel, deploy RTGs for long-lasting passive power, and manage a complete radiation system including exposure, contamination, shielding, and sickness.
 		\nDevelop defenses using depleted uranium munitions; and tactical nuclear warheads to vaporize enemies at the cost of great environmental and health hazards.
-		\nNuclear energy is powerful and efficient — but it comes with its own risks. Radiation leaks and reactor overheating leading to complete meltdowns can be a colony's nightmare if not properly managed.</description>
+		\nNuclear energy is powerful and efficient — but it comes with its own risks. Radiation leaks and reactor overheating leading to complete meltdowns can be a colony's nightmare if not properly managed.
+		
+		\nNuke explosion visuals and marauder turret from Rimatomics. 
+		\nCalutron, RTG and reactor textures from Fortification Industrial - Nuclear Dawn.
+		\nCalutron autonomous work from Fortified Features Framework.
+		\nIodine pills textures from +medical supplies.
+		\nBuilding swap framework and HediffAOE giver from Vanilla Expanded Framework.</description>
 	<loadAfter>
 		<li>Ludeon.RimWorld</li>
 		<li>OskarPotocki.VanillaFactionsExpanded.Core</li>

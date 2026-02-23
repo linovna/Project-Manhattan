@@ -15,16 +15,24 @@ A chaque stade un message WARNING est ajouté dans son inspect string pour infor
 
 -------------------------------------------------------------------------------------
 
-Compatibilité avec Combat Extended.
+Compatibilité avec Combat Extended. (gear, turret, projectile, explosions)
 
 -------------------------------------------------------------------------------------
 
 
-Divers :
+Divers (/ signifie idée non prioritaire) :
 
 /Réincorpoer la Lathe table du mod Nuclear Down (ou autre table de crafting) au besoin.
 
 /Faire un batiment "fundamental physics research station" similaire au multi-analizer nécessaire pour débloquer les recherches nucléaires.
+
+/Ajouter painkillers, ou autre drug pour exploiter les superbes textures de +medical supplies.
+
+Refaire l'icone du mod et sa preview image
+
+/Améliorer les textures d'items, et toutes les passer en 128x128.
+
+Développer un système hybride pour l'explosion nucléaire qui supprime tous les objets dans un petit rayon, puis qui lance les autres explosions, cela permetterait de ne pas faire les deux core explosions et serait plus optimisé.
 
 Il faut encore tester et éprouver la temp de meltdown du réacteur et la quantité de heatPushed pour équilibrer difficulté a garder la piece a temperature ambiante/faiblesse face aux feux et raids pouvant détruire les climatiseurs/danger du réacteur
 Le taux d'irradion du damaged reactor et temps de travail pour déblayer sont aussi a paufiner.
@@ -33,45 +41,17 @@ Le taux d'irradion du damaged reactor et temps de travail pour déblayer sont au
 
 Bordel :
 
-mod icon et preview
-
-reverifier la dependance a VFE
-
-ajouter painkillers
-
-refaire l'icone du mod
-
 tester le mod sans biotech (j ai enlevé une condition pr biotech dans HediffComp_ImmunizableRadiationFallout)
 
-incident de manipulation de l uranium si il y en a dans la colonie
 verifier que l'incident contamination rad fonctionne bien
 
 ajouter plus de tales pour les évenements et notifications comme : contracted radiation sickness, radiation buildup, nuke created a radioactive cloud -> fallout ...
 Actuellement je crois que les tales ne fonctionnent pas
 
-custom effect desc pour le cancer sur les hediff de rad? hardcoded dans le hediff fatal
-
-ajouter la suggestion steam pour le mod des genes
-et retirer awful social des dwarfs dans xenogenesis 2
-tester et commenter le mod Research Tree (Continued) Forked
-
-tester si CE Tweaks est obselete et si CE support vehicules
-
-mettre toutes les textures en 128x128 minimum
-
-modifier texture de neutron source pour en changer la couleur pour plus de coherence graphique du mod
-
 Hazamt suit de VE armors --> affecte ToxicEnvironmentResistance mais pas ToxicResistance
 
-patch hazmat et tox mask
-
+patch hazmat de VEA
 hazmat suit uniquement si le mod VEA n'est pas la
-changer ses couts si le mod rimfeller est la
-
-
-faire un systeme hybride pour l explosion nucleaire qui supprime tous les objets dans un petit rayons, puis qui lance les autres explosions, cela permetterait de ne pas faire des deux core explosions et ce serait plus optimisé
-
-patch toutes les sources de ToxicEnvironmentResistance pour les nerf
 
 ------------------
 
@@ -89,3 +69,13 @@ Cratère radioactif, difficile de s'en débarasser
 Destruction totale du loot -> certes on élimne la menace, mais on n'y gagne aucune richesse contrairement à la méthode classique
 
 Penser a utiliser le excel pour l'équilibrage des prix et coûts
+
+------------------
+
+Hors-sujet :
+
+ajouter la suggestion steam pour le mod des genes
+et retirer awful social des dwarfs dans xenogenesis 2
+tester et commenter le mod Research Tree (Continued) Forked
+
+tester si CE Tweaks est obselete et si CE support vehicules
