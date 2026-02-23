@@ -56,7 +56,7 @@
 		<tickerType>Rare</tickerType> <!-- 1 rare tick = 250 ticks -->
 		<comps>
 			<li Class="CompProperties_HeatPusher">
-				<heatPerSecond>12</heatPerSecond>
+				<heatPerSecond>9</heatPerSecond>
 			</li>
 			<li Class="CompProperties_Power">
 				<compClass>CompPowerPlant</compClass>
@@ -89,7 +89,9 @@
 	<ThingDef ParentName="BuildingBase">
 		<defName>PM_Reactor</defName>
 		<label>nuclear reactor</label>
-		<description>A compact-designed full automatic nuclear reactor for the far-colony base, very reliable in safety and stability.</description> <!-- todo improve, notamment pour la desctruction -->
+		<description>A compact, fully automated fission reactor built for remote colonies. Under normal conditions, it delivers a steady, high-density energy supply with remarkable efficiency for its size.
+			\nIts power output scales with the amount of fuel rods loaded, producing up to 30,000W with a full load of 6 enriched uranium fuel rods. However, it requires careful management to avoid overheating and it cannot be turned off on demand.
+			\nIf the reactor sustains severe damage or loses adequate cooling, the reaction can spiral out of control. A full meltdown would release lethal radiation and reduce the core to molten corium — a highly radioactive mass that remains behind as a dangerous, irradiating remnant after the reactor itself has failed.</description>
 		<thingClass>VEF.Buildings.SwappableBuilding</thingClass>
 		<graphicData>
 			<texPath>ProjectManhattan/Building/NuclearReactor</texPath>
@@ -128,10 +130,11 @@
 		<comps>
 			<li Class="CompProperties_Power">
 				<compClass>ProjectManhattan.CompPowerPlantNuclear</compClass>
-				<!-- 5000W power production for each fuel rod -->
+				<!-- 5000W power production for each fuel rod, refered to in the mod description -->
 				<basePowerConsumption>-5000</basePowerConsumption>
 				<transmitsPower>true</transmitsPower>
 			</li>
+			<!--<li Class="CompProperties_Flickable"/>-->
 			<li Class="CompProperties_Breakdownable"/>
 			<li Class="CompProperties_Refuelable">
 				<compClass>ProjectManhattan.CompRefuelableScaledConsumption</compClass>
@@ -155,7 +158,7 @@
 			</li>
 			<li Class="CompProperties_HeatPusher">
 				<compClass>CompHeatPusherPowered</compClass>
-				<heatPerSecond>70</heatPerSecond>
+				<heatPerSecond>75</heatPerSecond>
 			</li>
 			<li Class="ProjectManhattan.CompProperties_TriggerSwap">
 				<!-- Damage trigger -->
@@ -164,14 +167,14 @@
 
 				<!-- Temperature trigger -->
 				<enableTemperatureTrigger>true</enableTemperatureTrigger>
-				<temperatureThreshold>130</temperatureThreshold>
+				<temperatureThreshold>140</temperatureThreshold>
 				<temperatureWarningOffset>40</temperatureWarningOffset>
 				<checkIntervalTicks>250</checkIntervalTicks>
 
 				<!-- Warning letter -->
 				<temperatureWarningLabelKey>ProjectManhattan.MeltdownWarningLetterLabel</temperatureWarningLabelKey>
 				<temperatureWarningTextKey>ProjectManhattan.MeltdownWarningLetterText</temperatureWarningTextKey>
-				<temperatureWarningLetterDef>ThreatSmall</temperatureWarningLetterDef>
+				<temperatureWarningLetterDef>ThreatBig</temperatureWarningLetterDef>
 
 				<!-- Meltdown letter -->
 				<temperatureThresholdLabelKey>ProjectManhattan.MeltdownLetterLabel</temperatureThresholdLabelKey>
@@ -186,7 +189,7 @@
 		<modExtensions>
 			<li Class="VEF.Buildings.SwappableBuildingDetails">
 				<buildingLeft>PM_DamagedReactor</buildingLeft>
-				<deconstructSound>BuildingDestroyed</deconstructSound>
+				<deconstructSound>BuildingDestroyed_Metal_Big</deconstructSound>
 			</li>
 		</modExtensions>
 
@@ -210,9 +213,8 @@
         <defName>PM_DamagedReactor</defName>
         <label>damaged nuclear reactor</label>
         <description>&lt;i&gt;&lt;color=#ff5959&gt;Approach with extreme caution.&lt;/color&gt;&lt;/i&gt;
-			\nA damaged nuclear reactor that is still producing radiation. It is dangerous to approach and should be dismantled or sealed in a safe, roofed structure.
 			\nThis reactor has suffered irreversible core damage. Its fuel has melted and pooled into unstable corium within the containment shell, continuing to emit intense radiation and residual decay heat.
-			\nThe exposed core releases lethal levels of radiation, with intensity increasing with proximity. It should only be approached with proper protective gear, and dismantled or sealed in a safe, roofed structure to contain the radiation.
+			\nThe exposed core releases lethal amounts of radiation, with intensity rising sharply at close range. It should only be approached with proper protective gear, and dismantled or sealed in a safe, roofed structure to contain the radiation.
 			\nEmits deadly amounts of radiation and should only be approached with proper protective gear. Radiation decreases with distance.</description>
 		<statBases>
 			<Beauty>-100</Beauty>
@@ -230,22 +232,22 @@
         
         <tickerType>Rare</tickerType> <!-- 1 hour = 2500 ticks = 10 rare ticks -->
         <comps>
-			<!-- So hot that it will be necessary to break open the building and release radiation across a large area -->
+			<!-- So hot that it will be necessary to break open the building and release radiation across a large area in order to deconstruct it -->
 			<li Class="CompProperties_HeatPusher">
 				<heatPerSecond>120</heatPerSecond>
 			</li>
-            <li Class="ProjectManhattan.CompProperties_CompCauseHediffSeverity_AoE"> <!-- todo adjust -->
+            <li Class="ProjectManhattan.CompProperties_CompCauseHediffSeverity_AoE">
                 <hediff>PM_RadiationBuildup</hediff>
 
                 <checkInterval>1</checkInterval>
-                <severityStart>0.02</severityStart>
-                <severityIncrement>0.02</severityIncrement>
+                <severityStart>0.05</severityStart>
+                <severityIncrement>0.05</severityIncrement>
 				<useToxicResistance>true</useToxicResistance>
 
 				<sameRoofedRoomOnly>true</sameRoofedRoomOnly>
 
                 <severityFalloff>true</severityFalloff>
-                <minFullSeverityRadius>5</minFullSeverityRadius>
+                <minFullSeverityRadius>6</minFullSeverityRadius>
                 <range>21</range>
             </li>
 		</comps>

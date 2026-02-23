@@ -91,9 +91,9 @@
   </ResearchProjectDef>
 
   <ResearchProjectDef>
-    <defName>PM_MilitaryApplications</defName> <!-- todo ameliorer tous les noms et lables ect... -->
-    <label>militarized applications</label> <!-- TODO-->
-    <description>TODO</description> <!-- TODO-->
+    <defName>PM_MilitaryApplications</defName>
+    <label>militarized applications</label>
+    <description>Research military applications for depleted uranium recovered from enrichment. Enables fabrication of depleted uranium rounds used by powerful marauder railgun turrets, leveraging high density for superior armor penetration and devastating firepower.</description>
     <baseCost>2000</baseCost>
     <techLevel>Industrial</techLevel>
     <tab>PM_NuclearResearch</tab>
@@ -108,9 +108,9 @@
   </ResearchProjectDef>
 
   <ResearchProjectDef>
-    <defName>PM_NuclearWeapon</defName> <!-- todo ameliorer tous les noms et lables ect... -->
-    <label>tactical nuclear weapons</label> <!-- TODO-->
-    <description>TODO</description> <!-- TODO-->
+    <defName>PM_NuclearWarhead</defName>
+    <label>tactical nuclear warhead</label>
+    <description>Research into the fabrication of rudimentary tactical nuclear warheads using military-grade uranium, thus bringing devastation to the rim.</description>
     <baseCost>4000</baseCost>
     <techLevel>Industrial</techLevel>
     <tab>PM_NuclearResearch</tab>
@@ -127,7 +127,7 @@
   <ResearchProjectDef>
     <defName>PM_RadiationProtection</defName>
     <label>radiation protection</label>
-    <description>Research into medical treatments for radiation exposure, specifically the production of potassium iodide.</description> <!-- TODO-->
+    <description>Develop advanced protective gear for environmental hazards and medical treatments for radiation exposure, specifically the production of potassium iodide. Essential for safely handling radioactive materials and mitigating the risks of nuclear energy.</description>
     <baseCost>2000</baseCost>
     <techLevel>Industrial</techLevel>
     <tab>PM_NuclearResearch</tab>

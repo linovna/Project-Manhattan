@@ -23,8 +23,8 @@
         </building>
         <constructEffect>ConstructMetal</constructEffect>
         <comps>
-            <li Class="CompProperties_Breakdownable" />
-            <li Class="CompProperties_Flickable" />
+            <li Class="CompProperties_Breakdownable"/>
+            <li Class="CompProperties_Flickable"/>
         </comps>
     </ThingDef>
 
@@ -34,7 +34,7 @@
 		<label>operate uranium processing plant</label>
 		<giverClass>WorkGiver_DoBill</giverClass>
 		<workType>Crafting</workType>
-		<priorityInType>110</priorityInType> <!-- TODO: value -->
+		<priorityInType>110</priorityInType>
 		<fixedBillGiverDefs>
 			<li>PM_ProcessingPlant</li>
 		</fixedBillGiverDefs>
@@ -114,7 +114,7 @@
 		<label>Operate Machine</label>
 		<giverClass>Fortified.WorkGiver_DoAutonomousBill</giverClass>
 		<workType>Crafting</workType>
-		<priorityInType>140</priorityInType> <!-- TODO: value -->
+		<priorityInType>120</priorityInType>
 		<fixedBillGiverDefs>
 			<li>PM_Calutron</li>
 		</fixedBillGiverDefs>

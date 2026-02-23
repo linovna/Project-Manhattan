@@ -150,7 +150,7 @@
     <graphicData>
       <texPath>ProjectManhattan/Things/NeutronSource</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>0.8</drawSize> <!-- Todo -->
+      <drawSize>0.8</drawSize>
     </graphicData>
     <soundInteract>Metal_Drop</soundInteract>
     <soundDrop>Standard_Drop</soundDrop>

@@ -40,8 +40,10 @@ Divers :
 
 /Réincorpoer la Lathe table du mod Nuclear Down (ou autre table de crafting) au besoin.
 
-Faire un batiment "fundamental physics research station" similaire au multi-analizer nécessaire pour débloquer les recherches nucléaires.
+/Faire un batiment "fundamental physics research station" similaire au multi-analizer nécessaire pour débloquer les recherches nucléaires.
 
+Il faut encore tester et éprouver la temp de meltdown du réacteur et la quantité de heatPushed pour équilibrer difficulté a garder la piece a temperature ambiante/faiblesse face aux feux et raids pouvant détruire les climatiseurs/danger du réacteur
+Le taux d'irradion du damaged reactor et temps de travail pour déblayer sont aussi a paufiner.
 
 -------------------------------------------------------------------------------------
 
@@ -85,7 +87,7 @@ changer ses couts si le mod rimfeller est la
 
 faire un systeme hybride pour l explosion nucleaire qui supprime tous les objets dans un petit rayons, puis qui lance les autres explosions, cela permetterait de ne pas faire des deux core explosions et ce serait plus optimisé
 
-corriger toutes les erreurs jaunes des logs
+patch toutes les sources de ToxicEnvironmentResistance pour les nerf
 
 ------------------
 

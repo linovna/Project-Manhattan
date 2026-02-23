@@ -86,22 +86,6 @@
       <li>
         <filter>
           <thingDefs>
-            <li>Uranium</li>
-          </thingDefs>
-        </filter>
-        <count>50</count>
-      </li>
-      <li>
-        <filter>
-          <thingDefs>
-            <li>Neutroamine</li>
-          </thingDefs>
-        </filter>
-        <count>10</count>
-      </li>
-      <li>
-        <filter>
-          <thingDefs>
             <li>PM_Yellowcake</li>
           </thingDefs>
         </filter>
@@ -150,7 +134,7 @@
       <Intellectual>12</Intellectual>
     </skillRequirements>
     <workSkill>Intellectual</workSkill>
-    <researchPrerequisite>PM_NuclearWeapon</researchPrerequisite>
+    <researchPrerequisite>PM_NuclearWarhead</researchPrerequisite>
   </RecipeDef>
 
   <!-- ======== Tactical Nuclear Warhead ======== -->
@@ -201,7 +185,7 @@
     </skillRequirements>
     <workSkill>Crafting</workSkill>
     <displayPriority>100</displayPriority>
-    <researchPrerequisite>PM_NuclearWeapon</researchPrerequisite>
+    <researchPrerequisite>PM_NuclearWarhead</researchPrerequisite>
   </RecipeDef>
 
   <!-- ======== Depleted Uranium Round ======== -->
@@ -250,7 +234,7 @@
   <RecipeDef>
     <defName>PM_Make_NeutronSource</defName>
     <label>make neutron source</label>
-    <description>Craft a neutron source for use in advanced scientific applications.</description> <!-- TODO -->
+    <description>Craft a highly radioactive neutron source used in various scientific and industrial applications across the galaxy, although it is more commonly used as a torture device in Rimworlds.</description>
     <jobString>crafting a neutron source</jobString>
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
     <effectWorking>Cook</effectWorking>
