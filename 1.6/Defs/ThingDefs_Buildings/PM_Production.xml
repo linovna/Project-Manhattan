@@ -174,11 +174,6 @@
 		<minifiedDef />
 		<constructionSkillPrerequisite>8</constructionSkillPrerequisite>
 		<comps>
-			<li Class="CompProperties_HeatPusher"> <!-- TODO same -->
-				<compClass>CompHeatPusherPowered</compClass>
-				<heatPerSecond>300</heatPerSecond> <!-- TODO TESTTT value -->
-				<heatPushMaxTemperature>17</heatPushMaxTemperature>
-			</li>
 			<li Class="CompProperties_Glower">
 				<glowRadius>7</glowRadius>
 				<glowColor>(255,150,100,0)</glowColor>

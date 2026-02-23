@@ -38,21 +38,10 @@ Compatibilité avec Combat Extended.
 
 Divers :
 
-hazmat ou HAZMAT
-
-nuclear container ?
-
-texture plus simpliste, avec moins de details pour la neutron source ?
-
 /Réincorpoer la Lathe table du mod Nuclear Down (ou autre table de crafting) au besoin.
 
 Faire un batiment "fundamental physics research station" similaire au multi-analizer nécessaire pour débloquer les recherches nucléaires.
 
-Refaire textures et safe storage.
-
-Potentiellement ajouter du MOX, peu d'intérêt pour le gameplay.
-
-NOTE : penser a utiliser le excel pour l'équilibrage des prix et coûts
 
 -------------------------------------------------------------------------------------
 
@@ -60,21 +49,11 @@ Bordel :
 
 mod icon et preview
 
-nuke container texture for neutron source ?
-
 reverifier la dependance a VFE
 
-explosion de la nuke au sol cause t elle des radiations ?
-
-afficher le pourcentage pour la radiation sickness
-
-tester le heat des calutron on dirait qu il y a rien
-
-tablets textures
-tabs recipe
-tabs tech
-
 ajouter painkillers
+
+refaire l'icone du mod
 
 tester le mod sans biotech (j ai enlevé une condition pr biotech dans HediffComp_ImmunizableRadiationFallout)
 
@@ -90,20 +69,11 @@ ajouter la suggestion steam pour le mod des genes
 et retirer awful social des dwarfs dans xenogenesis 2
 tester et commenter le mod Research Tree (Continued) Forked
 
-parametres comme spawn filth a ne pas heriter de l explosion principale
-
-tester la decroissance de hediff aoe selon la range, et test aussi pour pawn porté
-
 tester si CE Tweaks est obselete et si CE support vehicules
 
 mettre toutes les textures en 128x128 minimum
 
-harmoniser la qualité de toutes les textures
-
 modifier texture de neutron source pour en changer la couleur pour plus de coherence graphique du mod
-
-test si un mec avec toxResist = 1 attrape le hediff, que ce soit buildup ou sickness
---->>> oui il apparait 1ms et disparait aussitot avec le wasterat, corriger pour que l'hediff ne soit pas ajouté si le facteur est de 0
 
 Hazamt suit de VE armors --> affecte ToxicEnvironmentResistance mais pas ToxicResistance
 
@@ -112,23 +82,14 @@ patch hazmat et tox mask
 hazmat suit uniquement si le mod VEA n'est pas la
 changer ses couts si le mod rimfeller est la
 
-actuellement il suffit de mettre une combi hazmat sur un malade pour arreter la radiation sickness -> la combi devrait donner de la ToxicEnvironmentResistance mais pas de ToxicResistance
 
+faire un systeme hybride pour l explosion nucleaire qui supprime tous les objets dans un petit rayons, puis qui lance les autres explosions, cela permetterait de ne pas faire des deux core explosions et ce serait plus optimisé
 
-fonctionne si hidden ?
-radiation du fallout a le % ? 
-pourquoi pas merge les deux?
-rtg devrait pas fonctionner s il fait trop chaud
+corriger toutes les erreurs jaunes des logs
 
-temperature calutron
-
-temperature doit etre elevee / roof doit etre necessaire pour garder temp autour du damaged reactor / review les options du CompProperties_CompCauseHediffSeverity_AoE -> room (avec et sans roof) et sans room
-check temp max atteinte par le damaged recator
-
-vfx lors de la destruction du reacteur (+ explosion?)
 ------------------
 
-Equilibrage 
+Notes concernant l'equilibrage :
 
 + d'une nuke
 Prix en materiaux raisonnable
@@ -140,3 +101,5 @@ Radiation fallout pendant plusieurs jours
 Zone de radiations dangereuses large -> utilisation difficile si l'ennemi est proche
 Cratère radioactif, difficile de s'en débarasser
 Destruction totale du loot -> certes on élimne la menace, mais on n'y gagne aucune richesse contrairement à la méthode classique
+
+Penser a utiliser le excel pour l'équilibrage des prix et coûts
