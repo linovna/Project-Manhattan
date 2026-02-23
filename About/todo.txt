@@ -1,6 +1,6 @@
 -------------------------------------------------------------------------------------
 
-Pour la cooling tower :
+/Pour la cooling tower :
 
 Calquer sur Rimatomics pour ajouter un effet de fumée.
 Refaire la texture pour être plus vanilla friendly et cohérent avec les autres textures du mod (retirer cette texture de béton moche).
@@ -12,22 +12,6 @@ Si on atteint 80% de la capacité de stockage de vapeur, le réacteur est ralent
 Si on atteint 90%, il est encore plus ralenti.
 A 100% de vapeur sotockée il s'arrête.
 A chaque stade un message WARNING est ajouté dans son inspect string pour informer le jouer que le réacteur est bridé. 
-
--------------------------------------------------------------------------------------
-
-Pour le meltdown :
-
-Regarder comment fonctionne le meltdown du réacteur nucléaire de VE Power : décompiler le comps "CompPowerPlantNuclear"
-
-Utiliser VE Framework pour swap le réacteur avec un nouveau building "damaged reactor" grace a "VEF.Buildings.SwappableBuildingDetails" (modExtensions).
-
-Ce "damaged reactor" cause un hediff de radiation grace à "VFECore.CompProperties_CustomCauseHediff_AoE" (comps).
-
-Cdcher ce "damaged reactor" de la Architect tab grâce à "VEF.Buildings.HiddenDesignatorsDef" (defs).
-
-Ajouter une condition meteo "radioactive fallout" en cas d'incident nucleaire.
-Regarder comment fonctionne le "radioactive fog" de VE Power et la "Tox Rain" de Core.
-La "Tox Rain" est intéressante car elle envoie un message d'alerte et le "radioactive for" est intéressant pour ces conditions de déclanchement.
 
 -------------------------------------------------------------------------------------
 

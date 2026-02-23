@@ -28,8 +28,8 @@
             <li Class="ProjectManhattan.CompProperties_CompCauseHediffSeverity_AoE">
                 <hediff>PM_RadiationBuildup</hediff>
                 <checkInterval>4</checkInterval>  <!-- 5 rare ticks = 1/2 hour, high check interval meaning you could pass by uninjured, or be instantly affected if unlucky -->
-                <severityStart>0.02</severityStart>
-                <severityIncrement>0.02</severityIncrement>
+                <severityStart>0.025</severityStart>
+                <severityIncrement>0.025</severityIncrement>
                 <severityFalloff>true</severityFalloff>
                 <minFullSeverityRadius>12</minFullSeverityRadius>
                 <useToxicResistance>true</useToxicResistance>

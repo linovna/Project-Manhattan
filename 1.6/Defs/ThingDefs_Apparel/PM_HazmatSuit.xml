@@ -13,19 +13,19 @@
 		<techLevel>Industrial</techLevel>
 		<tradeability>Sellable</tradeability>
 		<generateCommonality>0.1</generateCommonality>
-		<costStuffCount>35</costStuffCount> <!-- todo -->
-		<costList> <!-- todo -->
+		<costStuffCount>35</costStuffCount>
+		<costList>
 			<MedicineIndustrial>2</MedicineIndustrial>
 			<ComponentIndustrial>2</ComponentIndustrial>
 		</costList>
 		<stuffCategories>
 			<li>Fabric</li>
 		</stuffCategories>
-		<statBases> <!-- todo -->
-			<MaxHitPoints>50</MaxHitPoints>
+		<statBases>
+			<MaxHitPoints>80</MaxHitPoints>
 			<WorkToMake>3500</WorkToMake>
 			<Mass>2</Mass>
-			<StuffEffectMultiplierArmor>0.04</StuffEffectMultiplierArmor>
+			<StuffEffectMultiplierArmor>0.1</StuffEffectMultiplierArmor>
 			<StuffEffectMultiplierInsulation_Cold>1.2</StuffEffectMultiplierInsulation_Cold>
 			<StuffEffectMultiplierInsulation_Heat>1.4</StuffEffectMultiplierInsulation_Heat>
 			<EquipDelay>10</EquipDelay>
@@ -80,19 +80,19 @@
 		<techLevel>Industrial</techLevel>
 		<tradeability>Sellable</tradeability>
 		<generateCommonality>0.1</generateCommonality>
-		<costStuffCount>100</costStuffCount> <!-- todo -->
-		<costList> <!-- todo -->
+		<costStuffCount>80</costStuffCount>
+		<costList>
 			<Steel>30</Steel>
 			<ComponentIndustrial>4</ComponentIndustrial>
 		</costList>
 		<stuffCategories>
 			<li>Fabric</li>
 		</stuffCategories>
-		<statBases> <!-- todo -->
-			<MaxHitPoints>50</MaxHitPoints>
+		<statBases>
+			<MaxHitPoints>140</MaxHitPoints>
 			<WorkToMake>48000</WorkToMake>
 			<Mass>14</Mass>
-			<StuffEffectMultiplierArmor>0.04</StuffEffectMultiplierArmor>
+			<StuffEffectMultiplierArmor>0.1</StuffEffectMultiplierArmor>
 			<StuffEffectMultiplierInsulation_Cold>2</StuffEffectMultiplierInsulation_Cold>
 			<StuffEffectMultiplierInsulation_Heat>2</StuffEffectMultiplierInsulation_Heat>
 			<EquipDelay>15</EquipDelay>

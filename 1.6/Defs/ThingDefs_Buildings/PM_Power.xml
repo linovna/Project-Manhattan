@@ -240,8 +240,8 @@
                 <hediff>PM_RadiationBuildup</hediff>
 
                 <checkInterval>1</checkInterval>
-                <severityStart>0.05</severityStart>
-                <severityIncrement>0.05</severityIncrement>
+                <severityStart>0.06</severityStart>
+                <severityIncrement>0.06</severityIncrement>
 				<useToxicResistance>true</useToxicResistance>
 
 				<sameRoofedRoomOnly>true</sameRoofedRoomOnly>

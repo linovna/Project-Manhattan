@@ -20,7 +20,7 @@
 		</li>
 	</modDependencies>
 	<packageId>seromas.ProjectManhattan</packageId>
-	<modVersion>1.7.0</modVersion>
+	<modVersion>1.7.1</modVersion>
 	<description>Project Manhattan brings the atom to the Rim — with all the promise and all the horror that comes with it.
 		\nBuild and operate automated nuclear reactors to power large colonies with stable, high-output electricity. Process and enrich uranium to produce reactor fuel, deploy RTGs for long-lasting passive power, and manage a complete radiation system including exposure, contamination, shielding, and sickness.
 		\nDevelop defenses using depleted uranium munitions; and tactical nuclear warheads to vaporize enemies at the cost of great environmental and health hazards.
