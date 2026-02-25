@@ -32,7 +32,7 @@
         <costList>
             <Steel>300</Steel>
             <Plasteel>80</Plasteel>
-            <PM_DepletedUranium>20</PM_DepletedUranium>
+            <PM_DepletedUranium>40</PM_DepletedUranium>
             <ComponentSpacer>2</ComponentSpacer>
         </costList>
         <comps>
@@ -98,21 +98,21 @@
             <Flammability>0</Flammability>
         </statBases>
         <verbs>
-        <li>
-            <verbClass>Verb_Shoot</verbClass>
-            <defaultProjectile>PM_Bullet_DURound</defaultProjectile>
-            <warmupTime>0</warmupTime>
-            <minRange>9.9</minRange>
-            <range>47.9</range>
-            <burstShotCount>2</burstShotCount>
-            <soundCast>PM_MarauderPulse</soundCast>
-            <soundCastTail>PM_MarauderPulseTail</soundCastTail>
-            <muzzleFlashScale>22</muzzleFlashScale>
-            <consumeFuelPerShot>1</consumeFuelPerShot>
-            <forcedMissRadius>0.65</forcedMissRadius>
-            <ticksBetweenBurstShots>15</ticksBetweenBurstShots>
-            <ai_AvoidFriendlyFireRadius>2</ai_AvoidFriendlyFireRadius>
-        </li>
+            <li>
+                <verbClass>Verb_Shoot</verbClass>
+                <defaultProjectile>PM_Bullet_DURound</defaultProjectile>
+                <warmupTime>0</warmupTime>
+                <minRange>9.9</minRange>
+                <range>47.9</range>
+                <burstShotCount>2</burstShotCount>
+                <soundCast>PM_MarauderPulse</soundCast>
+                <soundCastTail>PM_MarauderPulseTail</soundCastTail>
+                <muzzleFlashScale>22</muzzleFlashScale>
+                <consumeFuelPerShot>1</consumeFuelPerShot>
+                <forcedMissRadius>0.65</forcedMissRadius>
+                <ticksBetweenBurstShots>15</ticksBetweenBurstShots>
+                <ai_AvoidFriendlyFireRadius>2</ai_AvoidFriendlyFireRadius>
+            </li>
         </verbs>
     </ThingDef>
 

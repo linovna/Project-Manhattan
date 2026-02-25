@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+    <!-- ======== HAZMAT Suit ======== -->
+    <Operation Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="PM_Apparel_HAZMATSuit"]/statBases</xpath>
+        <value>
+            <Bulk>10</Bulk>
+            <WornBulk>4</WornBulk>
+        </value>
+    </Operation>
+
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="PM_Apparel_HAZMATSuit"]/statBases/StuffEffectMultiplierArmor</xpath>
+        <value>
+            <StuffEffectMultiplierArmor>10</StuffEffectMultiplierArmor> <!-- todo : tester et comparer, est ce aberrant ? -->
+        </value>
+    </Operation>
+
+    <Operation Class="PatchOperationRemove">
+        <xpath>Defs/ThingDef[defName="PM_Apparel_HAZMATSuit"]/equippedStatOffsets/MoveSpeed</xpath> <!-- todo : tester, le bulk compense bien en faisant perdre de la ms ? -->
+    </Operation>
+
+    <Operation Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="PM_Apparel_HAZMATSuit"]/apparel/bodyPartGroups</xpath>
+        <value>
+            <li>Hands</li>
+            <li>Feet</li>
+        </value>
+    </Operation>
+
+    <!-- ======== HAZMAT Mask ======== -->
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="PM_Headgear_HAZMATMask"]/statBases/StuffEffectMultiplierArmor</xpath>
+        <value>
+            <StuffEffectMultiplierArmor>5</StuffEffectMultiplierArmor> <!-- todo : tester et comparer, est ce aberrant ? -->
+            <Bulk>6</Bulk>
+            <WornBulk>1.5</WornBulk>
+        </value>
+    </Operation>
+
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="PM_Headgear_HAZMATMask"]/equippedStatOffsets/WorkSpeedGlobal</xpath>
+        <value>
+            <SmokeSensitivity>-1</SmokeSensitivity> <!-- todo : plus de penalite de work speed ? -->
+        </value>
+    </Operation>
+
+    <Operation Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="PM_Headgear_HAZMATMask"]/apparel/layers</xpath>
+        <value>
+            <li>StrappedHead</li>
+        </value>
+    </Operation>
+
+</Patch>

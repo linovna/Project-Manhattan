@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<loadFolders>
+	<v1.6>
+		<!-- Core Files -->
+		<li>/</li>
+        <li>1.6</li>
+		<!-- Mod Patches -->
+		<li IfModActive="CETeam.CombatExtended">ModPatches/Combat Extended</li>
+		<li IfModActive="VanillaExpanded.VARME">ModPatches/Vanilla Armour Expanded</li>
+	</v1.6>
+</loadFolders>

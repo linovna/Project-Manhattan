@@ -43,6 +43,16 @@ Is Marauder turret too accurate ?
 
 Bordel :
 
+-----
+CE autocannon turret so inacurate a patch (sights efficiency ? shooting accuracy peut tirer que 10 fois?ShootingAccuracyTurret non modif par CE?)
+changer marauder desc for ce patch to talk about power consuption, night vision accuracy ect
+bulk composants 1 -> 0.5
+-----
+patch CE embrasures
+-----
+CE et VE Security incompatibles
+-----
+
 tester le mod sans biotech (j ai enlevé une condition pr biotech dans HediffComp_ImmunizableRadiationFallout)
 
 verifier que l'incident contamination rad fonctionne bien

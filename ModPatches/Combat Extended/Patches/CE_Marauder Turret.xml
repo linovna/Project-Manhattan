@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+    <!-- ======== Marauder : General Stats ======== -->
+    <!-- Patch inspired by CE uranium slug turret and autocannon turret patches -->
+
+    <Operation Class="PatchOperationRemove">
+        <xpath>Defs/ThingDef[defName="PM_MarauderTurret"]/comps/li[@Class="CompProperties_Explosive"]</xpath>
+    </Operation>
+
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="PM_MarauderTurret"]/comps/li[@Class="CompProperties_Refuelable"]/fuelCapacity</xpath>
+        <value>
+            <fuelCapacity>40</fuelCapacity> <!-- from 60 -->
+        </value>
+    </Operation>
+
+    <Operation Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="PM_MarauderTurret"]</xpath>
+        <value>
+            <fillPercent>0.85</fillPercent>
+        </value>
+    </Operation>
+
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="PM_MarauderTurret"]/comps/li[@Class="CompProperties_Power"]</xpath>
+        <value>
+            <li Class="CompProperties_Power">
+                <compClass>CompPowerTrader</compClass>
+                <basePowerConsumption>900</basePowerConsumption> <!-- 150W to 500W for CE slug turret patch -->
+            </li>
+        </value>
+    </Operation>
+
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="PM_MarauderTurret"]/statBases/MaxHitPoints</xpath>
+        <value>
+            <MaxHitPoints>710</MaxHitPoints> <!-- from 540 -->
+        </value>
+    </Operation>
+
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="PM_MarauderTurret"]/statBases/WorkToBuild</xpath>
+        <value>
+            <WorkToBuild>50000</WorkToBuild>
+        </value>
+    </Operation>
+
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="PM_MarauderTurret"]/costList</xpath>
+        <value>
+            <costList>
+                <Steel>465</Steel>
+                <Plasteel>100</Plasteel>
+                <PM_DepletedUranium>40</PM_DepletedUranium>
+                <ComponentSpacer>2</ComponentSpacer>
+            </costList>
+        </value>
+    </Operation>
+
+    <!-- ======== Marauder : Accuracy ======== -->
+
+    <Operation Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="PM_MarauderTurret"]/statBases</xpath>
+        <value>
+            <AimingAccuracy>0.75</AimingAccuracy>
+            <NightVisionEfficiency>0.5</NightVisionEfficiency>
+        </value>
+    </Operation>
+
+    <Operation Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="PM_MarauderTurret"]</xpath>
+        <value>
+            <thingClass>CombatExtended.Building_TurretGunCE</thingClass>
+        </value>
+    </Operation>
+
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="PM_MarauderTurret"]/statBases/ShootingAccuracyTurret</xpath>
+        <value>
+            <ShootingAccuracyTurret>1.5</ShootingAccuracyTurret>
+        </value>
+    </Operation>
+
+    <!--<Operation Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="Turret_Sniper"]/building/turretBurstCooldownTime</xpath>
+        <value>
+            <turretBurstCooldownTime>1.0</turretBurstCooldownTime>
+        </value>
+    </Operation>-->
+
+    <!-- ======== Marauder : Range ======== -->
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="PM_Gun_MarauderTurret"]/verbs/li/range</xpath>
+        <value>
+            <range>86</range>
+        </value>
+    </Operation>
+
+    <!-- ======== Depleted Uranium Round ======== -->
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="PM_Bullet_DURound"]/projectile</xpath>
+        <value>
+            <projectile>
+                <damageDef>Bomb</damageDef>
+                <damageAmountBase>120</damageAmountBase>            <!-- damage x3 -->
+                <stoppingPower>0.8</stoppingPower>
+                <armorPenetrationBase>25</armorPenetrationBase>     <!-- todo : test and adjust -->
+                <speed>120</speed>                                  <!-- usually CE patches increase projectile speed, I didn't do it here -->
+                <explosionRadius>1.9</explosionRadius>
+                <explosionChanceToStartFire>0.1</explosionChanceToStartFire>
+            </projectile>
+        </value>
+    </Operation>
+
+</Patch>
