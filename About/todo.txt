@@ -37,6 +37,8 @@ Développer un système hybride pour l'explosion nucléaire qui supprime tous le
 Il faut encore tester et éprouver la temp de meltdown du réacteur et la quantité de heatPushed pour équilibrer difficulté a garder la piece a temperature ambiante/faiblesse face aux feux et raids pouvant détruire les climatiseurs/danger du réacteur
 Le taux d'irradion du damaged reactor et temps de travail pour déblayer sont aussi a paufiner.
 
+Is Marauder turret too accurate ?
+
 -------------------------------------------------------------------------------------
 
 Bordel :
@@ -48,12 +50,7 @@ verifier que l'incident contamination rad fonctionne bien
 ajouter plus de tales pour les évenements et notifications comme : contracted radiation sickness, radiation buildup, nuke created a radioactive cloud -> fallout ...
 Actuellement je crois que les tales ne fonctionnent pas
 
-Hazamt suit de VE armors --> affecte ToxicEnvironmentResistance mais pas ToxicResistance
-
-patch hazmat de VEA
-hazmat suit uniquement si le mod VEA n'est pas la
-
-------------------
+-------------------------------------------------------------------------------------
 
 Notes concernant l'equilibrage :
 
@@ -70,7 +67,7 @@ Destruction totale du loot -> certes on élimne la menace, mais on n'y gagne auc
 
 Penser a utiliser le excel pour l'équilibrage des prix et coûts
 
-------------------
+-------------------------------------------------------------------------------------
 
 Hors-sujet :
 

@@ -125,7 +125,7 @@
             </li>
             <li>
                 <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-                <moteDef>PM_Mote_NukeFlash</moteDef>
+                <moteDef>PM_Mote_NukeFlash</moteDef> <!-- larger flash than nuke cloud's one -->
                 <scale>250~250</scale>
             </li>
             <li>
@@ -151,5 +151,5 @@
             </li>
         </children>
     </EffecterDef>
-
+    
 </Defs>

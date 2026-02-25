@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Patch>
+
+    <Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Vanilla Armour Expanded</li>
+		</mods>
+        <match Class="PatchOperationSequence">
+        <operations>
+
+            <li Class="PatchOperationRemove">
+                <xpath>/Defs/ThingDef[defName="VAE_Apparel_HAZMATSuit"]</xpath>
+            </li>
+
+            <li Class="PatchOperationRemove">
+                <xpath>/Defs/ThingDef[defName="VAE_Headgear_HAZMATMask"]</xpath>
+            </li>
+
+            <li Class="PatchOperationRemove">
+                <xpath>/Defs/ResearchProjectDef[defName="VAE_HazardProtection"]</xpath>
+            </li>
+
+        </operations>
+        </match>
+    </Operation>
+
+</Patch>
