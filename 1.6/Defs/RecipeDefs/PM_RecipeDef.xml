@@ -193,7 +193,7 @@
     <defName>PM_Make_DURound</defName>
     <label>make depleted uranium rounds x30</label>
     <description>Craft depleted uranium rounds for use in specialized weaponry.</description>
-    <jobString>crafting depleted uranium rounds</jobString>
+    <jobString>making depleted uranium rounds</jobString>
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
     <effectWorking>Cook</effectWorking>
     <soundWorking>Recipe_Machining</soundWorking>

@@ -53,6 +53,12 @@ patch CE embrasures
 CE et VE Security incompatibles
 -----
 
+utiliser <li IfModNotActive="Ludeon.RimWorld.Odyssey">CustomBiomes</li> pour la tourelle
+
+passer tous les work amount en multiple de 60 (work shown en secs ingame not ticks)
+
+patch delete duround classique si CE est la
+
 tester le mod sans biotech (j ai enlevé une condition pr biotech dans HediffComp_ImmunizableRadiationFallout)
 
 verifier que l'incident contamination rad fonctionne bien
