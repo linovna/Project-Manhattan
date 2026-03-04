@@ -55,6 +55,11 @@ patch CE embrasures
 -----
 CE et VE Security incompatibles
 -----
+90mm cannon shell de CE qui throw une error au cookoff
+-----
+incoherences dans les masses des armures de marine avec CE, et donc dans les debuff de vitesse
+-----
+
 
 utiliser <li IfModNotActive="Ludeon.RimWorld.Odyssey">CustomBiomes</li> pour la tourelle
 

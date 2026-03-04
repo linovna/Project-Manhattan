@@ -6,14 +6,30 @@
 		<mods>
 			<li>Biotech</li>
 		</mods>
-    <match Class="PatchOperationReplace">
-        <xpath>/Defs/ThingDef[defName="Apparel_GasMask"]/equippedStatOffsets</xpath>
+    <match Class="PatchOperationSequence">
+    <operations>
+
+      <li Class="PatchOperationReplace">
+        <xpath>/Defs/ThingDef[defName="Apparel_GasMask"]/equippedStatOffsets/ToxicEnvironmentResistance</xpath>
         <value>
-          <equippedStatOffsets>
-            <ToxicEnvironmentResistance>0.65</ToxicEnvironmentResistance> <!-- instead of 0.8 -->
-            <WorkSpeedGlobal>-0.05</WorkSpeedGlobal>
-          </equippedStatOffsets>
+          <ToxicEnvironmentResistance>0.65</ToxicEnvironmentResistance> <!-- instead of 0.8 -->
         </value>
+      </li>
+
+      <li Class="PatchOperationFindMod"> <!-- todo test avec et sans -->
+        <mods>
+          <li>Combat Extended</li>
+        </mods>
+
+        <nomatch Class="PatchOperationAdd">
+          <xpath>/Defs/ThingDef[defName="Apparel_GasMask"]/equippedStatOffsets</xpath>
+          <value>
+            <WorkSpeedGlobal>-0.05</WorkSpeedGlobal> <!-- If CE is on, then the "gas mask" hediff already reduces sight and other stats -->
+          </value>
+        </nomatch>
+      </li>
+
+    </operations>
     </match>
   </Operation>
 

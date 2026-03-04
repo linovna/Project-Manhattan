@@ -1,78 +1,12 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Defs>
 
-    <!-- ======== Hazmat Hood ======== -->
-    <ThingDef ParentName="HatMakeableBase">
-		<defName>PM_Headgear_HAZMATMask</defName>
-		<label>HAZMAT hood</label>
-		<description>A full head gas mask, which alongside the HAZMAT suit provides excellent protection from toxic and psychic effects.</description>
-		<graphicData>
-			<texPath>ProjectManhattan/Apparel/HAZMATMask/HAZMATMask</texPath>
-			<graphicClass>Graphic_Single</graphicClass>
-		</graphicData>
-		<techLevel>Industrial</techLevel>
-		<tradeability>Sellable</tradeability>
-		<generateCommonality>0.1</generateCommonality>
-		<costStuffCount>35</costStuffCount>
-		<costList>
-			<MedicineIndustrial>2</MedicineIndustrial>
-			<ComponentIndustrial>2</ComponentIndustrial>
-		</costList>
-		<stuffCategories>
-			<li>Fabric</li>
-		</stuffCategories>
-		<statBases>
-			<MaxHitPoints>80</MaxHitPoints>
-			<WorkToMake>3500</WorkToMake>
-			<Mass>2</Mass>
-			<StuffEffectMultiplierArmor>0.1</StuffEffectMultiplierArmor>
-			<StuffEffectMultiplierInsulation_Cold>1.2</StuffEffectMultiplierInsulation_Cold>
-			<StuffEffectMultiplierInsulation_Heat>1.4</StuffEffectMultiplierInsulation_Heat>
-			<EquipDelay>10</EquipDelay>
-		</statBases>
-		<equippedStatOffsets>
-			<PsychicSensitivity>-0.25</PsychicSensitivity>
-			<ToxicEnvironmentResistance>0.25</ToxicEnvironmentResistance>
-			<WorkSpeedGlobal>-0.1</WorkSpeedGlobal>
-		</equippedStatOffsets>
-		<thingCategories Inherit='False'>
-			<li>ArmorHeadgear</li>
-		</thingCategories>
-		<apparel>
-			<bodyPartGroups>
-				<li>Eyes</li>
-			</bodyPartGroups>
-			<wornGraphicPath>ProjectManhattan/Apparel/HAZMATMask/HAZMATMask</wornGraphicPath>
-			<layers>
-				<li>Overhead</li>
-			</layers>
-			<tags>
-				<li>SpacerMilitary</li>
-			</tags>
-			<defaultOutfitTags>
-				<li>Soldier</li>
-			</defaultOutfitTags>
-		</apparel>
-		<recipeMaker>
-			<researchPrerequisite>PM_RadiationProtection</researchPrerequisite>
-			<skillRequirements>
-				<Crafting>7</Crafting>
-			</skillRequirements>
-			<recipeUsers Inherit="False">
-				<li>FabricationBench</li>
-			</recipeUsers>
-		</recipeMaker>
-		<colorGenerator Class="ColorGenerator_StandardApparel"/>
-		<tradeTags>
-			<li>Armor</li>
-		</tradeTags>
-	</ThingDef>
-
     <!-- ======== Hazmat Suit ======== -->
     <ThingDef ParentName="ApparelMakeableBase">
 		<defName>PM_Apparel_HAZMATSuit</defName>
 		<label>HAZMAT suit</label>
-		<description>A full body, impermeable piece of protective equipment providing excellent protection against toxic and psychic effects.\n\nIt limits the movement and manipulation of the wearer as well as provides no defense against any form of attack.</description>
+		<description>A full body, impermeable piece of protective equipment providing excellent protection against toxic and psychic effects.
+			\nIt limits the movement and manipulation of the wearer as well as provides no defense against any form of attack.</description>
 		<graphicData>
 			<texPath>ProjectManhattan/Apparel/HAZMATSuit/HAZMATSuit</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
@@ -83,7 +17,7 @@
 		<costStuffCount>80</costStuffCount>
 		<costList>
 			<Steel>30</Steel>
-			<ComponentIndustrial>4</ComponentIndustrial>
+			<ComponentIndustrial>3</ComponentIndustrial>
 		</costList>
 		<stuffCategories>
 			<li>Fabric</li>
@@ -136,6 +70,73 @@
 		<colorGenerator Class="ColorGenerator_StandardApparel"/>
 		<tradeTags>
 			<li>HiTechArmor</li>
+			<li>Armor</li>
+		</tradeTags>
+	</ThingDef>
+
+	<!-- ======== Hazmat Hood ======== -->
+    <ThingDef ParentName="HatMakeableBase">
+		<defName>PM_Headgear_HAZMATMask</defName>
+		<label>HAZMAT hood</label>
+		<description>A full head gas mask, which alongside the HAZMAT suit provides excellent protection from toxic and psychic effects.</description>
+		<graphicData>
+			<texPath>ProjectManhattan/Apparel/HAZMATMask/HAZMATMask</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<techLevel>Industrial</techLevel>
+		<tradeability>Sellable</tradeability>
+		<generateCommonality>0.1</generateCommonality>
+		<costStuffCount>35</costStuffCount>
+		<costList>
+			<MedicineIndustrial>2</MedicineIndustrial>
+			<ComponentIndustrial>2</ComponentIndustrial>
+		</costList>
+		<stuffCategories>
+			<li>Fabric</li>
+		</stuffCategories>
+		<statBases>
+			<MaxHitPoints>80</MaxHitPoints>
+			<WorkToMake>3500</WorkToMake>
+			<Mass>2.5</Mass>
+			<StuffEffectMultiplierArmor>0.1</StuffEffectMultiplierArmor>
+			<StuffEffectMultiplierInsulation_Cold>1.2</StuffEffectMultiplierInsulation_Cold>
+			<StuffEffectMultiplierInsulation_Heat>1.4</StuffEffectMultiplierInsulation_Heat>
+			<EquipDelay>10</EquipDelay>
+		</statBases>
+		<equippedStatOffsets>
+			<PsychicSensitivity>-0.25</PsychicSensitivity>
+			<ToxicEnvironmentResistance>0.25</ToxicEnvironmentResistance>
+			<WorkSpeedGlobal>-0.1</WorkSpeedGlobal>
+		</equippedStatOffsets>
+		<thingCategories Inherit='False'>
+			<li>ArmorHeadgear</li>
+		</thingCategories>
+		<apparel>
+			<bodyPartGroups>
+				<li>Eyes</li>
+			</bodyPartGroups>
+			<wornGraphicPath>ProjectManhattan/Apparel/HAZMATMask/HAZMATMask</wornGraphicPath>
+			<layers>
+				<li>Overhead</li>
+			</layers>
+			<tags>
+				<li>SpacerMilitary</li>
+			</tags>
+			<defaultOutfitTags>
+				<li>Soldier</li>
+			</defaultOutfitTags>
+		</apparel>
+		<recipeMaker>
+			<researchPrerequisite>PM_RadiationProtection</researchPrerequisite>
+			<skillRequirements>
+				<Crafting>7</Crafting>
+			</skillRequirements>
+			<recipeUsers Inherit="False">
+				<li>FabricationBench</li>
+			</recipeUsers>
+		</recipeMaker>
+		<colorGenerator Class="ColorGenerator_StandardApparel"/>
+		<tradeTags>
 			<li>Armor</li>
 		</tradeTags>
 	</ThingDef>

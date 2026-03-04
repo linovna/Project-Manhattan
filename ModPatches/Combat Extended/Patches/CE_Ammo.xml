@@ -34,7 +34,7 @@
 		<value>
 
 		<ThingCategoryDef>
-			<defName>CEPM_AmmoDURound_Category</defName>
+			<defName>PM_Ammo_DURound_Category</defName>
 			<label>CATEGORY</label>
 			<parent>AmmoHighCaliber</parent>
 			<iconPath>UI/Icons/ThingCategories/CaliberHighCaliber</iconPath>
@@ -42,43 +42,43 @@
 
 		<!-- ==================== AmmoSet ========================== -->
 		<CombatExtended.AmmoSetDef>
-			<defName>CEPM_AmmoSet_MarauderTurret</defName>
+			<defName>PM_AmmoSet_MarauderTurret</defName>
 			<label>depleted uranium round</label>
 			<ammoTypes>
-				<CEPM_AmmoDURound>CEPM_Bullet_DURound</CEPM_AmmoDURound>
+				<PM_Ammo_DURound>PM_Bullet_DURound</PM_Ammo_DURound>
 			</ammoTypes>
 		</CombatExtended.AmmoSetDef>
 
 		<!-- ==================== Ammo ========================== -->
-
-		<ThingDef Class="CombatExtended.AmmoDef" ParentName="MediumAmmoBase"> <!-- todo modif stats heritees de ammobase -->
-			<defName>CEPM_AmmoDURound</defName>
+		<ThingDef Class="CombatExtended.AmmoDef" ParentName="MediumAmmoBase">
+			<defName>PM_Ammo_DURound</defName>
 			<label>depleted uranium round</label>
 			<description>Dense, armor-piercing ammunition made from depleted uranium. Extremely effective against hardened targets, but expensive to craft and heavy to transport.</description>
 			<graphicData>
 				<texPath>ProjectManhattan/Things/DURound</texPath>
 				<graphicClass>Graphic_StackCount</graphicClass>
+				<drawSize>0.9</drawSize>
 			</graphicData>
 			<statBases>
-				<Mass>0.254</Mass> <!-- todo augmenter mass et bulk-->
-				<Bulk>0.34</Bulk>
+				<MaxHitPoints>175</MaxHitPoints>
+				<Mass>4.8</Mass>
+				<Bulk>4.0</Bulk>
 			</statBases>
 			<tradeTags>
 				<li>CE_AutoEnableTrade</li>
 				<li>CE_AutoEnableCrafting</li>
 			</tradeTags>
 			<thingCategories>
-				<li>CEPM_AmmoDURound_Category</li>
+				<li>PM_Ammo_DURound_Category</li>
 			</thingCategories>
 			<stackLimit>80</stackLimit>
 			<ammoClass>RocketHEAT</ammoClass>
-			<cookOffProjectile>CEPM_Bullet_DURound</cookOffProjectile> <!-- todo : tester, est ce que ca fonctionne pour les cook off ? est ce abuse ?-->
+			<detonateProjectile>PM_Bullet_DURound</detonateProjectile>
 		</ThingDef>
 
 		<!-- ==================== Projectile ========================== -->
-
 		<ThingDef ParentName="BaseBulletCE">
-			<defName>CEPM_Bullet_DURound</defName>
+			<defName>PM_Bullet_DURound</defName>
 			<label>depleted uranium round</label>
 			<graphicData>
 				<texPath>ProjectManhattan/Projectile/DURound</texPath>
@@ -100,7 +100,6 @@
 				<dropsCasings>true</dropsCasings>
 				<casingMoteDefname>Fleck_BigShell</casingMoteDefname>
 				<casingFilthDefname>Filth_CannonAmmoCasings</casingFilthDefname>
-				<preExplosionSpawnSingleThingDef>Filth_BlastMark</preExplosionSpawnSingleThingDef> <!-- todo : ne fonctionne pas -->
 			</projectile>
 			<comps>
 				<li Class="CombatExtended.CompProperties_ExplosiveCE">
@@ -109,6 +108,7 @@
 
 					<explosiveRadius>1.9</explosiveRadius>
 					<applyDamageToExplosionCellsNeighbors>true</applyDamageToExplosionCellsNeighbors>
+					<preExplosionSpawnSingleThingDef>Filth_BlastMark</preExplosionSpawnSingleThingDef>
 				</li>
 				<li Class="CombatExtended.CompProperties_Fragments">
 					<fragments>
@@ -119,9 +119,8 @@
 		</ThingDef>
 
 		<!-- ==================== Recipes ========================== -->
-
 		<RecipeDef ParentName="AmmoRecipeBase">
-			<defName>MakeCEPM_AmmoDURound</defName>
+			<defName>MakePM_Ammo_DURound</defName>
 			<label>make depleted uranium round x20</label>
 			<description>Craft 20 depleted uranium rounds.</description>
 			<jobString>Making depleted uranium rounds.</jobString>
@@ -159,7 +158,7 @@
 				</li>
 			</ingredients>
 			<products>
-				<CEPM_AmmoDURound>20</CEPM_AmmoDURound>
+				<PM_Ammo_DURound>20</PM_Ammo_DURound>
 			</products>
 			<skillRequirements>
 				<Crafting>6</Crafting>

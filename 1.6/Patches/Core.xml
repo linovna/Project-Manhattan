@@ -34,7 +34,7 @@
   <Operation Class="PatchOperationReplace">
     <xpath>/Defs/ThingDef[defName="Apparel_ClothMask"]/equippedStatOffsets/ToxicEnvironmentResistance</xpath>
     <value>
-      <ToxicEnvironmentResistance>0.30</ToxicEnvironmentResistance> <!-- instead of 0.5 -->
+      <ToxicEnvironmentResistance>0.2</ToxicEnvironmentResistance> <!-- instead of 0.5 -->
     </value>
   </Operation>
 

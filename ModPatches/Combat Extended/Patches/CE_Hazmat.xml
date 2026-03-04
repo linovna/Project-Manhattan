@@ -5,20 +5,21 @@
     <Operation Class="PatchOperationAdd">
         <xpath>Defs/ThingDef[defName="PM_Apparel_HAZMATSuit"]/statBases</xpath>
         <value>
-            <Bulk>10</Bulk>
-            <WornBulk>4</WornBulk>
+            <Bulk>12</Bulk>
+            <WornBulk>8</WornBulk>
         </value>
     </Operation>
 
     <Operation Class="PatchOperationReplace">
         <xpath>Defs/ThingDef[defName="PM_Apparel_HAZMATSuit"]/statBases/StuffEffectMultiplierArmor</xpath>
         <value>
-            <StuffEffectMultiplierArmor>10</StuffEffectMultiplierArmor> <!-- todo : tester et comparer, est ce aberrant ? -->
+            <StuffEffectMultiplierArmor>5</StuffEffectMultiplierArmor>
         </value>
     </Operation>
 
+    <!-- Mass reduces the move speed with CE -->
     <Operation Class="PatchOperationRemove">
-        <xpath>Defs/ThingDef[defName="PM_Apparel_HAZMATSuit"]/equippedStatOffsets/MoveSpeed</xpath> <!-- todo : tester, le bulk compense bien en faisant perdre de la ms ? -->
+        <xpath>Defs/ThingDef[defName="PM_Apparel_HAZMATSuit"]/equippedStatOffsets/MoveSpeed</xpath>
     </Operation>
 
     <Operation Class="PatchOperationAdd">
@@ -33,9 +34,9 @@
     <Operation Class="PatchOperationReplace">
         <xpath>Defs/ThingDef[defName="PM_Headgear_HAZMATMask"]/statBases/StuffEffectMultiplierArmor</xpath>
         <value>
-            <StuffEffectMultiplierArmor>5</StuffEffectMultiplierArmor> <!-- todo : tester et comparer, est ce aberrant ? -->
+            <StuffEffectMultiplierArmor>3</StuffEffectMultiplierArmor>
             <Bulk>6</Bulk>
-            <WornBulk>1.5</WornBulk>
+            <WornBulk>3</WornBulk>
         </value>
     </Operation>
 
@@ -50,6 +51,48 @@
         <xpath>Defs/ThingDef[defName="PM_Headgear_HAZMATMask"]/apparel/layers</xpath>
         <value>
             <li>StrappedHead</li>
+        </value>
+    </Operation>
+
+    <Operation Class="PatchOperationReplace">
+		<xpath>Defs/ThingDef[defName="PM_Headgear_HAZMATMask"]/apparel/tags</xpath>
+        <value>
+            <tags>
+                <li>IndustrialMilitaryBasic</li>
+                <li>GasMask</li>
+            </tags>
+        </value>
+	</Operation>
+
+    <Operation Class="PatchOperationAddModExtension">
+		<xpath>Defs/ThingDef[defName="PM_Headgear_HAZMATMask"]</xpath>
+		<value>
+			<li Class="CombatExtended.ApparelHediffExtension">
+				<hediff>WearingGasMask</hediff>
+			</li>
+			<li Class="CombatExtended.ApparelDefExtension">
+				<isSoftArmor>true</isSoftArmor>
+			</li>
+			<li Class="CombatExtended.ApperalRenderingExtension">
+				<HideHair>true</HideHair>
+				<HideBeard>true</HideBeard>
+			</li>
+		</value>
+	</Operation>
+
+    <!-- ======== CE Gas Masks ======== -->
+    <!-- Masks from base game and CE have high ToxicEnvironmentResistance, blocking most of the incoming radiation so I decided to tone down all the values -->
+    <Operation Class="PatchOperationReplace">
+        <xpath>/Defs/ThingDef[defName="CE_Apparel_GasMask"]/equippedStatOffsets/ToxicEnvironmentResistance</xpath>
+        <value>
+            <ToxicEnvironmentResistance>0.65</ToxicEnvironmentResistance> <!-- instead of 0.8 -->
+        </value>
+    </Operation>
+
+    <Operation Class="PatchOperationReplace">
+        <xpath>/Defs/ThingDef[defName="CE_Apparel_ImprovGasMask"]/equippedStatOffsets/ToxicEnvironmentResistance</xpath>
+        <value>
+            <ToxicEnvironmentResistance>0.3</ToxicEnvironmentResistance> <!-- instead of 0.5 -->
         </value>
     </Operation>
 
