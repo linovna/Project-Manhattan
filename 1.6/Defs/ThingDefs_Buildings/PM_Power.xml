@@ -158,7 +158,7 @@
 			</li>
 			<li Class="CompProperties_HeatPusher">
 				<compClass>CompHeatPusherPowered</compClass>
-				<heatPerSecond>75</heatPerSecond>
+				<heatPerSecond>80</heatPerSecond>
 			</li>
 			<li Class="ProjectManhattan.CompProperties_TriggerSwap">
 				<!-- Damage trigger -->

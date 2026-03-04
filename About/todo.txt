@@ -46,7 +46,10 @@ Bordel :
 -----
 CE autocannon turret so inacurate a patch (sights efficiency ? shooting accuracy peut tirer que 10 fois?ShootingAccuracyTurret non modif par CE?)
 changer marauder desc for ce patch to talk about power consuption, night vision accuracy ect
+-> patch l autocannon pour reduire drastiquement le recul
 bulk composants 1 -> 0.5
+
+blunt pene aberrantes sur les ammo des autocannon et slug turrets
 -----
 patch CE embrasures
 -----
