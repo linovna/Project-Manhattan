@@ -126,7 +126,7 @@
                         <propagationSpeed>999</propagationSpeed>
 
                         <doVisualEffects>false</doVisualEffects>
-                        <doSoundEffects>true</doSoundEffects>
+                        <doSoundEffects>false</doSoundEffects>
 
                         <radius>20</radius>
                         <damageDef>BombSuper</damageDef>

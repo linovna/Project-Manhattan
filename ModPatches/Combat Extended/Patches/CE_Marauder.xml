@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<!-- ============================================ -->
+	<!-- ======== REMOVE CURRENT NON-CE DEFS ======== -->
+
+	<!-- ======== Marauder ======== -->
+
+    <Operation Class="PatchOperationRemove">
+        <xpath>Defs/ThingDef[defName="PM_MarauderTurret"]</xpath>
+    </Operation>
+
+    <Operation Class="PatchOperationRemove">
+        <xpath>Defs/ThingDef[defName="PM_Gun_MarauderTurret"]</xpath>
+    </Operation>
+
+
+
+
+
+	<!-- ============================================== -->
+	<!-- ======== ADD NEW DEFS TAILORED FOR CE ======== -->
+
+    <Operation Class="PatchOperationAdd">
+		<xpath>Defs</xpath>
+		<value>
+
+        <!-- ======== Marauder Turret Base ======== -->
+        <ThingDef ParentName="TurretAutoBase">
+            <defName>CEPM_MarauderTurret</defName>
+            <label>marauder turret</label>
+            <description>The Marauder is a dual-barrel railgun platform that uses large electromagnetic pulses to fire two depleted uranium rounds in quick succession, each shot capable of punching through the heaviest armors.
+                \nThe energy-hungry railgun technology allows for high muzzle velocity, long range and exceptional accuracy, making it ideal for defensive emplacements.
+                \nHowever, only DU rounds can sustain the extreme forces at play, making it a costly weapon to operate.</description>
+            <uiIconPath>ProjectManhattan/UI/Marauder</uiIconPath>
+            <uiIconScale>1.25</uiIconScale>
+            <graphicData>
+                <texPath>ProjectManhattan/Building/WeaponBase/WeaponBase</texPath>
+                <graphicClass>Graphic_Single</graphicClass>
+                <shaderType>CutoutComplex</shaderType>
+                <drawSize>(2.15,2.15)</drawSize>
+                <shadowData>
+                    <volume>(1.8,0.4,1.8)</volume>
+                </shadowData>
+            </graphicData>
+
+            <building>
+                <turretTopDrawSize>3.05</turretTopDrawSize>
+                <turretGunDef>CEPM_Gun_MarauderTurret</turretGunDef>
+                <turretBurstCooldownTime>6.5</turretBurstCooldownTime> <!-- 4.6 for non-CE version -->
+            </building>
+            <size>(2,2)</size>
+            <stealable>false</stealable>
+            <rotatable>true</rotatable>
+            <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+            <minifiedDef>MinifiedThing</minifiedDef>
+
+            <statBases>
+                <MaxHitPoints>710</MaxHitPoints>
+                <WorkToBuild>50000</WorkToBuild> <!-- 35k for CE uranium slug turret -->
+                <Mass>800</Mass>
+                <Bulk>800</Bulk>
+                <Beauty>-20</Beauty>
+                <Flammability>0.4</Flammability>
+
+                <!-- Same stats as sniper turret -->
+                <AimingAccuracy>0.75</AimingAccuracy>                <!-- At 75% aiming accuracy, weapon sway is reduced to 25% -->
+                <NightVisionEfficiency>0.5</NightVisionEfficiency>
+                <ShootingAccuracyTurret>1.5</ShootingAccuracyTurret> <!-- 1.5 is like sniper turret, 1.25 is like autocannon turret -->
+            </statBases>
+            <costList>
+                <Steel>465</Steel>
+                <Plasteel>100</Plasteel>
+                <PM_DepletedUranium>40</PM_DepletedUranium>
+                <ComponentSpacer>2</ComponentSpacer>
+            </costList>
+            
+
+            <comps>
+                <li Class="CompProperties_Power">
+                    <compClass>CompPowerTrader</compClass>
+                    <basePowerConsumption>900</basePowerConsumption> <!-- from 150W in vanilla to 500W with CE for the slug turret -->
+                </li>
+                <li Class="CombatExtended.CompProperties_FireArc">
+                    <spanRange>10~135</spanRange>
+                    <maxSpanDeviation>135</maxSpanDeviation>
+                </li>
+            </comps>
+            <modExtensions>
+                <li Class="CombatExtended.NonSnapTurretExtension">
+                    <speed>0.8</speed> <!-- todo test speed -->
+                    <angleWeightMultiplier>1</angleWeightMultiplier>
+                </li>
+            </modExtensions>
+
+            <researchPrerequisites>
+                <li>PM_MilitaryApplications</li>
+            </researchPrerequisites>
+            <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+        </ThingDef>
+
+        <!-- ======== Marauder Turret Minified ======== -->
+        <ThingDef ParentName="MinifiedTurretBase">
+            <defName>MinifiedCEPM_MarauderTurret</defName>
+            <label>CEPM marauder turret</label>
+        </ThingDef>
+
+        <!-- ======== Marauder Turret Gun ======== -->
+        <ThingDef ParentName="BaseTurretGun">
+            <defName>CEPM_Gun_MarauderTurret</defName>
+            <label>marauder cannon</label>
+            <description>A self-loading dual-barrel coaxial railgun platform designed to attach to a turret.</description>
+            <graphicData>
+                <texPath>ProjectManhattan/Building/Marauder/Marauder_Top</texPath>
+                <graphicClass>Graphic_Single</graphicClass>
+                <shaderType>CutoutComplex</shaderType>
+            </graphicData>
+            <soundInteract>Artillery_ShellLoaded</soundInteract>
+            <statBases>
+                <Mass>90</Mass>
+                <!-- Same stats as sniper turret -->
+                <SightsEfficiency>2.36</SightsEfficiency> <!-- todo equilibrage de toutes les stats de tir a faire -->
+                <ShotSpread>0.01</ShotSpread>
+                <SwayFactor>1.41</SwayFactor>
+            </statBases>
+            <verbs>
+                <li Class="CombatExtended.VerbPropertiesCE">
+                    <verbClass>CombatExtended.Verb_ShootCE</verbClass>
+                    <defaultProjectile>CEPM_Bullet_DURound</defaultProjectile>
+                    <burstShotCount>2</burstShotCount>
+                    <ticksBetweenBurstShots>16</ticksBetweenBurstShots>
+                    <warmupTime>1.3</warmupTime> <!-- todo test warmup time, was 4,6 for sniper and 2.3 for autocannon -->
+                    <minRange>8.9</minRange>
+                    <range>86</range>
+                    
+                    <!-- UI and others -->
+                    <recoilAmount>0</recoilAmount>
+                    <recoilPattern>Mounted</recoilPattern>
+                    <hasStandardCommand>true</hasStandardCommand>
+                    <targetParams>
+                        <canTargetLocations>true</canTargetLocations>
+                    </targetParams>
+
+                    <!-- Effects -->
+                    <soundCast>PM_MarauderPulse</soundCast>
+                    <soundCastTail>PM_MarauderPulseTail</soundCastTail>
+                    <muzzleFlashScale>22</muzzleFlashScale> <!-- todo adjust, was 22 -->
+                </li>
+            </verbs>
+            <comps>
+                <li Class="CombatExtended.CompProperties_AmmoUser">
+                    <magazineSize>40</magazineSize>
+                    <reloadTime>12.8</reloadTime>
+                    <ammoSet>CEPM_AmmoSet_MarauderTurret</ammoSet>
+                </li>
+                <li Class="CombatExtended.CompProperties_FireModes">
+                    <aiAimMode>AimedShot</aiAimMode>
+                    <noSnapshot>true</noSnapshot>
+                    <noSingleShot>true</noSingleShot>
+                </li>
+            </comps>
+        </ThingDef>
+
+        </value>
+	</Operation>
+	
+</Patch>
