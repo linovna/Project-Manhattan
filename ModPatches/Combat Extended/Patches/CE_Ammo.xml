@@ -118,7 +118,7 @@
 			</comps>
 		</ThingDef>
 
-		<!-- ==================== Recipes ========================== -->
+		<!-- ==================== Recipe ========================== -->
 		<RecipeDef ParentName="AmmoRecipeBase">
 			<defName>MakePM_Ammo_DURound</defName>
 			<label>make depleted uranium round x20</label>

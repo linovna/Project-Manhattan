@@ -56,7 +56,7 @@ namespace ProjectManhattan
 
                 queuedExplosions.RemoveAt(i);
 
-                if (!queued.TryResolve(out SequentialExplosionStep step, out ModExtension_SequentialExplosions extension))
+                if (!queued.TryResolve(out ExplosionApplication step, out ModExtension_SequentialExplosions extension))
                 {
                     Log.Warning($"[Project Manhattan] Dropping delayed explosion queued for {queued.projectileDef?.defName ?? "unknown"}; configuration could not be resolved.");
                     continue;
@@ -83,7 +83,7 @@ namespace ProjectManhattan
 
                 queuedHediffApplications.RemoveAt(i);
 
-                if (!queued.TryResolve(out SequentialHediffApplication application, out ModExtension_SequentialExplosions extension, out ProjectileProperties props))
+                if (!queued.TryResolve(out HediffApplication application, out ModExtension_SequentialExplosions extension, out ProjectileProperties props))
                 {
                     Log.Warning($"[Project Manhattan] Dropping delayed hediff application queued for {queued.projectileDef?.defName ?? "unknown"}; configuration could not be resolved.");
                     continue;
@@ -109,7 +109,7 @@ namespace ProjectManhattan
 
                 queuedGameConditionApplications.RemoveAt(i);
 
-                if (!queued.TryResolve(out SequentialGameConditionApplication application, out ModExtension_SequentialExplosions extension, out ProjectileProperties props))
+                if (!queued.TryResolve(out GameConditionApplication application, out ModExtension_SequentialExplosions extension, out ProjectileProperties props))
                 {
                     Log.Warning($"[Project Manhattan] Dropping delayed game condition application queued for {queued.projectileDef?.defName ?? "unknown"}; configuration could not be resolved.");
                     continue;
@@ -134,7 +134,7 @@ namespace ProjectManhattan
 
                 queuedLetterApplications.RemoveAt(i);
 
-                if (!queued.TryResolve(out SequentialLetterApplication application, out ModExtension_SequentialExplosions extension))
+                if (!queued.TryResolve(out LetterApplication application, out ModExtension_SequentialExplosions extension))
                 {
                     Log.Warning($"[Project Manhattan] Dropping delayed letter application queued for {queued.projectileDef?.defName ?? "unknown"}; configuration could not be resolved.");
                     continue;
@@ -168,7 +168,7 @@ namespace ProjectManhattan
             return component;
         }
 
-        public void QueueExplosion(SequentialExplosionStep step, int stepIndex, IntVec3 center, Thing instigator, ThingDef weapon, ThingDef projectileDef, Thing intended, ModExtension_SequentialExplosions extension, int triggerTick)
+        public void QueueExplosion(ExplosionApplication step, int stepIndex, IntVec3 center, Thing instigator, ThingDef weapon, ThingDef projectileDef, Thing intended, ModExtension_SequentialExplosions extension, int triggerTick)
         {
             if (step == null)
             {
@@ -189,7 +189,7 @@ namespace ProjectManhattan
             });
         }
 
-        public void QueueHediffApplication(SequentialHediffApplication application, int applicationIndex, IntVec3 center, Thing instigator, ProjectileProperties props, ThingDef projectileDef, ModExtension_SequentialExplosions extension, int triggerTick)
+        public void QueueHediffApplication(HediffApplication application, int applicationIndex, IntVec3 center, Thing instigator, ProjectileProperties props, ThingDef projectileDef, ModExtension_SequentialExplosions extension, int triggerTick)
         {
             if (application == null)
             {
@@ -209,7 +209,7 @@ namespace ProjectManhattan
             });
         }
 
-        public void QueueGameConditionApplication(SequentialGameConditionApplication application, int applicationIndex, IntVec3 center, Thing instigator, ProjectileProperties props, ThingDef projectileDef, ModExtension_SequentialExplosions extension, int triggerTick)
+        public void QueueGameConditionApplication(GameConditionApplication application, int applicationIndex, IntVec3 center, Thing instigator, ProjectileProperties props, ThingDef projectileDef, ModExtension_SequentialExplosions extension, int triggerTick)
         {
             if (application == null)
             {
@@ -229,7 +229,7 @@ namespace ProjectManhattan
             });
         }
 
-        public void QueueLetterApplication(SequentialLetterApplication application, int applicationIndex, IntVec3 center, Thing instigator, ThingDef projectileDef, ModExtension_SequentialExplosions extension, int triggerTick)
+        public void QueueLetterApplication(LetterApplication application, int applicationIndex, IntVec3 center, Thing instigator, ThingDef projectileDef, ModExtension_SequentialExplosions extension, int triggerTick)
         {
             if (application == null)
             {
@@ -252,7 +252,7 @@ namespace ProjectManhattan
         {
             public int triggerTick;
             public int stepIndex = -1;
-            public SequentialExplosionStep step;
+            public ExplosionApplication step;
             public IntVec3 center;
             public Thing instigator;
             public ThingDef weapon;
@@ -281,7 +281,7 @@ namespace ProjectManhattan
                 }
             }
 
-            public bool TryResolve(out SequentialExplosionStep resolvedStep, out ModExtension_SequentialExplosions resolvedExtension)
+            public bool TryResolve(out ExplosionApplication resolvedStep, out ModExtension_SequentialExplosions resolvedExtension)
             {
                 resolvedStep = step;
                 resolvedExtension = extension;
@@ -307,7 +307,7 @@ namespace ProjectManhattan
         {
             public int triggerTick;
             public int applicationIndex = -1;
-            public SequentialHediffApplication application;
+            public HediffApplication application;
             public IntVec3 center;
             public Thing instigator;
             public ProjectileProperties props;
@@ -334,7 +334,7 @@ namespace ProjectManhattan
                 }
             }
 
-            public bool TryResolve(out SequentialHediffApplication resolvedApplication, out ModExtension_SequentialExplosions resolvedExtension, out ProjectileProperties resolvedProps)
+            public bool TryResolve(out HediffApplication resolvedApplication, out ModExtension_SequentialExplosions resolvedExtension, out ProjectileProperties resolvedProps)
             {
                 resolvedApplication = application;
                 resolvedExtension = extension;
@@ -365,7 +365,7 @@ namespace ProjectManhattan
         {
             public int triggerTick;
             public int applicationIndex = -1;
-            public SequentialGameConditionApplication application;
+            public GameConditionApplication application;
             public IntVec3 center;
             public Thing instigator;
             public ProjectileProperties props;
@@ -392,7 +392,7 @@ namespace ProjectManhattan
                 }
             }
 
-            public bool TryResolve(out SequentialGameConditionApplication resolvedApplication, out ModExtension_SequentialExplosions resolvedExtension, out ProjectileProperties resolvedProps)
+            public bool TryResolve(out GameConditionApplication resolvedApplication, out ModExtension_SequentialExplosions resolvedExtension, out ProjectileProperties resolvedProps)
             {
                 resolvedApplication = application;
                 resolvedExtension = extension;
@@ -423,7 +423,7 @@ namespace ProjectManhattan
         {
             public int triggerTick;
             public int applicationIndex = -1;
-            public SequentialLetterApplication application;
+            public LetterApplication application;
             public IntVec3 center;
             public Thing instigator;
             public ThingDef projectileDef;
@@ -448,7 +448,7 @@ namespace ProjectManhattan
                 }
             }
 
-            public bool TryResolve(out SequentialLetterApplication resolvedApplication, out ModExtension_SequentialExplosions resolvedExtension)
+            public bool TryResolve(out LetterApplication resolvedApplication, out ModExtension_SequentialExplosions resolvedExtension)
             {
                 resolvedApplication = application;
                 resolvedExtension = extension;

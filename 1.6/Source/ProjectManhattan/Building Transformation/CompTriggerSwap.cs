@@ -182,7 +182,7 @@ namespace ProjectManhattan
             {
                 for (int i = 0; i < extension.compositeExplosions.Count; i++)
                 {
-                    SequentialExplosionStep step = extension.compositeExplosions[i];
+                    ExplosionApplication step = extension.compositeExplosions[i];
                     if (step == null) continue;
 
                     int totalDelay = baseDelay + step.countdown;
@@ -210,7 +210,7 @@ namespace ProjectManhattan
             {
                 for (int i = 0; i < extension.hediffApplications.Count; i++)
                 {
-                    SequentialHediffApplication application = extension.hediffApplications[i];
+                    HediffApplication application = extension.hediffApplications[i];
                     if (application == null) continue;
 
                     int totalDelay = baseDelay + application.countdown;
@@ -238,7 +238,7 @@ namespace ProjectManhattan
             {
                 for (int i = 0; i < extension.gameConditionApplications.Count; i++)
                 {
-                    SequentialGameConditionApplication application = extension.gameConditionApplications[i];
+                    GameConditionApplication application = extension.gameConditionApplications[i];
                     if (application == null) continue;
 
                     int totalDelay = baseDelay + application.countdown;

@@ -47,7 +47,7 @@ namespace ProjectManhattan
 
             SequentialExplosionScheduler scheduler = null;
 
-            List<SequentialExplosionStep> compositeExplosions = extension.compositeExplosions;
+            List<ExplosionApplication> compositeExplosions = extension.compositeExplosions;
             if (!compositeExplosions.NullOrEmpty())
             {
                 for (int i = 0; i < compositeExplosions.Count; i++)
@@ -56,7 +56,7 @@ namespace ProjectManhattan
                 }
             }
 
-            List<SequentialHediffApplication> hediffs = extension.hediffApplications;
+            List<HediffApplication> hediffs = extension.hediffApplications;
             if (!hediffs.NullOrEmpty())
             {
                 for (int i = 0; i < hediffs.Count; i++)
@@ -65,7 +65,7 @@ namespace ProjectManhattan
                 }
             }
 
-            List<SequentialGameConditionApplication> gameConditions = extension.gameConditionApplications;
+            List<GameConditionApplication> gameConditions = extension.gameConditionApplications;
             if (!gameConditions.NullOrEmpty())
             {
                 for (int i = 0; i < gameConditions.Count; i++)
@@ -74,7 +74,7 @@ namespace ProjectManhattan
                 }
             }
 
-            List<SequentialLetterApplication> letters = extension.letterApplications;
+            List<LetterApplication> letters = extension.letterApplications;
             if (!letters.NullOrEmpty())
             {
                 for (int i = 0; i < letters.Count; i++)
@@ -84,7 +84,7 @@ namespace ProjectManhattan
             }
         }
 
-        private void ScheduleExplosion(SequentialExplosionStep step, int stepIndex, Map map, ref SequentialExplosionScheduler scheduler, IntVec3 center, Thing instigator, ThingDef weapon, ThingDef projectileDef, Thing intended, int baseDelay, ModExtension_SequentialExplosions extension)
+        private void ScheduleExplosion(ExplosionApplication step, int stepIndex, Map map, ref SequentialExplosionScheduler scheduler, IntVec3 center, Thing instigator, ThingDef weapon, ThingDef projectileDef, Thing intended, int baseDelay, ModExtension_SequentialExplosions extension)
         {
             if (step == null)
                 return;
@@ -113,7 +113,7 @@ namespace ProjectManhattan
             }
         }
 
-        private void ScheduleHediffApplication(SequentialHediffApplication application, int applicationIndex, Map map, ref SequentialExplosionScheduler scheduler, IntVec3 center, Thing instigator, ThingDef projectileDef, ProjectileProperties props, int baseDelay, ModExtension_SequentialExplosions extension)
+        private void ScheduleHediffApplication(HediffApplication application, int applicationIndex, Map map, ref SequentialExplosionScheduler scheduler, IntVec3 center, Thing instigator, ThingDef projectileDef, ProjectileProperties props, int baseDelay, ModExtension_SequentialExplosions extension)
         {
             if (application == null)
             {
@@ -144,7 +144,7 @@ namespace ProjectManhattan
             }
         }
 
-        private void ScheduleGameConditionApplication(SequentialGameConditionApplication application, int applicationIndex, Map map, ref SequentialExplosionScheduler scheduler, IntVec3 center, Thing instigator, ThingDef projectileDef, ProjectileProperties props, int baseDelay, ModExtension_SequentialExplosions extension)
+        private void ScheduleGameConditionApplication(GameConditionApplication application, int applicationIndex, Map map, ref SequentialExplosionScheduler scheduler, IntVec3 center, Thing instigator, ThingDef projectileDef, ProjectileProperties props, int baseDelay, ModExtension_SequentialExplosions extension)
         {
             if (application == null)
             {
@@ -175,7 +175,7 @@ namespace ProjectManhattan
             }
         }
 
-        private void ScheduleLetterApplication(SequentialLetterApplication application, int applicationIndex, Map map, ref SequentialExplosionScheduler scheduler, IntVec3 center, Thing instigator, ThingDef projectileDef, int baseDelay, ModExtension_SequentialExplosions extension)
+        private void ScheduleLetterApplication(LetterApplication application, int applicationIndex, Map map, ref SequentialExplosionScheduler scheduler, IntVec3 center, Thing instigator, ThingDef projectileDef, int baseDelay, ModExtension_SequentialExplosions extension)
         {
             if (application == null)
             {
@@ -206,7 +206,7 @@ namespace ProjectManhattan
             }
         }
 
-        internal static void ExecuteExplosionStep(SequentialExplosionStep step, Map map, IntVec3 center, Thing instigator, ThingDef weapon, ThingDef projectileDef, Thing intended, ModExtension_SequentialExplosions extension)
+        internal static void ExecuteExplosionStep(ExplosionApplication step, Map map, IntVec3 center, Thing instigator, ThingDef weapon, ThingDef projectileDef, Thing intended, ModExtension_SequentialExplosions extension)
         {
             if (step == null || map == null)
             {
@@ -304,7 +304,7 @@ namespace ProjectManhattan
             explosion.StartExplosion(sound, ignoredThings);
         }
 
-        internal static void ExecuteHediffApplication(SequentialHediffApplication application, Map map, IntVec3 center, Thing instigator, ProjectileProperties props, ThingDef projectileDef, ModExtension_SequentialExplosions extension)
+        internal static void ExecuteHediffApplication(HediffApplication application, Map map, IntVec3 center, Thing instigator, ProjectileProperties props, ThingDef projectileDef, ModExtension_SequentialExplosions extension)
         {
             if (application == null || map == null)
             {
@@ -503,7 +503,7 @@ namespace ProjectManhattan
             HediffApplicationPawnList.Clear();
         }
 
-        internal static void ExecuteGameConditionApplication(SequentialGameConditionApplication application, Map map, IntVec3 center, Thing instigator, ProjectileProperties props, ThingDef projectileDef)
+        internal static void ExecuteGameConditionApplication(GameConditionApplication application, Map map, IntVec3 center, Thing instigator, ProjectileProperties props, ThingDef projectileDef)
         {
             if (application == null || map == null)
             {
@@ -546,7 +546,7 @@ namespace ProjectManhattan
             map.gameConditionManager.RegisterCondition(condition);
         }
 
-        internal static void ExecuteLetterApplication(SequentialLetterApplication application, Map map, IntVec3 center, Thing instigator, ThingDef projectileDef)
+        internal static void ExecuteLetterApplication(LetterApplication application, Map map, IntVec3 center, Thing instigator, ThingDef projectileDef)
         {
             if (application == null || map == null)
             {

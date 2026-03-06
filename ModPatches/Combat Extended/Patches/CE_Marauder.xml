@@ -31,7 +31,7 @@
             <label>marauder turret</label>
             <description>The Marauder is a dual-barrel railgun platform that uses large electromagnetic pulses to fire two depleted uranium rounds in quick succession, each shot capable of punching through the heaviest armors.
                 \nThe energy-hungry railgun technology allows for high muzzle velocity, long range and exceptional accuracy, making it ideal for defensive emplacements.
-                \nHowever, only DU rounds can sustain the extreme forces at play, making it a costly weapon to operate.</description>
+                \nHowever, only depleted uranium rounds can sustain the extreme forces at play, making it a costly weapon to operate.</description>
             <uiIconPath>ProjectManhattan/UI/Marauder</uiIconPath>
             <uiIconScale>1.25</uiIconScale>
             <graphicData>
@@ -71,7 +71,7 @@
             <costList>
                 <Steel>465</Steel>
                 <Plasteel>100</Plasteel>
-                <PM_DepletedUranium>40</PM_DepletedUranium>
+                <!--<PM_DepletedUranium>40</PM_DepletedUranium> Turret does not spawn with ammunition -->
                 <ComponentSpacer>2</ComponentSpacer>
             </costList>
             
@@ -88,7 +88,7 @@
             </comps>
             <modExtensions>
                 <li Class="CombatExtended.NonSnapTurretExtension">
-                    <speed>0.8</speed> <!-- todo test speed -->
+                    <speed>0.8</speed>
                     <angleWeightMultiplier>1</angleWeightMultiplier>
                 </li>
             </modExtensions>
@@ -119,7 +119,7 @@
             <statBases>
                 <Mass>90</Mass>
                 <!-- Same stats as sniper turret -->
-                <SightsEfficiency>2.36</SightsEfficiency> <!-- todo equilibrage de toutes les stats de tir a faire -->
+                <SightsEfficiency>2.36</SightsEfficiency>
                 <ShotSpread>0.01</ShotSpread>
                 <SwayFactor>1.41</SwayFactor>
             </statBases>
@@ -129,7 +129,7 @@
                     <defaultProjectile>PM_Bullet_DURound</defaultProjectile>
                     <burstShotCount>2</burstShotCount>
                     <ticksBetweenBurstShots>16</ticksBetweenBurstShots>
-                    <warmupTime>1.3</warmupTime> <!-- todo test warmup time, was 4,6 for sniper and 2.3 for autocannon -->
+                    <warmupTime>1.3</warmupTime> <!-- fast warmup, but still at least (6.5s + 1.3s) between bursts -->
                     <minRange>8.9</minRange>
                     <range>86</range>
                     
@@ -144,7 +144,7 @@
                     <!-- Effects -->
                     <soundCast>PM_MarauderPulse</soundCast>
                     <soundCastTail>PM_MarauderPulseTail</soundCastTail>
-                    <muzzleFlashScale>22</muzzleFlashScale> <!-- todo adjust, was 22 -->
+                    <muzzleFlashScale>22</muzzleFlashScale>
                 </li>
             </verbs>
             <comps>

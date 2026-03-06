@@ -3,10 +3,10 @@
 
     <ThingDef ParentName="AutocannonTurret">
         <defName>PM_MarauderTurret</defName>
-        <label>marauder turret</label>
+        <label>marauder turret</label> <!-- If this description is modified, the CE version should be too -->
         <description>The Marauder is a dual-barrel railgun platform that uses large electromagnetic pulses to fire two depleted uranium rounds in quick succession, each shot capable of punching through the heaviest armors.
             \nThe energy-hungry railgun technology allows for high muzzle velocity, long range and exceptional accuracy, making it ideal for defensive emplacements.
-            \nHowever, only DU rounds can sustain the extreme forces at play, making it a costly weapon to operate.</description>
+            \nHowever, only depleted uranium rounds can sustain the extreme forces at play, making it a costly weapon to operate.</description>
         <uiIconPath>ProjectManhattan/UI/Marauder</uiIconPath>
         <uiIconScale>1.25</uiIconScale>
         <graphicData>

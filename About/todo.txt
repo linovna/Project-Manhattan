@@ -60,6 +60,8 @@ CE et VE Security incompatibles
 incoherences dans les masses des armures de marine avec CE, et donc dans les debuff de vitesse
 -----
 
+analyser toutes les diff entre CE et pas CE pour la tourelle et peut etre eviter de reecrire la def de 0 ?
+
 
 utiliser <li IfModNotActive="Ludeon.RimWorld.Odyssey">CustomBiomes</li> pour la tourelle
 

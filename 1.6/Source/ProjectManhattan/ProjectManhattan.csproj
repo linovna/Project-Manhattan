@@ -55,6 +55,10 @@
   <ItemGroup>
     <Compile Include="Building Transformation\CompProperties_TriggerSwap.cs" />
     <Compile Include="Building Transformation\CompTriggerSwap.cs" />
+    <Compile Include="Sequential Explosions\ExplosionApplication.cs" />
+    <Compile Include="Sequential Explosions\GameConditionApplication.cs" />
+    <Compile Include="Sequential Explosions\HediffApplication.cs" />
+    <Compile Include="Sequential Explosions\LetterApplication.cs" />
     <Compile Include="Temperature Breakdown\CompBreakdownableTemperature.cs" />
     <Compile Include="Temperature Breakdown\CompProperties_BreakdownableTemperature.cs" />
     <Compile Include="NukeCloud.cs" />
