@@ -37,7 +37,9 @@ Développer un système hybride pour l'explosion nucléaire qui supprime tous le
 Il faut encore tester et éprouver la temp de meltdown du réacteur et la quantité de heatPushed pour équilibrer difficulté a garder la piece a temperature ambiante/faiblesse face aux feux et raids pouvant détruire les climatiseurs/danger du réacteur
 Le taux d'irradion du damaged reactor et temps de travail pour déblayer sont aussi a paufiner.
 
-Is Marauder turret too accurate ?
+3 options pour désactiver chaque hediff de radiation
+
+Analyser l'impact performance avec dubs perf analizer
 
 -------------------------------------------------------------------------------------
 
@@ -60,8 +62,17 @@ CE et VE Security incompatibles
 incoherences dans les masses des armures de marine avec CE, et donc dans les debuff de vitesse
 -----
 
+Xenogenesis patch le gene qui donne de la night vision pour qu elle s applique sur CE pour ameliorer la precision
+
+changer description nuke CE pour dire que ca peut 1 shot les settelments et que ca pete pas tout seul quand endommage
+si on fait depop des allies en les nukant on ne devient pas ennemi
+si on lance la nuke dans une montagne il ne se passe rien
+
 analyser toutes les diff entre CE et pas CE pour la tourelle et peut etre eviter de reecrire la def de 0 ?
 
+craft une clean bomb qui ne fait pas de radiations
+
+update nuke description to say it vaporizes anything within 20 tiles
 
 utiliser <li IfModNotActive="Ludeon.RimWorld.Odyssey">CustomBiomes</li> pour la tourelle
 

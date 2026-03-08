@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+    <!-- ======== TODO FSEGEGGRGRG ======== -->
+    <Operation Class="PatchOperationAdd">
+        <xpath>Defs/CombatExtended.AmmoSetDef[defName="AmmoSet_105mmHowitzerShell"]/ammoTypes</xpath>
+        <value>
+            <CEPM_Shell_TacticalNuke>CEPM_Bullet_TacticalNuke</CEPM_Shell_TacticalNuke>
+        </value>
+    </Operation>
+
+</Patch>

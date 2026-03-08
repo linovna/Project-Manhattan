@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Reflection;
 using RimWorld;
 using UnityEngine;
@@ -13,6 +14,7 @@ namespace ProjectManhattan
         private static readonly HashSet<Pawn> HediffApplicationPawnSet = new HashSet<Pawn>();
         private static readonly List<Pawn> HediffApplicationPawnList = new List<Pawn>();
 
+        #region ExecuteExplosion
         protected override void Explode()
         {
             Map map = Map;
@@ -43,6 +45,12 @@ namespace ProjectManhattan
             if (extension == null)
             {
                 return;
+            }
+
+            VaporizationApplication vaporization = extension.vaporization?.FirstOrDefault();
+            if (vaporization != null)
+            {
+                ExecuteVaporization(vaporization, map, center, instigator, projectileDef, extension);
             }
 
             SequentialExplosionScheduler scheduler = null;
@@ -83,7 +91,9 @@ namespace ProjectManhattan
                 }
             }
         }
+        #endregion
 
+        #region ScheduleExplosion
         private void ScheduleExplosion(ExplosionApplication step, int stepIndex, Map map, ref SequentialExplosionScheduler scheduler, IntVec3 center, Thing instigator, ThingDef weapon, ThingDef projectileDef, Thing intended, int baseDelay, ModExtension_SequentialExplosions extension)
         {
             if (step == null)
@@ -112,7 +122,9 @@ namespace ProjectManhattan
                 ExecuteExplosionStep(step, map, center, instigator, weapon, projectileDef, intended, extension);
             }
         }
+        #endregion
 
+        #region ScheduleHediff
         private void ScheduleHediffApplication(HediffApplication application, int applicationIndex, Map map, ref SequentialExplosionScheduler scheduler, IntVec3 center, Thing instigator, ThingDef projectileDef, ProjectileProperties props, int baseDelay, ModExtension_SequentialExplosions extension)
         {
             if (application == null)
@@ -143,7 +155,9 @@ namespace ProjectManhattan
                 ExecuteHediffApplication(application, map, center, instigator, props, projectileDef, extension);
             }
         }
+        #endregion
 
+        #region ScheduleGameCondition
         private void ScheduleGameConditionApplication(GameConditionApplication application, int applicationIndex, Map map, ref SequentialExplosionScheduler scheduler, IntVec3 center, Thing instigator, ThingDef projectileDef, ProjectileProperties props, int baseDelay, ModExtension_SequentialExplosions extension)
         {
             if (application == null)
@@ -174,7 +188,9 @@ namespace ProjectManhattan
                 ExecuteGameConditionApplication(application, map, center, instigator, props, projectileDef);
             }
         }
+        #endregion
 
+        #region ScheduleLetter
         private void ScheduleLetterApplication(LetterApplication application, int applicationIndex, Map map, ref SequentialExplosionScheduler scheduler, IntVec3 center, Thing instigator, ThingDef projectileDef, int baseDelay, ModExtension_SequentialExplosions extension)
         {
             if (application == null)
@@ -205,7 +221,9 @@ namespace ProjectManhattan
                 ExecuteLetterApplication(application, map, center, instigator, projectileDef);
             }
         }
+        #endregion
 
+        #region ExplosionApplication
         internal static void ExecuteExplosionStep(ExplosionApplication step, Map map, IntVec3 center, Thing instigator, ThingDef weapon, ThingDef projectileDef, Thing intended, ModExtension_SequentialExplosions extension)
         {
             if (step == null || map == null)
@@ -214,18 +232,7 @@ namespace ProjectManhattan
             }
 
             float radius = step.ResolveRadius();
-            if (radius <= 0f)
-            {
-                Log.Warning($"[Project Manhattan] Sequential explosion skipped (radius <= 0) on {projectileDef?.defName ?? "unknown"}.");
-                return;
-            }
-
             DamageDef damageDef = step.damageDef;
-            if (damageDef == null)
-            {
-                Log.Warning($"[Project Manhattan] Sequential explosion skipped (missing damageDef) on {projectileDef?.defName ?? "unknown"}.");
-                return;
-            }
 
             if (step.explosionEffect != null)
             {
@@ -303,7 +310,9 @@ namespace ProjectManhattan
             SoundDef sound = step.explosionSound ?? damageDef.soundExplosion;
             explosion.StartExplosion(sound, ignoredThings);
         }
+        #endregion
 
+        #region HediffApplication
         internal static void ExecuteHediffApplication(HediffApplication application, Map map, IntVec3 center, Thing instigator, ProjectileProperties props, ThingDef projectileDef, ModExtension_SequentialExplosions extension)
         {
             if (application == null || map == null)
@@ -312,18 +321,7 @@ namespace ProjectManhattan
             }
 
             HediffDef hediffDef = application.hediffDef;
-            if (hediffDef == null)
-            {
-                Log.Warning($"[Project Manhattan] Sequential hediff application skipped (missing hediffDef) on {projectileDef?.defName ?? "unknown"}.");
-                return;
-            }
-
             float radius = application.ResolveRadius(props);
-            if (radius <= 0f)
-            {
-                Log.Warning($"[Project Manhattan] Sequential hediff application skipped (radius <= 0) on {projectileDef?.defName ?? "unknown"}.");
-                return;
-            }
 
             bool useFalloff = application.SeverityFalloffEnabled;
 
@@ -502,7 +500,9 @@ namespace ProjectManhattan
             HediffApplicationPawnSet.Clear();
             HediffApplicationPawnList.Clear();
         }
+        #endregion
 
+        #region GameConditionApplication
         internal static void ExecuteGameConditionApplication(GameConditionApplication application, Map map, IntVec3 center, Thing instigator, ProjectileProperties props, ThingDef projectileDef)
         {
             if (application == null || map == null)
@@ -511,12 +511,6 @@ namespace ProjectManhattan
             }
 
             GameConditionDef gameConditionDef = application.gameConditionDef;
-            if (gameConditionDef == null)
-            {
-                Log.Warning($"[Project Manhattan] Sequential game condition application skipped (missing gameConditionDef) on {projectileDef?.defName ?? "unknown"}.");
-                return;
-            }
-
             float chance = application.ChanceFraction;
             if (chance <= 0f)
             {
@@ -529,23 +523,15 @@ namespace ProjectManhattan
             }
 
             int durationTicks = application.GetDurationTicks();
-            if (durationTicks <= 0)
-            {
-                Log.Warning($"[Project Manhattan] Sequential game condition application skipped (duration <= 0) on {projectileDef?.defName ?? "unknown"}.");
-                return;
-            }
 
             GameCondition condition = GameConditionMaker.MakeCondition(gameConditionDef, durationTicks);
-            if (condition == null)
-            {
-                Log.Warning($"[Project Manhattan] Unable to create game condition {gameConditionDef?.defName ?? "unknown"}.");
-                return;
-            }
 
             condition.conditionCauser = instigator;
             map.gameConditionManager.RegisterCondition(condition);
         }
+        #endregion
 
+        #region LetterApplication
         internal static void ExecuteLetterApplication(LetterApplication application, Map map, IntVec3 center, Thing instigator, ThingDef projectileDef)
         {
             if (application == null || map == null)
@@ -553,24 +539,7 @@ namespace ProjectManhattan
                 return;
             }
 
-            if (string.IsNullOrEmpty(application.letterText))
-            {
-                Log.Warning($"[Project Manhattan] Sequential letter application skipped (missing letterText) on {projectileDef?.defName ?? "unknown"}.");
-                return;
-            }
-
-            if (string.IsNullOrEmpty(application.letterTitle))
-            {
-                Log.Warning($"[Project Manhattan] Sequential letter application skipped (missing letterTitle) on {projectileDef?.defName ?? "unknown"}.");
-                return;
-            }
-
             LetterDef letterDef = application.LetterTypeOrDefault;
-            if (letterDef == null)
-            {
-                Log.Warning($"[Project Manhattan] Sequential letter application skipped (missing letterType) on {projectileDef?.defName ?? "unknown"}.");
-                return;
-            }
 
             try
             {
@@ -583,5 +552,58 @@ namespace ProjectManhattan
                 Log.Error($"[Project Manhattan] Failed to send sequential letter on {projectileDef?.defName ?? "unknown"}: {ex}");
             }
         }
+        #endregion
+
+        #region VaporizationApplication
+        internal static void ExecuteVaporization(VaporizationApplication application, Map map, IntVec3 center, Thing instigator, ThingDef projectileDef, ModExtension_SequentialExplosions extension)
+        {
+            if (application == null || map == null)
+            {
+                return;
+            }
+
+            float radius = application.ResolveRadius();
+            bool forceDestroy = application.destroyIndestructible;
+
+            foreach (IntVec3 cell in GenRadial.RadialCellsAround(center, radius, true))
+            {
+                if (!cell.InBounds(map))
+                {
+                    continue;
+                }
+
+                List<Thing> thingsAtCell = cell.GetThingList(map);
+
+                for (int i = thingsAtCell.Count - 1; i >= 0; i--)
+                {
+                    Thing thing = thingsAtCell[i];
+
+                    if (thing == null || thing.Destroyed)
+                    {
+                        continue;
+                    }
+
+                    if (thing is Pawn pawn)
+                    {
+                        if (!pawn.Dead)
+                        {
+                            pawn.Kill(null);
+                        }
+                        if (forceDestroy && pawn.Corpse != null && !pawn.Corpse.Destroyed)
+                        {
+                            pawn.Corpse.Destroy(DestroyMode.Vanish);
+                        }
+                    }
+                    else
+                    {
+                        if (thing.def.destroyable || forceDestroy)
+                        {
+                            thing.Destroy(DestroyMode.Vanish);
+                        }
+                    }
+                }
+            }
+        }
+        #endregion
     }
 }

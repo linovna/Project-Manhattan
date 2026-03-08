@@ -15,9 +15,11 @@ namespace ProjectManhattan
 
         public List<LetterApplication> letterApplications;
 
+        public List<VaporizationApplication> vaporization;
+
         public bool suppressPrimaryExplosion;
 
-        public bool ignoreInstigatorByDefault = true;
+        public bool ignoreInstigatorByDefault = false;
 
         private ThingDef cachedParentThingDef;
 
@@ -63,6 +65,11 @@ namespace ProjectManhattan
             {
                 yield return error;
             }
+
+            foreach (string error in ValidateVaporizationApplications())
+            {
+                yield return error;
+            }
         }
 
         private bool HasAnyConfiguration()
@@ -70,7 +77,8 @@ namespace ProjectManhattan
             return !compositeExplosions.NullOrEmpty() ||
                    !hediffApplications.NullOrEmpty() ||
                    !gameConditionApplications.NullOrEmpty() ||
-                   !letterApplications.NullOrEmpty();
+                   !letterApplications.NullOrEmpty() ||
+                   !vaporization.NullOrEmpty();
         }
 
         private IEnumerable<string> ValidateCompositeExplosions()
@@ -291,6 +299,33 @@ namespace ProjectManhattan
                 {
                     yield return $"letterApplications[{i}] has a negative <countdown>.";
                 }
+            }
+        }
+
+        private IEnumerable<string> ValidateVaporizationApplications()
+        {
+            if (vaporization.NullOrEmpty())
+            {
+                yield break;
+            }
+
+            if (vaporization.Count > 1)
+            {
+                yield return "only one vaporization application is allowed per projectile.";
+                yield break;
+            }
+
+            VaporizationApplication application = vaporization[0];
+            if (application == null)
+            {
+                yield return "vaporizationApplications[0] is null.";
+                yield break;
+            }
+
+            float resolvedRadius = application.ResolveRadius();
+            if (resolvedRadius <= 0f)
+            {
+                yield return "vaporizationApplications[0] has no valid radius.";
             }
         }
     }

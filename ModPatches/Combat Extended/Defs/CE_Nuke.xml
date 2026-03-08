@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+    <CombatExtended.AmmoCategoryDef>
+		<defName>Nuke</defName>
+		<label>nuclear warhead</label>
+		<labelShort>nuke</labelShort>
+		<description>Nuclear warheads are the most destructive ammunition in existence, capable of leveling entire cities and leaving behind a radioactive wasteland. 
+            \nThey are designed to be fired from heavy artillery or missile launchers, and their use is typically reserved for extreme situations due to their devastating effects and the long-term consequences of nuclear fallout.</description>
+	</CombatExtended.AmmoCategoryDef>
+
+    <!-- ==================== Ammo ========================== -->
+    <ThingDef Class="CombatExtended.AmmoDef" ParentName="105mmHowitzerShellBase">
+		<defName>CEPM_Shell_TacticalNuke</defName> <!-- todo modif defname -->
+        <label>105mm tactical nuclear warhead</label>
+        <description>&lt;i&gt;&lt;color=#ff5959&gt;Evacuation of all personnel within 70 tiles of the impact is recommanded for safe operation.&lt;/color&gt;&lt;/i&gt;
+            \nA rudimentary tactical nuclear warhead, while not as powerful as its high-yield counterparts, it is still capable of causing massive destruction.
+            \nAny structure or equipement caught in the blast will be utterly destroyed, and living beings will be incinerated by the intense heat and overpressure. This same heat will also ignite any flammable materials in a large area, causing widespread fires.
+            \nAs with most low-yield nuclear weapons, its lethal radius from neutron radiation extends beyond that of the blast (45 tiles against 34 tiles for the main blast), and no amount of cover can protect against it, so precautions should be taken to evacuate all personnel from the area before detonation.
+            \nIn the aftermath, the area will be contaminated with a radioactive fallout, exposing anyone without proper protection or shelter to ionizing radiation for multiple days. A hazardous crater will be left at ground zero as a grim reminder of the destructive power of nuclear weapons.
+            \nIf the shell is damaged, it may start a fizzle reaction, resulting in a much smaller explosion, but still capable of causing significant damage and radiation.</description>
+		<stackLimit>5</stackLimit>
+        <statBases>
+			<MaxHitPoints>250</MaxHitPoints>
+			<Mass>34</Mass>
+			<Bulk>28</Bulk>
+		</statBases>
+        <graphicData>
+			<texPath>ProjectManhattan/Things/TacticalNuke</texPath>
+            <graphicClass>Graphic_StackCount</graphicClass>
+		</graphicData>
+		<ammoClass>Nuke</ammoClass>
+	</ThingDef>
+
+    <!-- ==================== Projectile ========================== -->
+    <ThingDef ParentName="Base105mmHowitzerShell">
+		<defName>CEPM_Bullet_TacticalNuke</defName>
+		<label>105mm tactical nuclear warhead</label>
+        <thingClass>ProjectManhattan.Projectile_SequentialExplosiveCE</thingClass>
+		<graphicData>
+			<texPath>Things/Projectile/Cannon/Howitzer/HE</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<projectile Class="CombatExtended.ProjectilePropertiesCE">
+			<damageDef>Bomb</damageDef>
+			<explosionRadius>35</explosionRadius>
+            <shellingProps>
+				<tilesPerTick>0.05</tilesPerTick>
+			</shellingProps>
+		</projectile>
+        <modExtensions>
+            <li Class="ProjectManhattan.ModExtension_SequentialExplosions">
+                <suppressPrimaryExplosion>true</suppressPrimaryExplosion>
+                <vaporization>
+                    <li>
+                        <radius>20</radius>
+                        <destroyIndestructible>false</destroyIndestructible>
+                    </li>
+                </vaporization>
+                <compositeExplosions>
+                    <li> <!-- Main explosion 1 -->
+                        <countdown>2</countdown>
+                        <propagationSpeed>2</propagationSpeed>
+
+                        <doVisualEffects>false</doVisualEffects>
+                        <doSoundEffects>true</doSoundEffects>
+
+                        <radius>27</radius>
+                        <damageDef>Bomb</damageDef> <!-- todo Bomb ou BombSuper ? -->
+                        <damageAmount>700</damageAmount>
+                        <damageFalloff>true</damageFalloff> <!-- Falls up to 20% of max value -->
+
+                        <explosionEffect>PM_NukeExplosion</explosionEffect>
+                        <explosionSound>Explosion_GiantBomb</explosionSound>
+
+                        <postExplosionSpawnThingDef>Filth_Ash</postExplosionSpawnThingDef>
+                        <postExplosionSpawnChance>0.1</postExplosionSpawnChance>
+                        <postExplosionSpawnThingCount>1</postExplosionSpawnThingCount>
+                    </li>
+                    <li> <!-- Main explosion 2 -->
+                        <countdown>20</countdown>
+                        <propagationSpeed>2</propagationSpeed>
+                        
+                        <doVisualEffects>false</doVisualEffects>
+                        <doSoundEffects>false</doSoundEffects>
+                        
+                        <radius>34</radius>
+                        <damageDef>Bomb</damageDef>
+                        <damageAmount>300</damageAmount>
+                        <damageFalloff>true</damageFalloff>
+                        
+                        <postExplosionSpawnThingDef>Filth_Ash</postExplosionSpawnThingDef>
+                        <postExplosionSpawnChance>0.4</postExplosionSpawnChance>
+                        <postExplosionSpawnThingCount>1</postExplosionSpawnThingCount>
+                    </li>
+                    <li> <!-- Large bruise radius -->
+                        <countdown>36</countdown>
+                        <propagationSpeed>1</propagationSpeed>
+                        
+                        <doVisualEffects>true</doVisualEffects>
+                        <doSoundEffects>false</doSoundEffects>
+                        
+                        <radius>68</radius>
+                        <damageDef>Bomb</damageDef>
+                        <damageAmount>40</damageAmount>
+                        <damageFalloff>true</damageFalloff>
+
+                        <preExplosionSpawnSingleThingDef>PM_RadioactiveCraterHuge</preExplosionSpawnSingleThingDef>
+                    </li>
+                    <li> <!-- Stun 1 -->
+                        <countdown>36</countdown>
+                        <propagationSpeed>1.0</propagationSpeed>
+
+                        <doVisualEffects>false</doVisualEffects>
+                        <doSoundEffects>false</doSoundEffects>
+
+                        <radius>46</radius>
+                        <damageDef>Stun</damageDef>
+                        <damageAmount>50</damageAmount>
+                        <chanceToStartFire>0.6</chanceToStartFire>
+                    </li>
+                    <li> <!-- Stun 2 -->
+                        <countdown>40</countdown>
+                        <propagationSpeed>1.0</propagationSpeed>
+
+                        <doVisualEffects>false</doVisualEffects>
+                        <doSoundEffects>false</doSoundEffects>
+
+                        <damageDef>Stun</damageDef>
+                        <radius>68</radius>
+                        <damageDef>Stun</damageDef>
+                        <damageAmount>15</damageAmount>
+                        <chanceToStartFire>0.2</chanceToStartFire>
+                    </li>
+                </compositeExplosions>
+                <hediffApplications>
+                    <li> <!-- Fatal Radiation-->
+                        <countdown>0</countdown>
+                        <radius>45</radius> <!-- Radius referred to in the description; if you change this value, update the description accordingly -->
+                        <hediffDef>PM_FatalRadiationExposure</hediffDef>
+                        <severityFalloff>true</severityFalloff>
+                        <maxSeverity>1.0</maxSeverity>
+                        <minSeverity>0.1</minSeverity>
+                        <minFullSeverityRadius>15</minFullSeverityRadius>
+                        <useToxicResistance>true</useToxicResistance>
+                        <affectsMechanoids>true</affectsMechanoids>
+                    </li>
+                    <li> <!-- Radiation Sickness -->
+                        <countdown>0</countdown>
+                        <radius>70</radius> <!-- was 80 -->
+                        <hediffDef>PM_RadiationExposure</hediffDef>
+                        <severityFalloff>true</severityFalloff>
+                        <maxSeverity>0.8</maxSeverity>
+                        <minSeverity>0.1</minSeverity>
+                        <minFullSeverityRadius>45</minFullSeverityRadius>
+                        <useToxicResistance>true</useToxicResistance>
+                        <affectsMechanoids>false</affectsMechanoids>
+                    </li>
+                </hediffApplications>
+                <gameConditionApplications>
+                    <li>
+                        <countdown>1400</countdown>
+                        <gameConditionDef>PM_RadioactiveFallout</gameConditionDef>
+                        <durationMin>150000</durationMin> <!-- 2.5 days -->
+                        <durationMax>600000</durationMax> <!-- 10  days -->
+                        <chancePercent>100</chancePercent>
+                    </li>
+                </gameConditionApplications>
+                <letterApplications>
+                    <li>
+                        <countdown>1400</countdown>
+                        <letterTitle>ProjectManhattan.FalloutLetterLabel</letterTitle>
+                        <letterText>ProjectManhattan.FalloutLetterText</letterText>
+                        <letterType>ThreatSmall</letterType>
+                    </li>
+                </letterApplications>
+            </li>
+        </modExtensions>
+		<!--<comps>
+			<li Class="CombatExtended.CompProperties_Fragments">
+				<fragments>
+					<Fragment_Large>40</Fragment_Large>
+					<Fragment_Small>44</Fragment_Small>
+				</fragments>
+			</li>
+		</comps>-->
+	</ThingDef>
+
+    
+    <!-- ==================== Recipes ========================== -->
+    <RecipeDef>
+        <defName>MakeCEPM_Shell_TacticalNuke</defName> <!-- todo modif defname -->
+        <label>make tactical nuclear warhead</label>
+        <description>Assemble a tactical nuclear warhead using military-grade uranium. This process requires a competent engineer and strict safety protocols to prevent catastrophic accidents.</description>
+        <jobString>assembling a nuclear warhead</jobString>
+        <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+        <effectWorking>Cook</effectWorking>
+        <soundWorking>Recipe_Machining</soundWorking>
+        <workAmount>14000</workAmount>
+        <recipeUsers>
+        <li>FabricationBench</li>
+        </recipeUsers>
+        <ingredients>
+        <li>
+            <filter>
+            <thingDefs>
+                <li>Plasteel</li>
+            </thingDefs>
+            </filter>
+            <count>25</count>
+        </li>
+        <li>
+            <filter>
+            <thingDefs>
+                <li>ComponentIndustrial</li>
+            </thingDefs>
+            </filter>
+            <count>2</count>
+        </li>
+        <li>
+            <filter>
+            <thingDefs>
+                <li>PM_MilitaryUranium</li>
+            </thingDefs>
+            </filter>
+            <count>1</count>
+        </li>
+        </ingredients>
+        <products>
+        <PM_Shell_TacticalNuke>1</PM_Shell_TacticalNuke>
+        </products>
+        <skillRequirements>
+            <Crafting>7</Crafting>
+            <Intellectual>7</Intellectual>
+        </skillRequirements>
+        <workSkill>Crafting</workSkill>
+        <displayPriority>100</displayPriority>
+        <researchPrerequisite>PM_NuclearWarhead</researchPrerequisite>
+    </RecipeDef>
+	
+</Defs>

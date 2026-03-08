@@ -103,47 +103,41 @@
             <graphicClass>Graphic_Single</graphicClass>
             <shaderType>TransparentPostLight</shaderType>
         </graphicData>
+        <projectile>
+            <explosionRadius>45</explosionRadius> <!-- Has no impact other than the UI for the explosion radius -->
+            <explosionDelay>0</explosionDelay>
+            <flyOverhead>true</flyOverhead>
+            <speed>41</speed>
+            <!-- Sound -->
+            <soundHitThickRoof>Artillery_HitThickRoof</soundHitThickRoof>
+            <soundImpactAnticipate>MortarRound_PreImpact</soundImpactAnticipate>
+            <soundAmbient>MortarRound_Ambient</soundAmbient>
+        </projectile>
         <modExtensions>
+            <!-- Any modification here should be reproduced in the corresponding CE_Nuke.xml -->
             <li Class="ProjectManhattan.ModExtension_SequentialExplosions">
                 <suppressPrimaryExplosion>true</suppressPrimaryExplosion>
+                <vaporization>
+                    <li>
+                        <radius>20</radius>
+                        <destroyIndestructible>false</destroyIndestructible>
+                    </li>
+                </vaporization>
                 <compositeExplosions>
-                    <li> <!-- Core explosion 1 -->
-                        <countdown>0</countdown>
-                        <propagationSpeed>999</propagationSpeed>
-
-                        <doVisualEffects>false</doVisualEffects>
-                        <doSoundEffects>true</doSoundEffects>
-
-                        <radius>20</radius>
-                        <damageDef>BombSuper</damageDef>
-                        <damageAmount>800</damageAmount>
-                        <explosionEffect>PM_NukeExplosion</explosionEffect>
-                        <explosionSound>Explosion_GiantBomb</explosionSound>
-
-                        <preExplosionSpawnSingleThingDef>PM_RadioactiveCraterHuge</preExplosionSpawnSingleThingDef>
-                    </li>
-                    <li> <!-- Core explosion 2 -->
-                        <countdown>2</countdown>
-                        <propagationSpeed>999</propagationSpeed>
-
-                        <doVisualEffects>false</doVisualEffects>
-                        <doSoundEffects>false</doSoundEffects>
-
-                        <radius>20</radius>
-                        <damageDef>BombSuper</damageDef>
-                        <damageAmount>800</damageAmount>
-                    </li>
                     <li> <!-- Main explosion 1 -->
-                        <countdown>4</countdown>
+                        <countdown>2</countdown>
                         <propagationSpeed>2</propagationSpeed>
 
-                        <doVisualEffects>true</doVisualEffects>
+                        <doVisualEffects>false</doVisualEffects>
                         <doSoundEffects>true</doSoundEffects>
 
                         <radius>27</radius>
-                        <damageDef>Bomb</damageDef>
+                        <damageDef>Bomb</damageDef> <!-- todo Bomb ou BombSuper ? -->
                         <damageAmount>700</damageAmount>
                         <damageFalloff>true</damageFalloff> <!-- Falls up to 20% of max value -->
+
+                        <explosionEffect>PM_NukeExplosion</explosionEffect>
+                        <explosionSound>Explosion_GiantBomb</explosionSound>
 
                         <postExplosionSpawnThingDef>Filth_Ash</postExplosionSpawnThingDef>
                         <postExplosionSpawnChance>0.1</postExplosionSpawnChance>
@@ -152,15 +146,15 @@
                     <li> <!-- Main explosion 2 -->
                         <countdown>20</countdown>
                         <propagationSpeed>2</propagationSpeed>
-
-                        <doVisualEffects>true</doVisualEffects>
+                        
+                        <doVisualEffects>false</doVisualEffects>
                         <doSoundEffects>false</doSoundEffects>
-
+                        
                         <radius>34</radius>
                         <damageDef>Bomb</damageDef>
                         <damageAmount>300</damageAmount>
                         <damageFalloff>true</damageFalloff>
-
+                        
                         <postExplosionSpawnThingDef>Filth_Ash</postExplosionSpawnThingDef>
                         <postExplosionSpawnChance>0.4</postExplosionSpawnChance>
                         <postExplosionSpawnThingCount>1</postExplosionSpawnThingCount>
@@ -168,21 +162,23 @@
                     <li> <!-- Large bruise radius -->
                         <countdown>36</countdown>
                         <propagationSpeed>1</propagationSpeed>
-
-                        <doVisualEffects>false</doVisualEffects>
+                        
+                        <doVisualEffects>true</doVisualEffects>
                         <doSoundEffects>false</doSoundEffects>
-
+                        
                         <radius>68</radius>
                         <damageDef>Bomb</damageDef>
                         <damageAmount>40</damageAmount>
                         <damageFalloff>true</damageFalloff>
+
+                        <preExplosionSpawnSingleThingDef>PM_RadioactiveCraterHuge</preExplosionSpawnSingleThingDef>
                     </li>
                     <li> <!-- Stun 1 -->
                         <countdown>36</countdown>
                         <propagationSpeed>1.0</propagationSpeed>
 
-                        <doVisualEffects>true</doVisualEffects>
-                        <doSoundEffects>true</doSoundEffects>
+                        <doVisualEffects>false</doVisualEffects>
+                        <doSoundEffects>false</doSoundEffects>
 
                         <radius>46</radius>
                         <damageDef>Stun</damageDef>
@@ -193,7 +189,7 @@
                         <countdown>40</countdown>
                         <propagationSpeed>1.0</propagationSpeed>
 
-                        <doVisualEffects>true</doVisualEffects>
+                        <doVisualEffects>false</doVisualEffects>
                         <doSoundEffects>false</doSoundEffects>
 
                         <damageDef>Stun</damageDef>
@@ -246,18 +242,6 @@
                 </letterApplications>
             </li>
         </modExtensions>
-        <projectile>
-            <!-- Damage -->
-            <explosionRadius>45</explosionRadius> <!-- Has no impact other than the UI for the explosion radius -->
-            <explosionDelay>0</explosionDelay>
-            <!-- Misc -->
-            <flyOverhead>true</flyOverhead>
-            <speed>41</speed>
-            <!-- Sound -->
-            <soundHitThickRoof>Artillery_HitThickRoof</soundHitThickRoof>
-            <soundImpactAnticipate>MortarRound_PreImpact</soundImpactAnticipate>
-            <soundAmbient>MortarRound_Ambient</soundAmbient>
-        </projectile>
     </ThingDef>
 
 </Defs>

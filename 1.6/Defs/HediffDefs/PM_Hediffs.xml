@@ -20,8 +20,8 @@
             <li Class="HediffCompProperties_Immunizable">
                 <immunityPerDayNotSick>0</immunityPerDayNotSick>
                 <immunityPerDaySick>0</immunityPerDaySick>
-                <severityPerDayNotImmune>2.4</severityPerDayNotImmune>
-                <severityPerDayNotImmuneRandomFactor>0.5~3</severityPerDayNotImmuneRandomFactor>
+                <severityPerDayNotImmune>1.8</severityPerDayNotImmune>
+                <severityPerDayNotImmuneRandomFactor>0.5~2</severityPerDayNotImmuneRandomFactor>
             </li>
         </comps>
         <stages>
