@@ -273,14 +273,14 @@
                 <compositeExplosions>
                     <li> <!-- Core explosion -->
                         <countdown>0</countdown>
-                        <propagationSpeed>1</propagationSpeed>
+                        <propagationSpeed>0.2</propagationSpeed> <!-- The flash and cloud completly hide the explosion if it's too fast -->
 
                         <doVisualEffects>true</doVisualEffects>
                         <doSoundEffects>true</doSoundEffects>
 
                         <radius>9</radius>
                         <damageDef>Bomb</damageDef>
-                        <damageAmount>70</damageAmount>
+                        <damageAmount>60</damageAmount>
                         <damageFalloff>false</damageFalloff>
 
 						<explosionEffect>PM_ReactorExplosion</explosionEffect>
@@ -292,7 +292,7 @@
                     </li>
                     <li> <!-- Large bruise radius -->
                         <countdown>6</countdown>
-                        <propagationSpeed>1</propagationSpeed>
+                        <propagationSpeed>0.2</propagationSpeed>
 
                         <doVisualEffects>true</doVisualEffects>
                         <doSoundEffects>false</doSoundEffects>

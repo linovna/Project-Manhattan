@@ -112,8 +112,8 @@
                             <doSoundEffects>true</doSoundEffects>
 
                             <radius>27</radius>
-                            <damageDef>BombSuper</damageDef>
-                            <damageAmount>700</damageAmount>
+                            <damageDef>BombSuper</damageDef>    <!-- BombSuper has 800 base damage and 320 base armor penetration with CE -->
+                            <damageAmount>1600</damageAmount>   <!-- Leaves no survivors -->
                             <damageFalloff>true</damageFalloff> <!-- Falls up to 20% of max value -->
 
                             <explosionEffect>PM_NukeExplosion</explosionEffect>
@@ -131,8 +131,8 @@
                             <doSoundEffects>false</doSoundEffects>
                             
                             <radius>34</radius> <!-- Radius referred to in the description; if you change this value, update the description accordingly -->
-                            <damageDef>Bomb</damageDef>
-                            <damageAmount>300</damageAmount>
+                            <damageDef>BombSuper</damageDef>
+                            <damageAmount>600</damageAmount> <!-- Survivable with good armor -->
                             <damageFalloff>true</damageFalloff>
                             
                             <postExplosionSpawnThingDef>Filth_Ash</postExplosionSpawnThingDef>
@@ -148,7 +148,7 @@
                             
                             <radius>68</radius>
                             <damageDef>Bomb</damageDef>
-                            <damageAmount>40</damageAmount>
+                            <damageAmount>45</damageAmount>
                             <damageFalloff>true</damageFalloff>
 
                             <preExplosionSpawnSingleThingDef>PM_RadioactiveCraterHuge</preExplosionSpawnSingleThingDef>

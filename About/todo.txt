@@ -56,6 +56,7 @@ blunt pene aberrantes sur les ammo des autocannon et slug turrets
 patch CE embrasures
 -----
 CE et VE Security incompatibles
+patch cataphract helmet pour avoir toutes les proprietes (tox resist....) du marine helmet
 -----
 90mm cannon shell de CE qui throw une error au cookoff
 -----
@@ -63,6 +64,8 @@ incoherences dans les masses des armures de marine avec CE, et donc dans les deb
 -----
 Xenogenesis patch le gene qui donne de la night vision pour qu elle s applique sur CE pour ameliorer la precision
 -----
+
+detonate nuke fonctionne pas vrmt 
 
 todo changer l explosion du reacteur pour CE
 
