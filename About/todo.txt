@@ -65,25 +65,7 @@ incoherences dans les masses des armures de marine avec CE, et donc dans les deb
 Xenogenesis patch le gene qui donne de la night vision pour qu elle s applique sur CE pour ameliorer la precision
 -----
 
-detonate nuke fonctionne pas vrmt 
-
-todo changer l explosion du reacteur pour CE
-
-test la nouvelle archi, trier la doc
-changer description nuke CE pour dire que ca peut 1 shot les settelments et que ca pete pas tout seul quand endommage
-si on lance la nuke dans une montagne il ne se passe rien
-
-analyser toutes les diff entre CE et pas CE pour la tourelle et peut etre eviter de reecrire la def de 0 ?
-
-craft une clean bomb qui ne fait pas de radiations
-
-update nuke description to say it vaporizes anything within 20 tiles
-
-utiliser <li IfModNotActive="Ludeon.RimWorld.Odyssey">CustomBiomes</li> pour la tourelle
-
 passer tous les work amount en multiple de 60 (work shown en secs ingame not ticks)
-
-patch delete duround classique si CE est la
 
 tester le mod sans biotech (j ai enlevé une condition pr biotech dans HediffComp_ImmunizableRadiationFallout)
 

@@ -54,6 +54,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="CompSequentialExplosiveAmmo.cs" />
     <Compile Include="Projectile_SequentialExplosive.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

@@ -87,16 +87,10 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="ProjectManhattan.CE\COMP_DETONATION_SUMMARY.md" />
-    <None Include="ProjectManhattan.CE\COMP_DETONATION_TECHNICAL_SUMMARY.md" />
-    <None Include="ProjectManhattan.CE\COMP_DETONATION_USAGE.md" />
-    <None Include="ProjectManhattan.CE\COMP_HEALTH_DETONATION_GUIDE.md" />
+    <None Include="ProjectManhattan.CE\COMP_DETONATION_COMPATIBILITY.md" />
+    <None Include="ProjectManhattan.CE\COMP_DETONATION_FINAL_SUMMARY.md" />
     <None Include="Sequential Explosions\DIAGRAMS.md" />
     <None Include="Sequential Explosions\DOCUMENTATION.md" />
-  </ItemGroup>
-  <ItemGroup>
-    <Content Include="ProjectManhattan.CE\COMP_DETONATION_CE_FEATURES.xml" />
-    <Content Include="ProjectManhattan.CE\COMP_DETONATION_EXAMPLES.xml" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
