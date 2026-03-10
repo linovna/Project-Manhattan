@@ -51,8 +51,6 @@ namespace ProjectManhattan
 
             // Trigger sequential explosions at the ammo's last position
             IntVec3 position = parent.Position;
-            
-            Log.Message($"[Project Manhattan] Triggering sequential explosions for CE ammo detonation: {ammoDef.defName} at {position}");
 
             SequentialExplosionHelper.ProcessSequentialExplosions(
                 previousMap,

@@ -38,9 +38,6 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <Reference Include="0Harmony">
-      <HintPath>..\..\..\..\..\..\..\workshop\content\294100\2009463077\Current\Assemblies\0Harmony.dll</HintPath>
-    </Reference>
     <Reference Include="Assembly-CSharp">
       <HintPath>..\..\..\..\..\RimWorldWin64_Data\Managed\Assembly-CSharp.dll</HintPath>
     </Reference>
@@ -61,10 +58,10 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="CompSequentialExplosiveAmmo.cs" />
-    <Compile Include="HarmonyPatches\Patch_AmmoCookOff.cs" />
     <Compile Include="Projectile_SequentialExplosive.cs" />
-    <Compile Include="ProjectManhattanCE_Mod.cs" />
+    <Compile Include="CEIntegrationStartup.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

@@ -5,7 +5,7 @@
 	<!-- ======== REMOVE CURRENT NON-CE DEFS ======== -->
 
     <Operation Class="PatchOperationRemove">
-        <xpath>Defs/ThingDef[@Name="PM_Shell_TacticalNuke"]</xpath>
+        <xpath>Defs/ThingDef[defName="PM_Shell_TacticalNuke"]</xpath>
     </Operation>
 
     <Operation Class="PatchOperationRemove">
@@ -13,7 +13,7 @@
     </Operation>
 
     <Operation Class="PatchOperationRemove">
-        <xpath>Defs/ThingDef[defName="PM_Make_TacticalNuke"]</xpath>
+        <xpath>Defs/RecipeDef[defName="PM_Make_TacticalNuke"]</xpath>
     </Operation>
     
     
@@ -26,7 +26,7 @@
     <Operation Class="PatchOperationAdd">
         <xpath>Defs/CombatExtended.AmmoSetDef[defName="AmmoSet_105mmHowitzerShell"]/ammoTypes</xpath>
         <value>
-            <CEPM_Shell_TacticalNuke>CEPM_Bullet_TacticalNuke</CEPM_Shell_TacticalNuke>
+            <PM_Shell_TacticalNuke>PM_Bullet_TacticalNuke</PM_Shell_TacticalNuke>
         </value>
     </Operation>
 
@@ -51,7 +51,7 @@
 
         <!-- ==================== Nuke shell ammo ==================== -->
         <ThingDef Class="CombatExtended.AmmoDef" ParentName="105mmHowitzerShellBase">
-            <defName>CEPM_Shell_TacticalNuke</defName> <!-- todo modif defname -->
+            <defName>PM_Shell_TacticalNuke</defName>
             <label>105mm tactical nuclear warhead</label>
             <!-- This description refers to : lethal radiation radius (45), radiation sickness raidus (70), main blast radius (34) -->
             <description>&lt;i&gt;&lt;color=#ff5959&gt;Evacuation of all personnel within 70 tiles of the impact is recommended for safe operation.&lt;/color&gt;&lt;/i&gt;
@@ -65,14 +65,14 @@
                 <MaxHitPoints>250</MaxHitPoints>
                 <Mass>34</Mass>
                 <Bulk>28</Bulk>
-                <MarketValue>4000</MarketValue>
+                <!-- <MarketValue>4000</MarketValue> Game's own materials and labor value estimation puts it at 4755$ -->
             </statBases>
             <graphicData>
                 <texPath>ProjectManhattan/Things/TacticalNuke</texPath>
                 <graphicClass>Graphic_StackCount</graphicClass>
             </graphicData>
             <ammoClass>Nuke</ammoClass>
-            <detonateProjectile>CEPM_Bullet_NukeFizzle</detonateProjectile>
+            <detonateProjectile>PM_Bullet_NukeFizzle</detonateProjectile>
             <comps>
                 <li Class="ProjectManhattan.CompProperties_SequentialExplosiveAmmo"/>
             </comps>
@@ -80,7 +80,7 @@
 
         <!-- ==================== Nuke explosion projectile ==================== -->
         <ThingDef ParentName="Base105mmHowitzerShell">
-            <defName>CEPM_Bullet_TacticalNuke</defName>
+            <defName>PM_Bullet_TacticalNuke</defName>
             <label>105mm tactical nuclear warhead</label>
             <thingClass>ProjectManhattan.Projectile_SequentialExplosive</thingClass>
             <graphicData>
@@ -226,7 +226,7 @@
 
         <!-- ==================== Fizzle reaction projectile ==================== -->
         <ThingDef ParentName="Base105mmHowitzerShell">
-            <defName>CEPM_Bullet_NukeFizzle</defName>
+            <defName>PM_Bullet_NukeFizzle</defName>
             <label>nuclear warhead fizzle</label>
             <thingClass>ProjectManhattan.Projectile_SequentialExplosive</thingClass>
             <graphicData>
@@ -252,7 +252,7 @@
             </comps>
             <modExtensions>
                 <li Class="ProjectManhattan.ModExtension_SequentialExplosions">
-                    <suppressPrimaryExplosion>true</suppressPrimaryExplosion>
+                    <suppressPrimaryExplosion>false</suppressPrimaryExplosion>
                     <hediffApplications>
                         <li> <!-- Radiation Sickness -->
                             <countdown>0</countdown>
@@ -281,7 +281,7 @@
         
         <!-- ==================== Recipes ==================== -->
         <RecipeDef>
-            <defName>MakeCEPM_Shell_TacticalNuke</defName> <!-- todo modif defname -->
+            <defName>MakePM_Shell_TacticalNuke</defName>
             <label>make tactical nuclear warhead</label>
             <description>Assemble a tactical nuclear warhead using military-grade uranium. This process requires a competent engineer and strict safety protocols to prevent catastrophic accidents.</description>
             <jobString>assembling a nuclear warhead</jobString>

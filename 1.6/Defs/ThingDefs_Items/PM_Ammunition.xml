@@ -132,7 +132,7 @@
                         <doSoundEffects>true</doSoundEffects>
 
                         <radius>27</radius>
-                        <damageDef>Bomb</damageDef> <!-- todo Bomb ou BombSuper ? -->
+                        <damageDef>BombSuper</damageDef>
                         <damageAmount>700</damageAmount>
                         <damageFalloff>true</damageFalloff> <!-- Falls up to 20% of max value -->
 

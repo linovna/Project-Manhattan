@@ -35,6 +35,6 @@
 		<li>Ludeon.RimWorld</li>
 		<li>OskarPotocki.VanillaFactionsExpanded.Core</li>
 		<li>CETeam.CombatExtended</li>
-	</loadAfter> <!-- todo : pas load after AOBA Framework ? -->
+	</loadAfter>
 
 </ModMetaData>
