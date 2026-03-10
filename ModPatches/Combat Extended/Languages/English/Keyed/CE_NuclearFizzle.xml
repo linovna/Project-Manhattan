@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  
+  <ProjectManhattan.FizzleLetterLabel>Nuke Fizzle</ProjectManhattan.FizzleLetterLabel>
+  <ProjectManhattan.FizzleLetterText>A nuclear shell was severely damaged and failed to detonate properly. Only the conventional explosive component triggered, producing a limited blast and dispersing radioactive material.
+    \nThe explosion caused little structural damage, but anyone in the immediate vicinity may have been exposed to dangerous levels of radiation.
+    \nDespite its power, a nuclear detonation requires an extremely precise activation sequence, including multiple safety systems and the perfectly synchronized detonation of conventional explosives that compress the fissile core symmetrically.</ProjectManhattan.FizzleLetterText>
+
+</LanguageData>

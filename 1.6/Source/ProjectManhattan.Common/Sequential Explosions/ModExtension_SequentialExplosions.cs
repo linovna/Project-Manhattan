@@ -5,6 +5,25 @@ using Verse;
 
 namespace ProjectManhattan
 {
+    /// <summary>
+    /// Configuration extension for sequential explosions system.
+    /// 
+    /// ROLE IN ARCHITECTURE:
+    /// - Defines the configuration for sequential explosions in XML defs
+    /// - Contains lists of explosions, hediffs, game conditions, and letters to apply
+    /// - Validates configuration at game load time
+    /// 
+    /// USED BY:
+    /// - SequentialExplosionHelper: Reads configuration to schedule effects
+    /// - SequentialExplosionScheduler: Uses configuration to restore queued effects after save/load
+    /// - Projectile_SequentialExplosive: Retrieves extension from projectile def
+    /// - CompTriggerSwap: Triggers explosions from buildings
+    /// 
+    /// WORKFLOW:
+    /// 1. XML def is loaded with this extension
+    /// 2. ConfigErrors() validates all configuration
+    /// 3. At runtime, other classes read compositeExplosions, hediffApplications, etc.
+    /// </summary>
     public class ModExtension_SequentialExplosions : DefModExtension
     {
         public List<ExplosionApplication> compositeExplosions;

@@ -3,6 +3,34 @@ using Verse;
 
 namespace ProjectManhattan
 {
+    /// <summary>
+    /// Building component that triggers explosions and swaps building when conditions are met.
+    /// 
+    /// ROLE IN ARCHITECTURE:
+    /// - Monitors building health and/or temperature
+    /// - Triggers sequential explosions when thresholds are reached
+    /// - Swaps building using VEF SwappableBuilding system
+    /// 
+    /// USED FOR:
+    /// - Nuclear reactors that meltdown when overheating
+    /// - Buildings that explode when destroyed
+    /// - Any structure with damage or temperature-based triggers
+    /// 
+    /// CALLS:
+    /// - SequentialExplosionHelper: Delegates explosion orchestration
+    /// - VEF.Buildings.SwappableBuilding: Performs building swap
+    /// 
+    /// TRIGGERS:
+    /// - Damage trigger: When HitPoints <= threshold percentage
+    /// - Temperature trigger: When AmbientTemperature >= threshold
+    /// - Warning system: Sends letter before temperature threshold
+    /// 
+    /// WORKFLOW:
+    /// 1. CompTick() / CompTickRare() monitors conditions
+    /// 2. When threshold reached → TriggerSwap() is called
+    /// 3. TriggerSequentialExplosion() creates explosions using Helper
+    /// 4. Building is swapped to different def (e.g., reactor → molten wreck)
+    /// </summary>
     public class CompTriggerSwap : ThingComp
     {
         private bool hasTriggered = false;
@@ -188,7 +216,7 @@ namespace ProjectManhattan
                     int totalDelay = baseDelay + step.countdown;
                     if (totalDelay <= 0)
                     {
-                        Projectile_SequentialExplosive.ExecuteExplosionStep(step, map, center, instigator, null, projectileDef, null, extension);
+                        SequentialExplosionLogic.ExecuteExplosionStep(step, map, center, instigator, null, projectileDef, null, extension);
                     }
                     else
                     {
@@ -216,7 +244,7 @@ namespace ProjectManhattan
                     int totalDelay = baseDelay + application.countdown;
                     if (totalDelay <= 0)
                     {
-                        Projectile_SequentialExplosive.ExecuteHediffApplication(application, map, center, instigator, props, projectileDef, extension);
+                        SequentialExplosionLogic.ExecuteHediffApplication(application, map, center, instigator, props, projectileDef, extension);
                     }
                     else
                     {
@@ -244,7 +272,7 @@ namespace ProjectManhattan
                     int totalDelay = baseDelay + application.countdown;
                     if (totalDelay <= 0)
                     {
-                        Projectile_SequentialExplosive.ExecuteGameConditionApplication(application, map, center, instigator, props, projectileDef);
+                        SequentialExplosionLogic.ExecuteGameConditionApplication(application, map, center, instigator, props, projectileDef);
                     }
                     else
                     {

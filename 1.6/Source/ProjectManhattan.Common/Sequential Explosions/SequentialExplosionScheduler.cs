@@ -3,6 +3,32 @@ using Verse;
 
 namespace ProjectManhattan
 {
+    /// <summary>
+    /// Time-based scheduling system for delayed sequential explosions.
+    /// 
+    /// ROLE IN ARCHITECTURE:
+    /// - MapComponent that persists across save/load
+    /// - Manages queues of delayed effects (explosions, hediffs, conditions, letters)
+    /// - Ticks every game tick to check if effects should trigger
+    /// 
+    /// CALLED BY:
+    /// - SequentialExplosionHelper: Queues delayed effects (Schedule... methods)
+    /// - RimWorld engine: Calls MapComponentTick() every tick
+    /// 
+    /// CALLS:
+    /// - SequentialExplosionLogic: When trigger tick is reached, executes the effect
+    /// 
+    /// PERSISTENCE:
+    /// - ExposeData() saves/loads queues
+    /// - After load, resolves references using projectileDef and indices
+    /// - If configuration can't be restored, effect is dropped with warning
+    /// 
+    /// WORKFLOW:
+    /// 1. Queue...() is called with effect + triggerTick
+    /// 2. Effect stored in appropriate queue (QueuedExplosion, QueuedHediff, etc.)
+    /// 3. MapComponentTick() checks if currentTick >= triggerTick
+    /// 4. If yes: Remove from queue → Call SequentialExplosionLogic.Execute...()
+    /// </summary>
     public class SequentialExplosionScheduler : MapComponent
     {
         private List<QueuedExplosion> queuedExplosions = new List<QueuedExplosion>();
@@ -62,7 +88,7 @@ namespace ProjectManhattan
                     continue;
                 }
 
-                Projectile_SequentialExplosive.ExecuteExplosionStep(
+                SequentialExplosionLogic.ExecuteExplosionStep(
                     step,
                     map,
                     queued.center,
@@ -89,7 +115,7 @@ namespace ProjectManhattan
                     continue;
                 }
 
-                Projectile_SequentialExplosive.ExecuteHediffApplication(
+                SequentialExplosionLogic.ExecuteHediffApplication(
                     application,
                     map,
                     queued.center,
@@ -115,7 +141,7 @@ namespace ProjectManhattan
                     continue;
                 }
 
-                Projectile_SequentialExplosive.ExecuteGameConditionApplication(
+                SequentialExplosionLogic.ExecuteGameConditionApplication(
                     application,
                     map,
                     queued.center,
@@ -140,7 +166,7 @@ namespace ProjectManhattan
                     continue;
                 }
 
-                Projectile_SequentialExplosive.ExecuteLetterApplication(
+                SequentialExplosionLogic.ExecuteLetterApplication(
                     application,
                     map,
                     queued.center,
@@ -168,6 +194,7 @@ namespace ProjectManhattan
             return component;
         }
 
+        #region Queueing
         public void QueueExplosion(ExplosionApplication step, int stepIndex, IntVec3 center, Thing instigator, ThingDef weapon, ThingDef projectileDef, Thing intended, ModExtension_SequentialExplosions extension, int triggerTick)
         {
             if (step == null)
@@ -247,7 +274,9 @@ namespace ProjectManhattan
                 extension = extension
             });
         }
+        #endregion
 
+        #region QueuedExplosions
         private class QueuedExplosion : IExposable
         {
             public int triggerTick;
@@ -302,7 +331,9 @@ namespace ProjectManhattan
                 return resolvedStep != null;
             }
         }
+        #endregion
 
+        #region QueuedHediffs
         private class QueuedHediffApplication : IExposable
         {
             public int triggerTick;
@@ -360,7 +391,9 @@ namespace ProjectManhattan
                 return resolvedApplication != null;
             }
         }
+        #endregion
 
+        #region QueuedGameConditions
         private class QueuedGameConditionApplication : IExposable
         {
             public int triggerTick;
@@ -418,7 +451,9 @@ namespace ProjectManhattan
                 return resolvedApplication != null;
             }
         }
+        #endregion
 
+        #region QueuedLetters
         private class QueuedLetterApplication : IExposable
         {
             public int triggerTick;
@@ -469,5 +504,8 @@ namespace ProjectManhattan
                 return resolvedApplication != null;
             }
         }
+        #endregion
+
     }
+
 }

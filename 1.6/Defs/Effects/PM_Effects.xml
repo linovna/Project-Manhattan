@@ -5,10 +5,10 @@
     <ThingDef Name="PM_CraterHuge" ParentName="CraterBase">
         <defName>PM_CraterHuge</defName>
         <description>A large pit formed by a powerful impact or explosion.</description>
-        <size>(7, 7)</size>
+        <size>(6, 6)</size>
         <graphicData>
             <texPath>Things/Building/Crater/5x5</texPath>
-            <drawSize>(7, 7)</drawSize>
+            <drawSize>(6, 6)</drawSize>
         </graphicData>
         <building>
             <uninstallWork>14000</uninstallWork>

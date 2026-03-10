@@ -2,9 +2,9 @@
 <LanguageData>
 
     <!-- Reactor meltdown message -->
-    <!-- {0} = Building label, {1} = Current temperature -->
+    <!-- {0} = Building label, {1} = Current temperature (not properly working if the explosion destroys the building) -->
     <ProjectManhattan.MeltdownLetterLabel>Reactor Meltdown</ProjectManhattan.MeltdownLetterLabel>
-    <ProjectManhattan.MeltdownLetterText>Reactor meltdown: {0} has reached {1}.
+    <ProjectManhattan.MeltdownLetterText>Reactor meltdown: {0} has reached more than 140C.
         \nThe core has gone critical. Containment has failed, and the reactor is tearing itself apart from the inside. Fuel assemblies are collapsing into a superheated mass, burning through shielding and structure alike.
         \nA blinding surge of heat and radiation floods the surrounding halls as molten core material begins to pool beneath the chamber. What was once a steady heartbeat of power is now an open wound in the colony.
         \nThe explosion of heat has hurled radioactive particles high into the atmosphere. A dense cloud is now spreading across the region, and radioactive fallout should be expected in the coming days — perhaps even weeks.

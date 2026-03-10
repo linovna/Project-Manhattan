@@ -61,11 +61,13 @@ CE et VE Security incompatibles
 -----
 incoherences dans les masses des armures de marine avec CE, et donc dans les debuff de vitesse
 -----
-
 Xenogenesis patch le gene qui donne de la night vision pour qu elle s applique sur CE pour ameliorer la precision
+-----
 
+todo changer l explosion du reacteur pour CE
+
+test la nouvelle archi, trier la doc
 changer description nuke CE pour dire que ca peut 1 shot les settelments et que ca pete pas tout seul quand endommage
-si on fait depop des allies en les nukant on ne devient pas ennemi
 si on lance la nuke dans une montagne il ne se passe rien
 
 analyser toutes les diff entre CE et pas CE pour la tourelle et peut etre eviter de reecrire la def de 0 ?

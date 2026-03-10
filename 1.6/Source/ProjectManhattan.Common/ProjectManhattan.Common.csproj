@@ -7,8 +7,8 @@
     <ProjectGuid>{6C7F2617-3327-4C5B-A292-75D8D0A2F83D}</ProjectGuid>
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
-    <RootNamespace>ProjectManhattan</RootNamespace>
-    <AssemblyName>ProjectManhattan</AssemblyName>
+    <RootNamespace>ProjectManhattan.Common</RootNamespace>
+    <AssemblyName>ProjectManhattan.Common</AssemblyName>
     <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <Deterministic>true</Deterministic>
@@ -25,10 +25,17 @@
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <DebugType>pdbonly</DebugType>
     <Optimize>true</Optimize>
-    <OutputPath>bin\Release\</OutputPath>
+    <OutputPath>..\..\Assemblies\Common\</OutputPath>
     <DefineConstants>TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Rimworld mod|AnyCPU'">
+    <OutputPath>bin\Rimworld mod\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="Assembly-CSharp">
@@ -45,9 +52,6 @@
     <Reference Include="UnityEngine.CoreModule">
       <HintPath>..\..\..\..\..\RimWorldWin64_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
     </Reference>
-    <Reference Include="VanillaPowerExpanded">
-      <HintPath>..\..\..\..\..\..\..\workshop\content\294100\2062943477\1.6\Assemblies\VanillaPowerExpanded.dll</HintPath>
-    </Reference>
     <Reference Include="VEF">
       <HintPath>..\..\..\..\..\..\..\workshop\content\294100\2023507013\1.6\Assemblies\VEF.dll</HintPath>
     </Reference>
@@ -59,6 +63,8 @@
     <Compile Include="Sequential Explosions\GameConditionApplication.cs" />
     <Compile Include="Sequential Explosions\HediffApplication.cs" />
     <Compile Include="Sequential Explosions\LetterApplication.cs" />
+    <Compile Include="Sequential Explosions\SequentialExplosionHelper.cs" />
+    <Compile Include="Sequential Explosions\SequentialExplosionLogic.cs" />
     <Compile Include="Sequential Explosions\VaporizationApplication.cs" />
     <Compile Include="Temperature Breakdown\CompBreakdownableTemperature.cs" />
     <Compile Include="Temperature Breakdown\CompProperties_BreakdownableTemperature.cs" />
@@ -71,7 +77,6 @@
     <Compile Include="Radioactive Incidents\RadioactiveIncidentUtility.cs" />
     <Compile Include="Sequential Explosions\OptionSetter.cs" />
     <Compile Include="Sequential Explosions\ModExtension_SequentialExplosions.cs" />
-    <Compile Include="Sequential Explosions\Projectile_SequentialExplosive.cs" />
     <Compile Include="Sequential Explosions\SequentialExplosionScheduler.cs" />
     <Compile Include="Radiation Hediff\HediffComp_ImmunizableRadiation.cs" />
     <Compile Include="Potassium Iodide\HediffCompProperties_TargetedSeverityPerDay.cs" />
@@ -80,6 +85,10 @@
     <Compile Include="Nuclear Reactor\CompRefuelableScaledConsumption.cs" />
     <Compile Include="Nuclear Reactor\CompPowerPlantNuclear.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Sequential Explosions\DIAGRAMS.md" />
+    <None Include="Sequential Explosions\DOCUMENTATION.md" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
