@@ -72,9 +72,11 @@
                 <graphicClass>Graphic_StackCount</graphicClass>
             </graphicData>
             <ammoClass>Nuke</ammoClass>
-            <detonateProjectile>PM_Bullet_NukeFizzle</detonateProjectile>
             <comps>
-                <li Class="ProjectManhattan.CompProperties_SequentialExplosiveAmmo"/>
+                <li Class="ProjectManhattan.CompProperties_DetonateOnHealthThreshold">
+                    <healthThresholdPercent>0.9</healthThresholdPercent>
+                    <detonateProjectile>PM_Bullet_NukeFizzle</detonateProjectile>
+                </li>
             </comps>
         </ThingDef>
 
