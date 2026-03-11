@@ -16,7 +16,7 @@
         </value>
       </li>
 
-      <li Class="PatchOperationFindMod"> <!-- todo test avec et sans -->
+      <li Class="PatchOperationFindMod">
         <mods>
           <li>Combat Extended</li>
         </mods>

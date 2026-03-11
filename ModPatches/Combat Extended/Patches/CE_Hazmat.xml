@@ -43,7 +43,8 @@
     <Operation Class="PatchOperationReplace">
         <xpath>Defs/ThingDef[defName="PM_Headgear_HAZMATMask"]/equippedStatOffsets/WorkSpeedGlobal</xpath>
         <value>
-            <SmokeSensitivity>-1</SmokeSensitivity> <!-- todo : plus de penalite de work speed ? -->
+            <!-- No work speed penalty because the CE "gas mask" hediff already reduces sight and other stats -->
+            <SmokeSensitivity>-1</SmokeSensitivity>
         </value>
     </Operation>
 
@@ -73,7 +74,7 @@
 			<li Class="CombatExtended.ApparelDefExtension">
 				<isSoftArmor>true</isSoftArmor>
 			</li>
-			<li Class="CombatExtended.ApperalRenderingExtension">
+			<li Class="CombatExtended.ApperalRenderingExtension"> <!-- todo : does not seem to work -->
 				<HideHair>true</HideHair>
 				<HideBeard>true</HideBeard>
 			</li>

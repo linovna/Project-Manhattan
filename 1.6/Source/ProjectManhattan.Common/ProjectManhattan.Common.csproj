@@ -87,8 +87,6 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="ProjectManhattan.CE\COMP_DETONATION_COMPATIBILITY.md" />
-    <None Include="ProjectManhattan.CE\COMP_DETONATION_FINAL_SUMMARY.md" />
     <None Include="Sequential Explosions\DIAGRAMS.md" />
     <None Include="Sequential Explosions\DOCUMENTATION.md" />
   </ItemGroup>

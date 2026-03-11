@@ -290,9 +290,9 @@
             <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
             <effectWorking>Cook</effectWorking>
             <soundWorking>Recipe_Machining</soundWorking>
-            <workAmount>14000</workAmount>
+            <workAmount>14400</workAmount> <!-- Multiple of 60, corresponds to 240 work -->
             <recipeUsers>
-            <li>FabricationBench</li>
+                <li>FabricationBench</li>
             </recipeUsers>
             <ingredients>
             <li>
@@ -313,9 +313,9 @@
             </li>
             <li>
                 <filter>
-                    <thingDefs>
-                        <li>FSX</li>
-                    </thingDefs>
+                <thingDefs>
+                    <li>FSX</li>
+                </thingDefs>
                 </filter>
                 <count>14</count>
             </li>

@@ -146,7 +146,7 @@
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
     <effectWorking>Cook</effectWorking>
     <soundWorking>Recipe_Machining</soundWorking>
-    <workAmount>14000</workAmount>
+    <workAmount>14400</workAmount> <!-- Multiple of 60, corresponds to 240 work -->
     <recipeUsers>
       <li>FabricationBench</li>
     </recipeUsers>
