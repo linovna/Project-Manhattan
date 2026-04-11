@@ -123,8 +123,8 @@
 		<costList>
 			<Steel>240</Steel>
 			<Plasteel>180</Plasteel>
-			<ComponentIndustrial>8</ComponentIndustrial>
-			<ComponentSpacer>8</ComponentSpacer>
+			<ComponentIndustrial>12</ComponentIndustrial>
+			<ComponentSpacer>4</ComponentSpacer>
 		</costList>
 
 		<comps>

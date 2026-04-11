@@ -150,7 +150,7 @@
 			<Steel>340</Steel>
 			<Plasteel>40</Plasteel>
 			<ComponentIndustrial>12</ComponentIndustrial>
-			<ComponentSpacer>2</ComponentSpacer>
+			<ComponentSpacer>1</ComponentSpacer>
 		</costList>
 		<rotatable>true</rotatable>
 		<neverMultiSelect>true</neverMultiSelect>

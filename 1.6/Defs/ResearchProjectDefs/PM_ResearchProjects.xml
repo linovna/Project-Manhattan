@@ -61,6 +61,7 @@
     <researchViewY>2.0</researchViewY>
     <requiredResearchFacilities>
       <li>MultiAnalyzer</li>
+      <li>PM_Supercomputer</li>
     </requiredResearchFacilities>
   </ResearchProjectDef>
 
@@ -107,12 +108,13 @@
     <tab>PM_NuclearResearch</tab>
     <prerequisites>
       <li>PM_MilitaryApplications</li>
+      <li>Fabrication</li>
     </prerequisites>
     <researchViewX>4.0</researchViewX>
     <researchViewY>1.0</researchViewY>
     <requiredResearchFacilities>
       <li>MultiAnalyzer</li>
-      <li>Fabrication</li>
+      <li>PM_Supercomputer</li>
     </requiredResearchFacilities>
   </ResearchProjectDef>
 
