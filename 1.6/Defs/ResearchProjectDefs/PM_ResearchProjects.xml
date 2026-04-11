@@ -114,7 +114,7 @@
     <researchViewY>1.0</researchViewY>
     <requiredResearchFacilities>
       <li>MultiAnalyzer</li>
-      <li>PM_Supercomputer</li>
+      <!-- <li>PM_Supercomputer</li> -->
     </requiredResearchFacilities>
   </ResearchProjectDef>
 

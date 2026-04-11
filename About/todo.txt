@@ -66,5 +66,3 @@ incoherences dans les masses des armures de marine avec CE, et donc dans les deb
 -----
 90mm cannon shell de CE qui throw une error au cookoff
 -----
-Xenogenesis: patch le gene qui donne de la night vision pour qu elle s applique sur CE pour ameliorer la precision
------
