@@ -32,6 +32,7 @@
             <description>The Marauder is a dual-barrel railgun platform that uses large electromagnetic pulses to fire two depleted uranium rounds in quick succession, each shot capable of punching through the heaviest armors.
                 \nThe energy-hungry railgun technology allows for high muzzle velocity, long range and exceptional accuracy, making it ideal for defensive emplacements.
                 \nHowever, only depleted uranium rounds can sustain the extreme forces at play, making it a costly weapon to operate.</description>
+
             <uiIconPath>ProjectManhattan/UI/Marauder</uiIconPath>
             <uiIconScale>1.25</uiIconScale>
             <graphicData>
@@ -46,6 +47,7 @@
 
             <building>
                 <turretTopDrawSize>3.05</turretTopDrawSize>
+                <!-- <turretTopOffset>(0, 0.15)</turretTopOffset> <!- first argument is horizontal offset (positive = right), second is vertical (positive = up) -->
                 <turretGunDef>PM_Gun_MarauderTurret</turretGunDef>
                 <turretBurstCooldownTime>6.5</turretBurstCooldownTime> <!-- 4.6 for non-CE version -->
             </building>
@@ -63,19 +65,18 @@
                 <Beauty>-20</Beauty>
                 <Flammability>0.4</Flammability>
 
-                <!-- Same stats as sniper turret -->
+                <!-- Aiming stats -->
                 <AimingAccuracy>0.75</AimingAccuracy>                <!-- At 75% aiming accuracy, weapon sway is reduced to 25% -->
-                <NightVisionEfficiency>0.5</NightVisionEfficiency>
+                <NightVisionEfficiency>0.5</NightVisionEfficiency>   <!-- sniper turret has 0.5 -->
                 <ShootingAccuracyTurret>1.5</ShootingAccuracyTurret> <!-- 1.5 is like sniper turret, 1.25 is like autocannon turret -->
             </statBases>
             <costList>
                 <Steel>465</Steel>
                 <Plasteel>100</Plasteel>
                 <!--<PM_DepletedUranium>40</PM_DepletedUranium> Turret does not spawn with ammunition -->
-                <ComponentSpacer>2</ComponentSpacer>
+                <ComponentSpacer>4</ComponentSpacer>
             </costList>
             
-
             <comps>
                 <li Class="CompProperties_Power">
                     <compClass>CompPowerTrader</compClass>

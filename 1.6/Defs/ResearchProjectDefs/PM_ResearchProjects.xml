@@ -27,6 +27,7 @@
     <requiredResearchFacilities>
       <li>MultiAnalyzer</li>
     </requiredResearchFacilities>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
   </ResearchProjectDef>
 
   <ResearchProjectDef>
@@ -45,6 +46,7 @@
     <requiredResearchFacilities>
       <li>MultiAnalyzer</li>
     </requiredResearchFacilities>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
   </ResearchProjectDef>
 
   <ResearchProjectDef>
@@ -63,6 +65,7 @@
       <li>MultiAnalyzer</li>
       <!-- <li>PM_Supercomputer</li> -->
     </requiredResearchFacilities>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
   </ResearchProjectDef>
 
   <ResearchProjectDef>
@@ -80,23 +83,29 @@
     <requiredResearchFacilities>
       <li>MultiAnalyzer</li>
     </requiredResearchFacilities>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
   </ResearchProjectDef>
 
   <ResearchProjectDef>
     <defName>PM_MilitaryApplications</defName>
     <label>militarized applications</label>
     <description>Research military applications for depleted uranium recovered from enrichment. Enables fabrication of depleted uranium rounds used by powerful marauder railgun turrets, leveraging high density for superior armor penetration and devastating firepower.</description>
-    <baseCost>2000</baseCost>
+    <baseCost>2400</baseCost>
     <techLevel>Industrial</techLevel>
     <tab>PM_NuclearResearch</tab>
     <prerequisites>
       <li>PM_UraniumEnrichment</li>
+      <li>HeavyTurrets</li>
     </prerequisites>
+    <hiddenPrerequisites>
+      <li>PrecisionRifling</li>
+    </hiddenPrerequisites>
     <researchViewX>3.0</researchViewX>
     <researchViewY>1.0</researchViewY>
     <requiredResearchFacilities>
       <li>MultiAnalyzer</li>
     </requiredResearchFacilities>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
   </ResearchProjectDef>
 
   <ResearchProjectDef>
@@ -116,6 +125,7 @@
       <li>MultiAnalyzer</li>
       <!-- <li>PM_Supercomputer</li> -->
     </requiredResearchFacilities>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
   </ResearchProjectDef>
 
   <ResearchProjectDef>
@@ -133,6 +143,7 @@
     <requiredResearchFacilities>
       <li>MultiAnalyzer</li>
     </requiredResearchFacilities>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
   </ResearchProjectDef>
 
 </Defs>

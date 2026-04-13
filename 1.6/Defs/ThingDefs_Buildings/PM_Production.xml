@@ -72,7 +72,7 @@
 		</statBases>
 		<costList>
 			<Steel>340</Steel>
-			<ComponentIndustrial>12</ComponentIndustrial>
+			<ComponentIndustrial>14</ComponentIndustrial>
 		</costList>
 		<size>(4,4)</size>
 		<interactionCellOffset>(0,0,-2)</interactionCellOffset>

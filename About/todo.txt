@@ -46,23 +46,9 @@ Hors-sujet :
 
 ajouter la suggestion steam pour le mod des genes
 et retirer awful social des dwarfs dans xenogenesis 2
-tester et commenter le mod Research Tree (Continued) Forked
-
-tester si CE Tweaks est obselete et si CE support vehicules
-
------
-CE autocannon turret so inacurate a patch (sights efficiency ? shooting accuracy peut tirer que 10 fois?ShootingAccuracyTurret non modif par CE?)
-changer marauder desc for ce patch to talk about power consuption, night vision accuracy ect
--> patch l autocannon pour reduire drastiquement le recul
-bulk composants 1 -> 0.5
-
-blunt pene aberrantes sur les ammo des autocannon et slug turrets
------
-patch CE embrasures
 -----
 CE et VE Security incompatibles
 patch cataphract helmet pour avoir toutes les proprietes (tox resist....) du marine helmet -> check les autres parties d armure pour la coherence
 incoherences dans les masses des armures de marine avec CE, et donc dans les debuff de vitesse
 -----
-90mm cannon shell de CE qui throw une error au cookoff
------
+la precision de la tourelle se joue avant tout sur les sights accuracy, la night vision et le recoil
