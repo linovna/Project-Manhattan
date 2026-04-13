@@ -114,6 +114,15 @@
                 <ai_AvoidFriendlyFireRadius>2</ai_AvoidFriendlyFireRadius>
             </li>
         </verbs>
+        <modExtensions>
+            <li Class="MuzzleFlash.MuzzleFlashProps" MayRequire="IssacZhuang.MuzzleFlash">
+                <def>MF_ChargedMuzzleFalsh</def>
+                <drawSize>(2.5,2.5)</drawSize>
+                <offsets>
+                    <li>(0.25,0)</li>
+                </offsets>
+            </li>
+        </modExtensions>
     </ThingDef>
 
 </Defs>
