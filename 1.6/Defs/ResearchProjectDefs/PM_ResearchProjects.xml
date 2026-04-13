@@ -35,7 +35,7 @@
     <label>uranium enrichment</label>
     <description>Mastery of isotope separation with rudimentary mass spectrometers, enabling the production of enriched uranium suitable for reactors. Energy-hungry, but essential for nuclear fuel.
       \nRequires very skilled personnel.</description>
-    <baseCost>3000</baseCost>
+    <baseCost>2600</baseCost>
     <techLevel>Industrial</techLevel>
     <tab>PM_NuclearResearch</tab>
     <prerequisites>
@@ -90,7 +90,7 @@
     <defName>PM_MilitaryApplications</defName>
     <label>militarized applications</label>
     <description>Research military applications for depleted uranium recovered from enrichment. Enables fabrication of depleted uranium rounds used by powerful marauder railgun turrets, leveraging high density for superior armor penetration and devastating firepower.</description>
-    <baseCost>2400</baseCost>
+    <baseCost>3200</baseCost>
     <techLevel>Industrial</techLevel>
     <tab>PM_NuclearResearch</tab>
     <prerequisites>
@@ -112,7 +112,7 @@
     <defName>PM_NuclearWarhead</defName>
     <label>tactical nuclear warhead</label>
     <description>Research into the fabrication of rudimentary tactical nuclear warheads using military-grade uranium, thus bringing devastation to the rim.</description>
-    <baseCost>4000</baseCost>
+    <baseCost>5000</baseCost>
     <techLevel>Industrial</techLevel>
     <tab>PM_NuclearResearch</tab>
     <prerequisites>

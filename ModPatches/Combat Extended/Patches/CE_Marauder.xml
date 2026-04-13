@@ -34,7 +34,7 @@
                 \nHowever, only depleted uranium rounds can sustain the extreme forces at play, making it a costly weapon to operate.</description>
 
             <uiIconPath>ProjectManhattan/UI/Marauder</uiIconPath>
-            <uiIconScale>1.25</uiIconScale>
+            <uiIconScale>1.0</uiIconScale>
             <graphicData>
                 <texPath>ProjectManhattan/Building/WeaponBase/WeaponBase</texPath>
                 <graphicClass>Graphic_Single</graphicClass>
@@ -46,9 +46,9 @@
             </graphicData>
 
             <building>
+                <turretGunDef>PM_Gun_MarauderTurret</turretGunDef>
                 <turretTopDrawSize>3.05</turretTopDrawSize>
                 <!-- <turretTopOffset>(0, 0.15)</turretTopOffset> <!- first argument is horizontal offset (positive = right), second is vertical (positive = up) -->
-                <turretGunDef>PM_Gun_MarauderTurret</turretGunDef>
                 <turretBurstCooldownTime>6.5</turretBurstCooldownTime> <!-- 4.6 for non-CE version -->
             </building>
             <size>(2,2)</size>
@@ -61,7 +61,7 @@
                 <MaxHitPoints>710</MaxHitPoints>
                 <WorkToBuild>50000</WorkToBuild> <!-- 35k for CE uranium slug turret -->
                 <Mass>800</Mass>
-                <Bulk>800</Bulk>
+                <Bulk>420</Bulk>
                 <Beauty>-20</Beauty>
                 <Flammability>0.4</Flammability>
 
@@ -107,7 +107,7 @@
         </ThingDef>
 
         <!-- ======== Marauder Turret Gun ======== -->
-        <ThingDef ParentName="BaseTurretGun">
+        <ThingDef ParentName="BaseAutoTurretGun">
             <defName>PM_Gun_MarauderTurret</defName>
             <label>marauder cannon</label>
             <description>A self-loading dual-barrel coaxial railgun platform designed to attach to a turret.</description>
@@ -119,8 +119,9 @@
             <soundInteract>Artillery_ShellLoaded</soundInteract>
             <statBases>
                 <Mass>90</Mass>
-                <!-- Same stats as sniper turret -->
-                <SightsEfficiency>2.36</SightsEfficiency>
+
+                <!-- Aiming stats -->
+                <SightsEfficiency>2.36</SightsEfficiency> <!-- same as sniper turret -->
                 <ShotSpread>0.01</ShotSpread>
                 <SwayFactor>1.41</SwayFactor>
             </statBases>
@@ -133,10 +134,10 @@
                     <warmupTime>1.3</warmupTime> <!-- fast warmup, but still at least (6.5s + 1.3s) between bursts -->
                     <minRange>8.9</minRange>
                     <range>86</range>
-                    
-                    <!-- UI and others -->
                     <recoilAmount>0</recoilAmount>
                     <recoilPattern>Mounted</recoilPattern>
+                    
+                    <!-- UI and others -->
                     <hasStandardCommand>true</hasStandardCommand>
                     <targetParams>
                         <canTargetLocations>true</canTargetLocations>
@@ -154,12 +155,16 @@
                     <reloadTime>12.8</reloadTime>
                     <ammoSet>PM_AmmoSet_MarauderTurret</ammoSet>
                 </li>
-                <li Class="CombatExtended.CompProperties_FireModes">
-                    <aiAimMode>AimedShot</aiAimMode>
-                    <noSnapshot>true</noSnapshot>
-                    <noSingleShot>true</noSingleShot>
-                </li>
             </comps>
+            <modExtensions>
+                <li Class="MuzzleFlash.MuzzleFlashProps" MayRequire="IssacZhuang.MuzzleFlash">
+                    <def>MF_StandardMuzzleFalshTwo</def>
+                    <drawSize>(5,5)</drawSize>
+                    <offsets>
+                        <li>(1.4,0)</li> <!-- todo adjust -->
+                    </offsets>
+                </li>
+            </modExtensions>
         </ThingDef>
 
         </value>
