@@ -158,10 +158,10 @@
             </comps>
             <modExtensions>
                 <li Class="MuzzleFlash.MuzzleFlashProps" MayRequire="IssacZhuang.MuzzleFlash">
-                    <def>MF_StandardMuzzleFalshTwo</def>
-                    <drawSize>(5,5)</drawSize>
+                    <def>MF_ChargedMuzzleFalsh</def>
+                    <drawSize>(2.5,2.5)</drawSize>
                     <offsets>
-                        <li>(1.4,0)</li> <!-- todo adjust -->
+                        <li>(0.25,0)</li>
                     </offsets>
                 </li>
             </modExtensions>
