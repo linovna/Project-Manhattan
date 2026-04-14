@@ -60,8 +60,8 @@
             <statBases>
                 <MaxHitPoints>710</MaxHitPoints>
                 <WorkToBuild>50000</WorkToBuild> <!-- 35k for CE uranium slug turret -->
-                <Mass>800</Mass>
-                <Bulk>420</Bulk>
+                <Mass>1240</Mass>
+                <Bulk>1000</Bulk>
                 <Beauty>-20</Beauty>
                 <Flammability>0.4</Flammability>
 
