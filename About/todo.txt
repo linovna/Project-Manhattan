@@ -44,10 +44,4 @@ Penser a utiliser le excel pour l'équilibrage des prix et coûts
 
 Hors-sujet :
 
-ajouter la suggestion steam pour le mod des genes
-et retirer awful social des dwarfs dans xenogenesis 2
------
-patch cataphract helmet pour avoir toutes les proprietes (tox resist....) du marine helmet -> check les autres parties d armure pour la coherence
-incoherences dans les masses des armures de marine avec CE, et donc dans les debuff de vitesse
------
-la precision de la tourelle se joue avant tout sur les sights accuracy, la night vision et le recoil
+EMPTY
