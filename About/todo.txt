@@ -21,7 +21,11 @@ Le taux d'irradion du damaged reactor et temps de travail pour déblayer sont au
 
 Bordel :
 
-EMPTY - FINALLY
+Compatibilité avec les howitzer de Fortified Feature - Industrial
+
+Plutot utiliser le heavy howitzer de fortified features pour tirer la nuke ?
+
+Voler le système et le look des VLS (vertical launch systems) du super mod "InterRim Ballistic Missile" (IRBM) ?
 
 -------------------------------------------------------------------------------------
 

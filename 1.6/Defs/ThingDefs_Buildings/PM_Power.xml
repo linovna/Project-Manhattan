@@ -109,7 +109,7 @@
 		<pathCost>450</pathCost>
 		<blockWind>true</blockWind>
 		<scatterableOnMapGen>false</scatterableOnMapGen>
-		<fillPercent>0.4</fillPercent>
+		<fillPercent>0.7</fillPercent>
 		<blockLight>false</blockLight>
 		<canOverlapZones>false</canOverlapZones>
 		<statBases>
