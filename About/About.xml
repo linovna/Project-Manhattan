@@ -32,7 +32,7 @@
 		</li>
 	</modDependencies>
 	<loadBefore>
-		<li>Mlie.CombatEffectsforCE</li>
+		<li>Mlie.CombatEffectsforCE</li> <!-- To avoid an error when the marauder turret destroys a building, an its projectile doesn't disappear -->
 	</loadBefore>
 	<loadAfter>
 		<li>Ludeon.RimWorld</li>
