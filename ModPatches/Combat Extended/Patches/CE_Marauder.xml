@@ -82,10 +82,6 @@
                     <compClass>CompPowerTrader</compClass>
                     <basePowerConsumption>900</basePowerConsumption> <!-- from 150W in vanilla to 500W with CE for the slug turret -->
                 </li>
-                <li Class="CombatExtended.CompProperties_FireArc">
-                    <spanRange>10~135</spanRange>
-                    <maxSpanDeviation>135</maxSpanDeviation>
-                </li>
             </comps>
             <modExtensions>
                 <li Class="CombatExtended.NonSnapTurretExtension">
