@@ -35,7 +35,7 @@
 
 		<ThingCategoryDef>
 			<defName>PM_Ammo_DURound_Category</defName>
-			<label>CATEGORY</label>
+			<label>depleted uranium rounds</label>
 			<parent>AmmoHighCaliber</parent>
 			<iconPath>UI/Icons/ThingCategories/CaliberHighCaliber</iconPath>
 		</ThingCategoryDef>
@@ -72,7 +72,7 @@
 				<li>PM_Ammo_DURound_Category</li>
 			</thingCategories>
 			<stackLimit>80</stackLimit>
-			<ammoClass>RocketHEAT</ammoClass>
+			<ammoClass>Sabot</ammoClass> <!-- dense penetrator, like an APDS round -->
 			<detonateProjectile>PM_Bullet_DURound</detonateProjectile>
 		</ThingDef>
 

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+    <!-- Reactor meltdown letter, temperature cause -->
+    <!-- {0} = Building label, {1} = Core temperature, {2} = Meltdown temperature -->
+    <ProjectManhattan.MeltdownLetterLabel>Reactor Meltdown</ProjectManhattan.MeltdownLetterLabel>
+    <ProjectManhattan.MeltdownLetterText>Reactor meltdown: the core of {0} has reached {1}, beyond its {2} limit.
+        \nThe core has gone critical. Containment has failed, and the reactor is tearing itself apart from the inside. Fuel assemblies are collapsing into a superheated mass, burning through shielding and structure alike.
+        \nA blinding surge of heat and radiation floods the surrounding halls as molten core material begins to pool beneath the chamber. What was once a steady heartbeat of power is now an open wound in the colony.
+        \nThe explosion of heat has hurled radioactive particles high into the atmosphere. A dense cloud is now spreading across the region, and radioactive fallout should be expected in the coming days — perhaps even weeks.
+        \nColonists should evacuate immediately. Anyone remaining nearby risks lethal radiation exposure as the reactor continues to disintegrate.</ProjectManhattan.MeltdownLetterText>
+
+    <!-- Reactor meltdown letter, damage cause -->
+    <!-- {0} = Building label -->
+    <ProjectManhattan.MeltdownDamageLetterLabel>Reactor Meltdown</ProjectManhattan.MeltdownDamageLetterLabel>
+    <ProjectManhattan.MeltdownDamageLetterText>Reactor meltdown: {0} has been damaged beyond repair and its containment has been breached.
+        \nThe core has gone critical. Containment has failed, and the reactor is tearing itself apart from the inside. Fuel assemblies are collapsing into a superheated mass, burning through shielding and structure alike.
+        \nA blinding surge of heat and radiation floods the surrounding halls as molten core material begins to pool beneath the chamber. What was once a steady heartbeat of power is now an open wound in the colony.
+        \nThe explosion of heat has hurled radioactive particles high into the atmosphere. A dense cloud is now spreading across the region, and radioactive fallout should be expected in the coming days — perhaps even weeks.
+        \nColonists should evacuate immediately. Anyone remaining nearby risks lethal radiation exposure as the reactor continues to disintegrate.</ProjectManhattan.MeltdownDamageLetterText>
+
+    <!-- Meltdown warning letter -->
+    <!-- {0} = Building label, {1} = Core temperature, {2} = Meltdown temperature, {3} = Margin (meltdown - core temperature) -->
+    <ProjectManhattan.MeltdownWarningLetterLabel>Reactor Meltdown Imminent</ProjectManhattan.MeltdownWarningLetterLabel>
+    <ProjectManhattan.MeltdownWarningLetterText>WARNING: {0} is critically overheating!
+        \n\nCore temperature: {1}
+        \nMeltdown temperature: {2}
+        \nMargin: {3}
+        \n\nIf the heat keeps rising, the containment will fail and the core will begin to melt. Colonists should cool the reactor immediately or clear the area before things turn catastrophic.
+        \nA reactor outside an enclosed room cannot be cooled: it must be walled in and roofed, and its room cooled.</ProjectManhattan.MeltdownWarningLetterText>
+
+    <!-- Core temperature in inspection -->
+    <!-- {0} = Core temperature, {1} = Meltdown temperature -->
+    <ProjectManhattan.ReactorTemperatureStatus>Core temperature: {0} (meltdown at {1})</ProjectManhattan.ReactorTemperatureStatus>
+    <!-- {0} = Core temperature change per hour, signed -->
+    <ProjectManhattan.ReactorTemperatureRate>Core temperature change: {0} per hour</ProjectManhattan.ReactorTemperatureRate>
+    <ProjectManhattan.ReactorCoreExposed>Not in an enclosed room: nothing cools the core, it heats up with each fuel rod in use.</ProjectManhattan.ReactorCoreExposed>
+
+    <!-- Fuel in inspection -->
+    <!-- {0} = Fuel rods in use, {1} = Time until the fuel runs out -->
+    <ProjectManhattan.ScaledFuelConsumption>Fuel rods in use: {0} (runs out in {1})</ProjectManhattan.ScaledFuelConsumption>
+
+</LanguageData>

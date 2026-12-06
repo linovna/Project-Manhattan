@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<Defs>
+	
+	<!-- ======== Supercomputer ======== -->
+	<!--
+    <ThingDef ParentName="BuildingBase">
+    <defName>PM_Supercomputer</defName>
+    <label>nuclear simulation supercomputer</label>
+    <description>A high-capacity supercomputer designed to run advanced physical simulations. Its primary purpose is modeling nuclear physics, enabling breakthroughs required to design atomic bombs and nuclear reactors.\nWhen linked to a hi-tech research bench, it increases research speed and unlocks specialized projects from simulation data. Each hi-tech research bench can connect up to 4 supercomputers.</description>
+        <graphicData>
+            <texPath>ProjectManhattan/Building/Supercomputer/Supercomputer</texPath>
+            <graphicClass>Graphic_Multi</graphicClass>
+            <drawSize>(6.25,6.5)</drawSize>
+        </graphicData>
+        <uiIconScale>0.85</uiIconScale>
+        <researchPrerequisites>
+            <li>PM_UraniumEnrichment</li>
+        </researchPrerequisites>
+        <size>(4,2)</size>
+        <rotatable>true</rotatable>
+        <altitudeLayer>Building</altitudeLayer>
+        <passability>Impassable</passability>
+        <castEdgeShadows>true</castEdgeShadows>
+        <fillPercent>0.75</fillPercent>
+        <designationCategory>Misc</designationCategory>
+        <minifiedDef>MinifiedThing</minifiedDef>
+        <canOverlapZones>false</canOverlapZones>
+        <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+        <thingCategories>
+            <li>BuildingsMisc</li>
+        </thingCategories>
+        <statBases>
+            <MaxHitPoints>400</MaxHitPoints>
+            <WorkToBuild>25000</WorkToBuild>
+            <Mass>800</Mass>
+            <Flammability>0.25</Flammability>
+        </statBases>
+        <costList>
+            <Steel>120</Steel>
+            <Plasteel>50</Plasteel>
+            <Gold>70</Gold>
+            <ComponentIndustrial>6</ComponentIndustrial>
+            <ComponentSpacer>1</ComponentSpacer>
+        </costList>
+        <coversFloor>true</coversFloor>
+        <holdsRoof>true</holdsRoof>
+        <building>
+            <destroySound>BuildingDestroyed_Metal_Medium</destroySound>
+        </building>
+        <comps>
+            <li Class="CompProperties_Facility">
+                <statOffsets>
+                    <ResearchSpeedFactor>0.2</ResearchSpeedFactor>
+                </statOffsets>
+                <maxSimultaneous>1</maxSimultaneous>
+                <maxDistance>16</maxDistance>
+            </li>
+            <li Class="CompProperties_Breakdownable" />
+            <li Class="CompProperties_Power">
+                <compClass>CompPowerTrader</compClass>
+                <shortCircuitInRain>true</shortCircuitInRain>
+                <basePowerConsumption>5000</basePowerConsumption>
+            </li>
+            <li Class="CompProperties_Flickable" />
+            <li Class="CompProperties_HeatPusher">
+                <compClass>CompHeatPusherPowered</compClass>
+                <heatPerSecond>38</heatPerSecond>
+                <heatPushMaxTemperature>65</heatPushMaxTemperature>
+            </li>
+        </comps>
+        <placeWorkers>
+            <li>PlaceWorker_ShowFacilitiesConnections</li>
+        </placeWorkers>
+        <constructionSkillPrerequisite>7</constructionSkillPrerequisite>
+    </ThingDef>
+    -->
+
+</Defs>	

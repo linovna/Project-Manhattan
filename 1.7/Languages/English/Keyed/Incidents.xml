@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  
+  <ProjectManhattan.LetterLabelRadioactiveIncident>Radioactive leak: {0}</ProjectManhattan.LetterLabelRadioactiveIncident>
+  <ProjectManhattan.RadioactiveIncident_One>A brief containment irregularity has been recorded at one of your nuclear facilities.
+    \nDuring the event, {0} was exposed to a concerning dose of ionizing radiation.
+    \nThe exposure is not immediately dangerous, yet it may worsen gradually if left unchecked. Providing potassium iodide tablets is recommended.
+    \nAll systems now report normal operation.</ProjectManhattan.RadioactiveIncident_One>
+  <ProjectManhattan.RadioactiveIncident_Two>Due to a mishandling during routine operations, a small amount of radioactive material was released and {0} was briefly exposed to a concerning amount of ionizing radiation.
+    \nThe exposure is not immediately life-threatening, but if left untreated it may worsen over time. Potassium iodide tablets are advised to limit further complications. 
+    \nFortunately, no lasting damage has been detected.</ProjectManhattan.RadioactiveIncident_Two>
+
+</LanguageData>

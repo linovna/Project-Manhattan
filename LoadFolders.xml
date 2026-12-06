@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<loadFolders>
+	<v1.6>
+		<!-- Core Files -->
+		<li>/</li>
+        <li>1.7</li>
+		<!-- Mod Patches -->
+		<li IfModActive="CETeam.CombatExtended">ModPatches/Combat Extended</li>
+		<li IfModNotActive="CETeam.CombatExtended">ModPatches/Combat Extended Not Loaded</li>
+		<li IfModActive="CETeam.CombatExtended" IfModNotActive="CETeam.CombatExtendedGuns">ModPatches/Combat Extended Mortar</li>
+		<li IfModActiveAll="CETeam.CombatExtended,CETeam.CombatExtendedGuns">ModPatches/Combat Extended Guns</li>
+		<li IfModActive="VanillaExpanded.VARME">ModPatches/Vanilla Armour Expanded</li>
+	</v1.6>
+	<v1.7>
+		<!-- Core Files -->
+		<li>/</li>
+        <li>1.7</li>
+		<!-- Mod Patches -->
+		<li IfModActive="CETeam.CombatExtended">ModPatches/Combat Extended</li>
+		<li IfModNotActive="CETeam.CombatExtended">ModPatches/Combat Extended Not Loaded</li>
+		<li IfModActive="CETeam.CombatExtended" IfModNotActive="CETeam.CombatExtendedGuns">ModPatches/Combat Extended Mortar</li>
+		<li IfModActiveAll="CETeam.CombatExtended,CETeam.CombatExtendedGuns">ModPatches/Combat Extended Guns</li>
+		<li IfModActive="VanillaExpanded.VARME">ModPatches/Vanilla Armour Expanded</li>
+	</v1.7>
+</loadFolders>

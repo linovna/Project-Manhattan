@@ -1,0 +1,31 @@
+<Project>
+  <!-- Settings shared by every Project Manhattan assembly. -->
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <OutputType>Library</OutputType>
+    <RootNamespace>ProjectManhattan</RootNamespace>
+    <Deterministic>true</Deterministic>
+    <Optimize>true</Optimize>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <!-- Steam workshop folder, used for the optional mod references (VEF, Combat Extended). -->
+    <WorkshopDir Condition="'$(WorkshopDir)' == ''">$(MSBuildThisFileDirectory)..\..\..\..\..\..\workshop\content\294100\</WorkshopDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Built against the RimWorld 1.6 reference assemblies (Assembly-CSharp + Unity) so that the same DLLs run on 1.6 and 1.7:
+         both LoadFolders entries load the 1.7 folder. -->
+    <PackageReference Include="Krafs.Rimworld.Ref" Version="1.6.4566" ExcludeAssets="runtime" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="obj\**;bin\**;.vs\**" />
+    <None Remove="obj\**;bin\**;.vs\**" />
+  </ItemGroup>
+</Project>

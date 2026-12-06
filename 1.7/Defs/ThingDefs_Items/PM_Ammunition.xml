@@ -1,0 +1,382 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+    <!-- ======== Depleted Uranium Round ======== -->
+    <ThingDef Name="PM_DURoundBase" ParentName="ResourceBase" Abstract="True">
+        <soundInteract>Metal_Drop</soundInteract>
+        <soundDrop>Standard_Drop</soundDrop>
+        <tickerType>Normal</tickerType>
+        <stackLimit>60</stackLimit>
+        <techLevel>Industrial</techLevel>
+        <tradeability>Sellable</tradeability>
+        <statBases>
+            <MaxHitPoints>50</MaxHitPoints>
+            <MarketValue>20</MarketValue>
+            <Mass>2.2</Mass>
+            <Flammability>1.0</Flammability>
+            <DeteriorationRate>1.5</DeteriorationRate>
+        </statBases>
+    </ThingDef>
+
+    <ThingDef ParentName="PM_DURoundBase">
+        <defName>PM_DURound</defName>
+        <label>depleted uranium round</label>
+        <description>Dense, armor-piercing ammunition made from depleted uranium. Extremely effective against hardened targets, but expensive to craft and heavy to transport.</description>
+        <graphicData>
+            <texPath>ProjectManhattan/Things/DURound</texPath>
+            <graphicClass>Graphic_StackCount</graphicClass>
+            <drawSize>0.9</drawSize>
+        </graphicData>
+        <projectileWhenLoaded>PM_Bullet_DURound</projectileWhenLoaded>
+    </ThingDef>
+
+    <ThingDef ParentName="BaseBullet">
+        <defName>PM_Bullet_DURound</defName>
+        <label>depleted uranium round</label>
+        <graphicData>
+            <texPath>ProjectManhattan/Projectile/DURound</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+        </graphicData>
+        <thingClass>Projectile_Explosive</thingClass>
+        <projectile>
+            <damageDef>Bomb</damageDef>
+            <damageAmountBase>40</damageAmountBase>
+            <stoppingPower>0.8</stoppingPower>
+            <armorPenetrationBase>1.0</armorPenetrationBase>
+            <speed>120</speed>
+            <explosionRadius>1.9</explosionRadius>
+            <explosionChanceToStartFire>0.1</explosionChanceToStartFire>
+        </projectile>
+    </ThingDef>
+
+    <!-- ======== Tactical Nuclear Warhead ======== -->
+    <ThingDef ParentName="ShellBase">
+        <defName>PM_Shell_TacticalNuke</defName>
+        <label>tactical nuclear warhead</label>
+        <!-- This description refers to : lethal radiation radius (40), radiation sickness radius (62, with or without CE), main blast radius (34) -->
+        <description>&lt;i&gt;&lt;color=#ff5959&gt;Evacuation of all personnel within 62 tiles of the impact is recommended for safe operation.&lt;/color&gt;&lt;/i&gt;
+                \nA rudimentary tactical nuclear warhead. Though smaller than strategic devices, its yield is still capable of devastating everything within the blast zone.
+                \nStructures are leveled and living beings incinerated by the combined effects of extreme heat and crushing overpressure. The thermal pulse ignites flammable materials across a wide area, often leaving the surroundings engulfed in fire.
+                \nAs with most low-yield nuclear weapons, the lethal radius from neutron radiation extends beyond the main blast (40 tiles versus 34), and no amount of cover can protect against it, so all personnel should be evacuated from the area before detonation.
+                \nIn the aftermath, a radioactive fallout will contaminate the region exposing anyone without proper shelter or protection to ionizing radiation for several days. A radioactive crater remains at ground zero as a grim reminder of the destructive power of nuclear weapons.
+                \nDespite its power, a nuclear detonation requires an extremely precise activation sequence. If the shell is damaged, the chain reaction will not trigger, resulting only in a much smaller fizzle explosion of the conventional explosives contained in the device accompanied by radioactive contamination.</description>
+        <graphicData>
+            <texPath>ProjectManhattan/Things/TacticalNuke</texPath>
+            <graphicClass>Graphic_StackCount</graphicClass>
+        </graphicData>
+        <!-- Stocked by traders only through PM_Traders.xml (rare, 1 or 2). Inherit="False" drops ShellBase's MortarShell tag,
+             which would make combat suppliers stock 20 to 40 of them -->
+        <tradeability>All</tradeability>
+        <tradeTags Inherit="False" />
+        <statBases>
+            <Mass>14</Mass>
+            <MarketValue>4000</MarketValue>
+        </statBases>
+        <!-- Quest rewards, like the antigrain warhead: its high value keeps it for exceptional rewards only -->
+        <thingSetMakerTags>
+            <li>RewardStandardCore</li>
+        </thingSetMakerTags>
+        <projectileWhenLoaded>PM_Bullet_TacticalNuke</projectileWhenLoaded>
+        <comps>
+            <!-- A damaged shell fizzles (see description): no CompProperties_Explosive, which would cook off as a plain explosion -->
+            <li Class="ProjectManhattan.CompProperties_DetonateOnHealthThreshold">
+                <healthThresholdPercent>0.3</healthThresholdPercent>
+                <detonateProjectile>PM_Bullet_NukeFizzle</detonateProjectile>
+                <wickTicks>60~120</wickTicks> <!-- burning wick before the fizzle, like vanilla shells -->
+                <armedDetonateProjectile>PM_Bullet_TacticalNuke</armedDetonateProjectile> <!-- "Arm warhead" gizmo -->
+                <armingCountdownTicks>2500</armingCountdownTicks> <!-- 1 in-game hour, ~42 s at normal speed -->
+            </li>
+        </comps>
+    </ThingDef>
+
+    <!-- ======== Nuclear Warhead Projectile ======== -->
+    <ThingDef ParentName="BaseBullet">
+        <defName>PM_Bullet_TacticalNuke</defName>
+        <label>tactical nuclear warhead</label>
+        <thingClass>ProjectManhattan.Projectile_SequentialExplosive</thingClass>
+        <graphicData>
+            <texPath>ProjectManhattan/Projectile/TacticalNuke</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+            <shaderType>TransparentPostLight</shaderType>
+        </graphicData>
+        <projectile>
+            <explosionRadius>40</explosionRadius> <!-- Has no impact other than the UI: lethal radiation radius -->
+            <explosionDelay>0</explosionDelay>
+            <flyOverhead>true</flyOverhead>
+            <speed>41</speed>
+            <!-- Sound -->
+            <soundHitThickRoof>Artillery_HitThickRoof</soundHitThickRoof>
+            <soundImpactAnticipate>MortarRound_PreImpact</soundImpactAnticipate>
+            <soundAmbient>MortarRound_Ambient</soundAmbient>
+        </projectile>
+        <modExtensions>
+            <!-- CE_Nuke.xml patches this extension by position (compositeExplosions/li[n], hediffApplications/li[n]) to set
+                 the CE damage values: keep the order of the entries in sync with it. -->
+            <li Class="ProjectManhattan.ModExtension_SequentialExplosions">
+                <suppressPrimaryExplosion>true</suppressPrimaryExplosion>
+                <vaporization>
+                    <radius>20</radius>
+                    <destroyIndestructible>false</destroyIndestructible>
+                </vaporization>
+                <compositeExplosions>
+                    <li> <!-- Main explosion 1 -->
+                        <countdown>2</countdown>
+                        <propagationSpeed>2</propagationSpeed>
+
+                        <doVisualEffects>false</doVisualEffects>
+                        <doSoundEffects>true</doSoundEffects>
+
+                        <radius>27</radius>
+                        <damageDef>BombSuper</damageDef>
+                        <damageAmount>700</damageAmount>
+                        <damageFalloff>true</damageFalloff> <!-- Falls up to 20% of max value -->
+
+                        <explosionEffect>PM_NukeExplosion</explosionEffect>
+                        <cloudMote>PM_Mote_NukeCloud</cloudMote> <!-- size, flash and shadow set by its NukeCloudProperties -->
+                        <explosionSound>Explosion_GiantBomb</explosionSound>
+                    </li>
+                    <li> <!-- Main explosion 2 -->
+                        <countdown>20</countdown>
+                        <propagationSpeed>2</propagationSpeed>
+                        
+                        <doVisualEffects>false</doVisualEffects>
+                        <doSoundEffects>false</doSoundEffects>
+                        
+                        <radius>34</radius>
+                        <damageDef>Bomb</damageDef>
+                        <damageAmount>300</damageAmount>
+                        <damageFalloff>true</damageFalloff>
+                        
+                        <!-- Ash with a soft, irregular edge -->
+                        <filthScatter>
+                            <thingDef>Filth_Ash</thingDef>
+                            <chance>0.45</chance>
+                            <fullRadius>22</fullRadius> <!-- full chance up to here -->
+                            <radius>46</radius>         <!-- fades down to 0 here, edge moved by up to +/-12 cells by the noise -->
+                            <edgeNoiseStrength>0.5</edgeNoiseStrength>
+                            <patchStrength>0.35</patchStrength>
+                        </filthScatter>
+                    </li>
+                    <li> <!-- Large bruise radius -->
+                        <countdown>36</countdown>
+                        <propagationSpeed>1</propagationSpeed>
+                        
+                        <doVisualEffects>true</doVisualEffects>
+                        <doSoundEffects>false</doSoundEffects>
+                        
+                        <radius>68</radius>
+                        <damageDef>Bomb</damageDef>
+                        <damageAmount>40</damageAmount>
+                        <damageFalloff>true</damageFalloff>
+
+                        <preExplosionSpawnSingleThingDef>PM_RadioactiveCraterHuge</preExplosionSpawnSingleThingDef>
+                    </li>
+                    <li> <!-- Stun 1 -->
+                        <countdown>36</countdown>
+                        <propagationSpeed>1.0</propagationSpeed>
+
+                        <doVisualEffects>false</doVisualEffects>
+                        <doSoundEffects>false</doSoundEffects>
+
+                        <radius>46</radius>
+                        <damageDef>Stun</damageDef>
+                        <damageAmount>50</damageAmount>
+                        <chanceToStartFire>0.6</chanceToStartFire>
+                    </li>
+                    <li> <!-- Stun 2 -->
+                        <countdown>40</countdown>
+                        <propagationSpeed>1.0</propagationSpeed>
+
+                        <doVisualEffects>false</doVisualEffects>
+                        <doSoundEffects>false</doSoundEffects>
+
+                        <damageDef>Stun</damageDef>
+                        <radius>68</radius>
+                        <damageAmount>15</damageAmount>
+                        <chanceToStartFire>0.2</chanceToStartFire>
+                    </li>
+                </compositeExplosions>
+                <hediffApplications>
+                    <li> <!-- Fatal Radiation-->
+                        <countdown>0</countdown>
+                        <radius>40</radius> <!-- Radius referred to in the description (also in CE_Nuke.xml); if you change this value, update the descriptions accordingly -->
+                        <hediffDef>PM_FatalRadiationExposure</hediffDef>
+                        <severityFalloff>true</severityFalloff>
+                        <maxSeverity>1.0</maxSeverity>
+                        <minSeverity>0.1</minSeverity>
+                        <minFullSeverityRadius>12</minFullSeverityRadius> <!-- 30% of the radius (a bit less than the former 14 out of 45) -->
+                        <useToxicResistance>true</useToxicResistance>
+                        <affectsMechanoids>true</affectsMechanoids>
+                    </li>
+                    <li> <!-- Radiation Sickness -->
+                        <countdown>0</countdown>
+                        <radius>62</radius> <!-- Same with CE. Radius referred to in the description (also in CE_Nuke.xml); if you change this value, update the descriptions accordingly -->
+                        <hediffDef>PM_RadiationExposure</hediffDef>
+                        <severityFalloff>true</severityFalloff>
+                        <maxSeverity>0.8</maxSeverity>
+                        <minSeverity>0.1</minSeverity>
+                        <!-- Severity drops linearly from full to radius: 0.8 - 0.7 * (d - 31) / (62 - 31) = 0.6 at the edge of
+                             the lethal radiation (40), so a pawn just beyond it gets about 60% -->
+                        <minFullSeverityRadius>31</minFullSeverityRadius>
+                        <useToxicResistance>true</useToxicResistance>
+                        <affectsMechanoids>false</affectsMechanoids>
+                    </li>
+                </hediffApplications>
+                <gameConditionApplications>
+                    <li>
+                        <countdown>1400</countdown>
+                        <gameConditionDef>PM_RadioactiveFallout</gameConditionDef>
+                        <durationMin>150000</durationMin> <!-- 2.5 days -->
+                        <durationMax>600000</durationMax> <!-- 10  days -->
+                        <chancePercent>100</chancePercent>
+                    </li>
+                </gameConditionApplications>
+                <letterApplications>
+                    <li>
+                        <countdown>1400</countdown>
+                        <letterTitle>ProjectManhattan.FalloutLetterLabel</letterTitle>
+                        <letterText>ProjectManhattan.FalloutLetterText</letterText>
+                        <letterType>ThreatSmall</letterType>
+                    </li>
+                </letterApplications>
+            </li>
+        </modExtensions>
+    </ThingDef>
+
+    <!-- ======== Fizzle Reaction Projectile ======== -->
+    <ThingDef ParentName="BaseBullet">
+        <defName>PM_Bullet_NukeFizzle</defName>
+        <label>nuclear warhead fizzle</label>
+        <thingClass>ProjectManhattan.Projectile_SequentialExplosive</thingClass>
+        <graphicData>
+            <texPath>ProjectManhattan/Projectile/TacticalNuke</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+            <shaderType>TransparentPostLight</shaderType>
+        </graphicData>
+        <projectile>
+            <damageDef>Bomb</damageDef>
+            <speed>99</speed>
+            <explosionRadius>30</explosionRadius> <!-- Has no impact other than the UI: radiation sickness radius -->
+        </projectile>
+        <!-- Fizzle = the tactical nuke (PM_Bullet_TacticalNuke) scaled down:
+             - its direct explosive power at 35% of the radius and 60% of the damage (explosions and stuns)
+               (no vaporization: the chain reaction never happened; a small radioactive crater instead of the huge one);
+             - its radioactive part at the nuke's severity, which already drops with distance, over smaller radii
+               (lethal radiation 19, radiation sickness 30, same with CE). Fallout: 40% of the nuke's duration.
+             Nuke values are given in comments; if they change, update these accordingly.
+             CE_Nuke.xml patches the damage values of this extension by position: keep the order of the entries in sync with it. -->
+        <modExtensions>
+            <li Class="ProjectManhattan.ModExtension_SequentialExplosions">
+                <suppressPrimaryExplosion>true</suppressPrimaryExplosion>
+                <!-- Every wave propagates at 0.5 (nuke: 1 to 2): a smaller blast, slow enough to be seen -->
+                <compositeExplosions>
+                    <li> <!-- Main explosion 1 (nuke: radius 27, BombSuper 700), with a small mushroom cloud -->
+                        <countdown>0</countdown>
+                        <propagationSpeed>0.5</propagationSpeed>
+
+                        <radius>9.45</radius>
+                        <damageDef>BombSuper</damageDef>
+                        <damageAmount>420</damageAmount>
+                        <damageFalloff>true</damageFalloff>
+
+                        <explosionEffect>PM_FizzleExplosion</explosionEffect> <!-- small flash -->
+                        <cloudMote>PM_Mote_FizzleCloud</cloudMote>
+                        <explosionSound>MortarBomb_Explode</explosionSound>
+
+                        <preExplosionSpawnSingleThingDef>PM_RadioactiveCraterSmall</preExplosionSpawnSingleThingDef> <!-- 3x3, radioactive over 7 cells -->
+                    </li>
+                    <li> <!-- Main explosion 2 (nuke: radius 34, Bomb 300) -->
+                        <countdown>18</countdown>
+                        <propagationSpeed>0.5</propagationSpeed>
+
+                        <doVisualEffects>false</doVisualEffects>
+                        <doSoundEffects>false</doSoundEffects>
+
+                        <radius>11.9</radius>
+                        <damageDef>Bomb</damageDef>
+                        <damageAmount>180</damageAmount>
+                        <damageFalloff>true</damageFalloff>
+                    </li>
+                    <li> <!-- Large bruise radius (nuke: radius 68, Bomb 40) -->
+                        <countdown>34</countdown>
+                        <propagationSpeed>0.5</propagationSpeed>
+
+                        <doSoundEffects>false</doSoundEffects>
+
+                        <radius>23.8</radius>
+                        <damageDef>Bomb</damageDef>
+                        <damageAmount>24</damageAmount>
+                        <damageFalloff>true</damageFalloff>
+                    </li>
+                    <li> <!-- Stun 1 (nuke: radius 46, Stun 50) -->
+                        <countdown>34</countdown>
+                        <propagationSpeed>0.5</propagationSpeed>
+
+                        <doVisualEffects>false</doVisualEffects>
+                        <doSoundEffects>false</doSoundEffects>
+
+                        <radius>16.1</radius>
+                        <damageDef>Stun</damageDef>
+                        <damageAmount>30</damageAmount>
+                        <chanceToStartFire>0.6</chanceToStartFire>
+                    </li>
+                    <li> <!-- Stun 2 (nuke: radius 68, Stun 15) -->
+                        <countdown>38</countdown>
+                        <propagationSpeed>0.5</propagationSpeed>
+
+                        <doVisualEffects>false</doVisualEffects>
+                        <doSoundEffects>false</doSoundEffects>
+
+                        <radius>23.8</radius>
+                        <damageDef>Stun</damageDef>
+                        <damageAmount>9</damageAmount>
+                        <chanceToStartFire>0.2</chanceToStartFire>
+                    </li>
+                </compositeExplosions>
+                <hediffApplications>
+                    <li> <!-- Fatal Radiation (nuke: radius 40, max 1.0, min 0.1, full within 12) -->
+                        <countdown>0</countdown>
+                        <radius>19</radius>
+                        <hediffDef>PM_FatalRadiationExposure</hediffDef>
+                        <severityFalloff>true</severityFalloff>
+                        <maxSeverity>1.0</maxSeverity>
+                        <minSeverity>0.1</minSeverity>
+                        <minFullSeverityRadius>4.5</minFullSeverityRadius> <!-- a bit less than 30% of the radius, like the nuke -->
+                        <useToxicResistance>true</useToxicResistance>
+                        <affectsMechanoids>true</affectsMechanoids>
+                    </li>
+                    <li> <!-- Radiation Sickness (nuke: radius 62, max 0.8, min 0.1, full within 31). Same with CE -->
+                        <countdown>0</countdown>
+                        <radius>30</radius>
+                        <hediffDef>PM_RadiationExposure</hediffDef>
+                        <severityFalloff>true</severityFalloff>
+                        <maxSeverity>0.8</maxSeverity>
+                        <minSeverity>0.1</minSeverity>
+                        <!-- 0.8 - 0.7 * (d - 14) / (30 - 14) = 0.58 at the edge of the lethal radiation (19), like the nuke -->
+                        <minFullSeverityRadius>14</minFullSeverityRadius>
+                        <useToxicResistance>true</useToxicResistance>
+                        <affectsMechanoids>false</affectsMechanoids>
+                    </li>
+                </hediffApplications>
+                <gameConditionApplications>
+                    <li> <!-- Fallout (nuke: 2.5 to 10 days) -->
+                        <countdown>1400</countdown>
+                        <gameConditionDef>PM_RadioactiveFallout</gameConditionDef>
+                        <durationMin>60000</durationMin>  <!-- 1 day -->
+                        <durationMax>240000</durationMax> <!-- 4 days -->
+                        <chancePercent>100</chancePercent>
+                    </li>
+                </gameConditionApplications>
+                <letterApplications>
+                    <li>
+                        <countdown>0</countdown>
+                        <letterTitle>ProjectManhattan.FizzleLetterLabel</letterTitle>
+                        <letterText>ProjectManhattan.FizzleLetterText</letterText>
+                        <letterType>ThreatSmall</letterType>
+                    </li>
+                </letterApplications>
+            </li>
+        </modExtensions>
+    </ThingDef>
+
+</Defs>

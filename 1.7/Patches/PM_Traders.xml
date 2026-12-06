@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+    <!-- Tactical nuclear warhead: rarely stocked by combat suppliers, 1 or 2 at a time.
+         countRange -17~2: 20 equally likely values, 1 or 2 in 2 of them = 10% chance per trader visit (vanilla uses -3~1 for 20%).
+         Works with and without CE (same defName, and CE keeps these trader kinds). -->
+    <Operation Class="PatchOperationAdd">
+        <xpath>Defs/TraderKindDef[defName="Orbital_CombatSupplier" or defName="Caravan_Outlander_CombatSupplier"]/stockGenerators</xpath>
+        <value>
+            <li Class="StockGenerator_SingleDef">
+                <thingDef>PM_Shell_TacticalNuke</thingDef>
+                <countRange>-17~2</countRange>
+            </li>
+        </value>
+    </Operation>
+
+</Patch>

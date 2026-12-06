@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+    <!-- Loaded only when Combat Extended is active WITHOUT Combat Extended Guns (see LoadFolders.xml).
+         Without CE Guns there is no howitzer, so the nuke is fired by the mortar. -->
+
+    <!-- The 81mm set has no <similarTo>, so CE's generic ammo mode leaves it untouched:
+         this works with generic ammo enabled or disabled. -->
+    <Operation Class="PatchOperationAdd">
+        <xpath>Defs/CombatExtended.AmmoSetDef[defName="AmmoSet_81mmMortarShell"]/ammoTypes</xpath>
+        <value>
+            <PM_Shell_TacticalNuke>PM_Bullet_TacticalNuke</PM_Shell_TacticalNuke>
+        </value>
+    </Operation>
+
+</Patch>

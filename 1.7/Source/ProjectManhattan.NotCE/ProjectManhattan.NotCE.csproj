@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>ProjectManhattan.NotCE</AssemblyName>
+    <OutputPath>..\..\..\ModPatches\Combat Extended Not Loaded\Assemblies\</OutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ProjectManhattan.Common\ProjectManhattan.Common.csproj" Private="false" />
+  </ItemGroup>
+</Project>

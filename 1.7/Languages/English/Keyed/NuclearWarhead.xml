@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+  <!-- Arming toggle of the tactical nuclear warhead (CompDetonateOnHealthThreshold). {0} = countdown duration -->
+  <ProjectManhattan.ArmWarheadLabel>Arm warhead</ProjectManhattan.ArmWarheadLabel>
+  <ProjectManhattan.ArmWarheadDesc>Order a colonist to start the activation sequence of this nuclear warhead where it lies. Once armed, it will detonate after {0}, with the full power of a nuclear explosion. Toggle it off to send a colonist to disarm it.
+    \nThe warhead is forbidden while armed. Moving it cancels the sequence, and if it is damaged before the end of the countdown, it will only fizzle.</ProjectManhattan.ArmWarheadDesc>
+  <ProjectManhattan.ArmWarheadConfirm>Order a colonist to arm this nuclear warhead? Once armed, it will detonate after {0}.
+    \nEvacuate all personnel from the area: no amount of cover protects against the radiation of the blast.</ProjectManhattan.ArmWarheadConfirm>
+  <ProjectManhattan.ArmWarheadStackDisabled>Only a single warhead can be armed. Split the stack first.</ProjectManhattan.ArmWarheadStackDisabled>
+
+  <!-- Right-click menu with a selected colonist. {0} = warhead label -->
+  <ProjectManhattan.ArmWarheadFloatMenu>Arm {0}</ProjectManhattan.ArmWarheadFloatMenu>
+  <ProjectManhattan.DisarmWarheadFloatMenu>Disarm {0}</ProjectManhattan.DisarmWarheadFloatMenu>
+
+  <ProjectManhattan.WarheadAwaitingArming>Awaiting a colonist to arm it.</ProjectManhattan.WarheadAwaitingArming>
+  <ProjectManhattan.WarheadAwaitingDisarming>Awaiting a colonist to disarm it.</ProjectManhattan.WarheadAwaitingDisarming>
+  <ProjectManhattan.WarheadArmedInspect>Armed: detonation in {0}</ProjectManhattan.WarheadArmedInspect>
+
+  <ProjectManhattan.WarheadArmedMessage>Nuclear warhead armed: detonation in {0}.</ProjectManhattan.WarheadArmedMessage>
+  <ProjectManhattan.WarheadDisarmedMessage>Nuclear warhead disarmed.</ProjectManhattan.WarheadDisarmedMessage>
+
+  <!-- Job reports. {0} = warhead label -->
+  <ProjectManhattan.ArmingWarheadReport>arming {0}.</ProjectManhattan.ArmingWarheadReport>
+  <ProjectManhattan.DisarmingWarheadReport>disarming {0}.</ProjectManhattan.DisarmingWarheadReport>
+
+</LanguageData>

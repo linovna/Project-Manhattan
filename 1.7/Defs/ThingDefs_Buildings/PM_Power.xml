@@ -1,0 +1,384 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<!-- ======== RTG ======== -->
+	<ThingDef ParentName="BuildingBase">
+		<defName>PM_RTG</defName>
+		<label>R.T.G.</label>
+		<description>&lt;i&gt;&lt;color=#ff5959&gt;Will break down if the room temperature exceeds 90°C.&lt;/color&gt;&lt;/i&gt;
+			\nA radioisotope thermoelectric generator (RTG) that converts the residual heat of decaying isotopes into electricity.
+			\nA steady and long-lasting power source that requires no refueling, though it still needs occasional repairs.</description>
+		<graphicData>
+			<texPath>ProjectManhattan/Building/RTG</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(1.3, 1.3)</drawSize>
+			<damageData>
+				<cornerTL>Damage/Corner</cornerTL>
+				<cornerTR>Damage/Corner</cornerTR>
+				<cornerBL>Damage/Corner</cornerBL>
+				<cornerBR>Damage/Corner</cornerBR>
+			</damageData>
+		</graphicData>
+		<altitudeLayer>Building</altitudeLayer>
+		<drawerType>MapMeshAndRealTime</drawerType>
+		<pathCost>42</pathCost>
+		<rotatable>false</rotatable>
+		<fillPercent>0.4</fillPercent>
+		<passability>PassThroughOnly</passability>
+		<leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+		<canOverlapZones>false</canOverlapZones>
+		<castEdgeShadows>true</castEdgeShadows>
+		<staticSunShadowHeight>0.2</staticSunShadowHeight>
+		<terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+		<thingCategories>
+			<li>BuildingsPower</li>
+		</thingCategories>
+		<statBases>
+			<MaxHitPoints>500</MaxHitPoints>
+			<Flammability>0</Flammability>
+			<WorkToBuild>25000</WorkToBuild>
+			<Beauty>-20</Beauty>
+			<Mass>20</Mass>
+		</statBases>
+		<designationCategory>Power</designationCategory>
+		<researchPrerequisites>
+			<li>PM_RTG</li>
+		</researchPrerequisites>
+		<size>(1,1)</size>
+		<costList>
+			<Steel>50</Steel>
+			<PM_EnrichedUranium>1</PM_EnrichedUranium>
+			<ComponentSpacer>1</ComponentSpacer>
+		</costList>
+
+		<tickerType>Rare</tickerType> <!-- 1 rare tick = 250 ticks -->
+		<comps>
+			<li Class="CompProperties_HeatPusher">
+				<heatPerSecond>9</heatPerSecond>
+			</li>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerPlant</compClass>
+				<basePowerConsumption>-600</basePowerConsumption>
+				<transmitsPower>true</transmitsPower>
+			</li>
+			<li Class="RimWorld.CompProperties_Breakdownable"/>
+			<li Class="ProjectManhattan.CompProperties_BreakdownableTemperature">
+				<temperatureThreshold>90</temperatureThreshold> <!-- Referred to in the description and the mod description -->
+				<checkIntervalRareTicks>4</checkIntervalRareTicks>
+				<breakdownChancePerCheck>0.2</breakdownChancePerCheck>
+
+				<!-- Message type and text for the breakdown notification -->
+				<temperatureBreakdownMessageKey>ProjectManhattan.RTGOverheatBreakdown</temperatureBreakdownMessageKey>
+				<temperatureBreakdownMessageDef>NegativeEvent</temperatureBreakdownMessageDef>
+			</li>
+		</comps>
+
+		<thingSetMakerTags>
+			<li>RewardStandardMidFreq</li>
+		</thingSetMakerTags>
+		<minifiedDef>MinifiedThing</minifiedDef>
+		<tradeability>Sellable</tradeability>
+		<tradeTags>
+			<li>ExoticBuilding</li>
+		</tradeTags>
+		<constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+	</ThingDef>
+
+	<!-- ======== Reactor ======== -->
+	<ThingDef ParentName="BuildingBase">
+		<defName>PM_Reactor</defName>
+		<label>nuclear reactor</label>
+		<description>A compact, fully automated fission reactor built for remote colonies. Under normal conditions, it delivers a steady, high-density energy supply with remarkable efficiency for its size.
+			\nEach enriched uranium fuel rod in use produces 5,000W and heat, up to 30,000W with 6 rods; the target fuel level sets how many rods are used. However, it requires careful management to avoid overheating and it cannot be turned off on demand: while fueled, at least one rod keeps burning.
+			\nIts core must be cooled through the room it stands in: the first rods in use heat the most, each further one less, and even a single rod needs cooling in a small room. Outside such a room, nothing cools it: from two rods, it overheats. If the reactor sustains severe damage or loses adequate cooling, the reaction can spiral out of control. A full meltdown would release lethal radiation and reduce the core to molten corium — a highly radioactive mass that remains behind as a dangerous, irradiating remnant after the reactor itself has failed.</description>
+		<thingClass>VEF.Buildings.SwappableBuilding</thingClass>
+		<graphicData>
+			<texPath>ProjectManhattan/Building/NuclearReactor</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(4.5,4.5)</drawSize>
+			<damageData>
+				<cornerTL>Damage/Corner</cornerTL>
+				<cornerTR>Damage/Corner</cornerTR>
+				<cornerBL>Damage/Corner</cornerBL>
+				<cornerBR>Damage/Corner</cornerBR>
+			</damageData>
+		</graphicData>
+		<altitudeLayer>Building</altitudeLayer>
+		<passability>PassThroughOnly</passability>
+		<pathCost>450</pathCost>
+		<blockWind>true</blockWind>
+		<scatterableOnMapGen>false</scatterableOnMapGen>
+		<fillPercent>0.7</fillPercent>
+		<blockLight>false</blockLight>
+		<canOverlapZones>false</canOverlapZones>
+		<statBases>
+			<MaxHitPoints>1000</MaxHitPoints>
+			<Flammability>0.3</Flammability>
+			<WorkToBuild>120000</WorkToBuild>
+		</statBases>
+		<tickerType>Normal</tickerType> <!-- Required by the core (heat pushed every second) and CompRefuelableScaledConsumption -->
+		<size>(4, 4)</size>
+		<costList>
+			<Steel>240</Steel>
+			<Plasteel>180</Plasteel>
+			<ComponentIndustrial>12</ComponentIndustrial>
+			<ComponentSpacer>6</ComponentSpacer>
+		</costList>
+
+		<comps>
+			<li Class="CompProperties_Power">
+				<compClass>ProjectManhattan.CompPowerPlantNuclear</compClass>
+				<!-- 5000W power production for each fuel rod in use, referred to in the description and the mod description -->
+				<basePowerConsumption>-5000</basePowerConsumption>
+				<transmitsPower>true</transmitsPower>
+			</li>
+			<!--<li Class="CompProperties_Flickable"/>-->
+			<li Class="CompProperties_Breakdownable"/>
+			<!-- Rods in use: the target fuel level (whole rods), limited by the rods loaded, at least one while fueled -->
+			<li Class="ProjectManhattan.CompProperties_RefuelableScaledConsumption">
+				<fuelCapacity>6</fuelCapacity> <!-- 6 rods in use at most -->
+				<targetFuelLevelConfigurable>true</targetFuelLevelConfigurable>
+				<initialConfigurableTargetFuelLevel>2</initialConfigurableTargetFuelLevel>
+				<fuelFilter>
+					<thingDefs>
+						<li>PM_EnrichedUranium</li>
+					</thingDefs>
+				</fuelFilter>
+				<fuelLabel>Fuel Rods</fuelLabel>
+				<!-- Per day, for each fuel rod in use: a rod lasts 50 days -->
+				<fuelConsumptionRate>0.02</fuelConsumptionRate>
+				<!-- The comp burns the fuel itself (scaled by the rods in use): vanilla consumption off -->
+				<consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+				<!-- The next rod is requested when the fuel drops to target - 1 + 0.04, slightly before a rod runs out:
+				     2 / rods in use days for a pawn to bring it (1 day with 2 rods). At the highest target (6), no room above it:
+				     the next rod is requested when one runs out, 5,000W short until a pawn brings it -->
+				<refuelMargin>0.04</refuelMargin>
+				<autoRefuelPercent>1.0</autoRefuelPercent>
+				<showFuelGizmo>true</showFuelGizmo>
+				<drawOutOfFuelOverlay>true</drawOutOfFuelOverlay>
+				<drawFuelGaugeInMap>true</drawFuelGaugeInMap>
+				<showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+			</li>
+			<!-- Heat and core temperature, driving the meltdown -->
+			<li Class="ProjectManhattan.CompProperties_NuclearReactorCore">
+				<!-- Heat pushed every second, by rods in use: each further rod adds about 75% of the previous one
+				     (+60, +45, +34, +25, +19, +15). A cooler removes about 24 (vanilla, outdoors at 20°C), the walls and roof of the
+				     room the rest. Outdoors at 20°C, coolers needed to stay below the warning (120°C) for 1 to 6 rods:
+				     interior 6x6 room 2/3/5/6/7/7, 8x8 1/3/4/5/6/7 (2 rods with 2 coolers: 124°C, warning without meltdown),
+				     10x10 0/2/3/4/5/6. 6 rods in an 8x8 room: 75°C with 7 coolers, 37°C with 8.
+				     Without cooler: 1 rod settles around 151°C (6x6) / 126°C (8x8), no meltdown (unless above 30°C outdoors in a
+				     6x6 room); 2 rods melt down in a 6x6 room (4h49), barely in an 8x8 one (161°C, about 10 hours), not in a 10x10
+				     one (137°C). -->
+				<heatPerSecondByRods>
+					<points>
+						<li>(0, 0)</li>
+						<li>(1, 60)</li>
+						<li>(2, 105)</li>
+						<li>(3, 139)</li>
+						<li>(4, 164)</li>
+						<li>(5, 183)</li>
+						<li>(6, 198)</li>
+					</points>
+				</heatPerSecondByRods>
+				<!-- Outside an enclosed room, the core heads for the outdoor temperature + 570°C × rods in use / 6 (95°C per rod):
+				     like an uncooled room, 1 rod never melts down (it would need 65°C outdoors), 2 rods do above -30°C outdoors -->
+				<exposedTemperatureRise>570</exposedTemperatureRise>
+				<!-- Core inertia: it moves toward its target (the room air, or the exposed temperature above) at
+				     max rate × tanh(gap / 50°C): 76% of the max rate at a 50°C gap, capped from about 150°C.
+				     Max rise 34°C per hour, max fall 22°C per hour, whatever the load (the rods act through the target).
+				     Warning (120°C) to meltdown (160°C) in a room at 250°C or more (a fire): about 1h10 -->
+				<coreHeatingRatePerHour>34</coreHeatingRatePerHour>
+				<coreCoolingRatePerHour>22</coreCoolingRatePerHour>
+				<temperatureGapScale>50</temperatureGapScale>
+			</li>
+			<li Class="ProjectManhattan.CompProperties_TriggerSwap">
+				<!-- Damage trigger (no meltdown without fuel) -->
+				<enableDamageTrigger>true</enableDamageTrigger>
+				<healthThresholdPercent>0.3</healthThresholdPercent>
+
+				<!-- Temperature trigger, on the core temperature (no meltdown without fuel) -->
+				<enableTemperatureTrigger>true</enableTemperatureTrigger>
+				<temperatureThreshold>160</temperatureThreshold>
+				<temperatureWarningOffset>40</temperatureWarningOffset> <!-- Warning at 120°C -->
+				<checkIntervalTicks>250</checkIntervalTicks>
+
+				<!-- Warning letter -->
+				<temperatureWarningLabelKey>ProjectManhattan.MeltdownWarningLetterLabel</temperatureWarningLabelKey>
+				<temperatureWarningTextKey>ProjectManhattan.MeltdownWarningLetterText</temperatureWarningTextKey>
+				<temperatureWarningLetterDef>ThreatSmall</temperatureWarningLetterDef>
+
+				<!-- Meltdown letters -->
+				<temperatureThresholdLabelKey>ProjectManhattan.MeltdownLetterLabel</temperatureThresholdLabelKey>
+				<temperatureThresholdTextKey>ProjectManhattan.MeltdownLetterText</temperatureThresholdTextKey>
+				<temperatureThresholdLetterDef>ThreatBig</temperatureThresholdLetterDef>
+				<damageTriggerLabelKey>ProjectManhattan.MeltdownDamageLetterLabel</damageTriggerLabelKey>
+				<damageTriggerTextKey>ProjectManhattan.MeltdownDamageLetterText</damageTriggerTextKey>
+				<damageTriggerLetterDef>ThreatBig</damageTriggerLetterDef>
+
+				<!-- Trigger explosion -->
+				<sequentialExplosionProjectileDef>PM_Explosion_Reactor</sequentialExplosionProjectileDef>
+			</li>
+		</comps>
+		<!-- Transforms into a damaged nuclear reactor when health drops below a certain threshold or the core temperature rises above a certain threshold. -->
+		<modExtensions>
+			<li Class="VEF.Buildings.SwappableBuildingDetails">
+				<buildingLeft>PM_DamagedReactor</buildingLeft>
+				<deconstructSound>BuildingDestroyed_Metal_Big</deconstructSound>
+			</li>
+		</modExtensions>
+
+		<rotatable>false</rotatable>
+		<terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+		<designationCategory>Power</designationCategory>
+		<leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+
+		<building>
+			<ai_chillDestination>false</ai_chillDestination>
+		</building>
+		<constructEffect>ConstructMetal</constructEffect>
+    	<researchPrerequisites>
+			<li>PM_NuclearEnergy</li>
+		</researchPrerequisites>
+		<constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+	</ThingDef>
+
+	<!-- ======== Damaged Reactor ======== -->
+	<ThingDef ParentName="CraterBase">
+        <defName>PM_DamagedReactor</defName>
+        <label>damaged nuclear reactor</label>
+        <description>&lt;i&gt;&lt;color=#ff5959&gt;Approach with extreme caution.&lt;/color&gt;&lt;/i&gt;
+			\nThis reactor has suffered irreversible core damage. Its fuel has melted and pooled into unstable corium within the containment shell, continuing to emit intense radiation and residual decay heat.
+			\nThe exposed core releases lethal amounts of radiation, with intensity rising sharply at close range. It should only be approached with proper protective gear, and dismantled or sealed in a safe, roofed structure to contain the radiation.</description>
+		<statBases>
+			<Beauty>-100</Beauty>
+		</statBases>
+        <building>
+            <uninstallWork>18000</uninstallWork> <!-- 6 hours -->
+        </building>
+
+        <size>(4, 4)</size>
+        <graphicData Inherit="False">
+			<graphicClass>Graphic_Single</graphicClass>
+            <texPath>ProjectManhattan/Building/NuclearReactorDamaged</texPath>
+            <drawSize>(4.5, 4.5)</drawSize>
+        </graphicData>
+        
+        <tickerType>Normal</tickerType> <!-- Heat pushed every second rather than in chunks every 250 ticks -->
+        <comps>
+			<!-- Residual decay heat, between 1 rod (60) and 2 rods (105) in use. Sealed in a 6x6 sarcophagus (one cell around it),
+			     outdoors at 20°C: about 183°C without cooler, 152°C with 1, 122°C with 2, 55°C with 3 -->
+			<li Class="CompProperties_HeatPusher">
+				<heatPerSecond>85</heatPerSecond>
+			</li>
+            <li Class="ProjectManhattan.CompProperties_CompCauseHediffSeverity_AoE">
+                <hediff>PM_RadiationBuildup</hediff>
+
+                <checkInterval>250</checkInterval> <!-- In ticks (tickerType Normal) -->
+                <severityStart>0.06</severityStart>
+                <severityIncrement>0.06</severityIncrement>
+				<useToxicResistance>true</useToxicResistance>
+
+				<sameRoofedRoomOnly>true</sameRoofedRoomOnly>
+				<blockedByOtherRoofedRooms>true</blockedByOtherRoofedRooms> <!-- pawns in other roofed rooms are sheltered -->
+
+                <severityFalloff>true</severityFalloff>
+                <minFullSeverityRadius>6</minFullSeverityRadius>
+                <range>21</range>
+            </li>
+		</comps>
+
+		<placeWorkers>
+			<li>ProjectManhattan.PlaceWorker_CompCauseHediffSeverity_AoE</li>
+		</placeWorkers>
+        <drawPlaceWorkersWhileSelected>true</drawPlaceWorkersWhileSelected>
+    </ThingDef>
+
+	<!-- ======== Reactor Explosion ========-->
+	<ThingDef ParentName="BaseBullet">
+        <defName>PM_Explosion_Reactor</defName>
+        <label>nuclear reactor explosion</label>
+        <thingClass>ProjectManhattan.Projectile_SequentialExplosive</thingClass>
+		<graphicData> <!-- Placeholder, not used -->
+            <texPath>ProjectManhattan/Projectile/TacticalNuke</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+        </graphicData>
+        <modExtensions>
+            <li Class="ProjectManhattan.ModExtension_SequentialExplosions">
+                <suppressPrimaryExplosion>true</suppressPrimaryExplosion>
+                <compositeExplosions>
+                    <li> <!-- Core explosion -->
+                        <countdown>0</countdown>
+                        <propagationSpeed>0.2</propagationSpeed> <!-- The flash and cloud completly hide the explosion if it's too fast -->
+
+                        <doVisualEffects>true</doVisualEffects>
+                        <doSoundEffects>true</doSoundEffects>
+
+                        <radius>9</radius>
+                        <damageDef>Bomb</damageDef>
+                        <damageAmount>60</damageAmount>
+                        <damageFalloff>false</damageFalloff>
+
+                        <explosionEffect>PM_ReactorExplosion</explosionEffect>
+                        <cloudMote>PM_Mote_ReactorCloud</cloudMote>
+                        <explosionSound>Explosion_GiantBomb</explosionSound>
+
+                        <postExplosionSpawnThingDef>Filth_Ash</postExplosionSpawnThingDef>
+                        <postExplosionSpawnChance>0.1</postExplosionSpawnChance>
+                        <postExplosionSpawnThingCount>1</postExplosionSpawnThingCount>
+                    </li>
+                    <li> <!-- Large bruise radius -->
+                        <countdown>6</countdown>
+                        <propagationSpeed>0.2</propagationSpeed>
+
+                        <doVisualEffects>true</doVisualEffects>
+                        <doSoundEffects>false</doSoundEffects>
+
+                        <radius>16</radius>
+                        <damageDef>Bomb</damageDef>
+                        <damageAmount>40</damageAmount>
+                        <damageFalloff>true</damageFalloff>
+                    </li>
+                </compositeExplosions>
+                <hediffApplications>
+                    <li> <!-- Fatal Radiation-->
+                        <countdown>0</countdown>
+                        <radius>12</radius>
+                        <hediffDef>PM_FatalRadiationExposure</hediffDef>
+                        <severityFalloff>true</severityFalloff>
+                        <maxSeverity>0.9</maxSeverity>
+                        <minSeverity>0.1</minSeverity>
+                        <minFullSeverityRadius>0</minFullSeverityRadius>
+                        <useToxicResistance>true</useToxicResistance>
+                        <affectsMechanoids>true</affectsMechanoids>
+                    </li>
+                    <li> <!-- Radiation Sickness -->
+                        <countdown>0</countdown>
+                        <radius>30</radius>
+                        <hediffDef>PM_RadiationExposure</hediffDef>
+                        <severityFalloff>true</severityFalloff>
+                        <maxSeverity>1</maxSeverity>
+                        <minSeverity>0</minSeverity>
+                        <minFullSeverityRadius>0</minFullSeverityRadius>
+                        <useToxicResistance>true</useToxicResistance>
+                        <affectsMechanoids>false</affectsMechanoids>
+                    </li>
+                </hediffApplications>
+                <gameConditionApplications>
+                    <li>
+                        <countdown>1400</countdown>
+                        <gameConditionDef>PM_RadioactiveFallout</gameConditionDef>
+                        <durationMin>150000</durationMin> <!-- 2.5 days -->
+                        <durationMax>600000</durationMax> <!-- 10  days -->
+                        <chancePercent>100</chancePercent>
+                    </li>
+                </gameConditionApplications>
+            </li>
+        </modExtensions>
+        <projectile>
+            <!-- Damage -->
+            <explosionRadius>29</explosionRadius> <!-- Has no impact other than the UI for the explosion radius -->
+            <explosionDelay>0</explosionDelay>
+        </projectile>
+    </ThingDef>
+
+</Defs>

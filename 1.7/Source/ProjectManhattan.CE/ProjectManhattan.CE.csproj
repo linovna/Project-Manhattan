@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>ProjectManhattan.CE</AssemblyName>
+    <OutputPath>..\..\..\ModPatches\Combat Extended\Assemblies\</OutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ProjectManhattan.Common\ProjectManhattan.Common.csproj" Private="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="CombatExtended">
+      <HintPath>$(WorkshopDir)3495749827\Assemblies\CombatExtended.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

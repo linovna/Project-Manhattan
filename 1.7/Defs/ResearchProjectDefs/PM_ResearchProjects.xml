@@ -1,0 +1,150 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <ResearchTabDef>
+    <defName>PM_NuclearResearch</defName>
+    <label>Nuclear</label>
+    <generalTitle>Atomic energy research projects</generalTitle>
+    <generalDescription>A research branch focused on the nuclear fuel cycle — from ore refinement and enrichment to power generation and weaponization. Provides reliable energy sources but requires careful handling of radioactive materials and extremely skilled personnel.</generalDescription>
+  </ResearchTabDef>
+
+  <ResearchProjectDef>
+    <defName>PM_UraniumProcessing</defName>
+    <label>uranium processing</label>
+    <description>Industrial techniques for refining raw uranium ore into yellowcake using chemical treatments. A critical step toward producing usable nuclear materials.</description>
+    <baseCost>1500</baseCost>
+    <discoveredLetterTitle>The First Steps into the Atomic Age</discoveredLetterTitle>
+    <discoveredLetterText>Your researchers have successfully refined raw uranium ore into yellowcake, a modest achievement in appearance yet one that opens the door to an entirely new domain of science.
+      \nFor the first time, your colony can begin to explore the strange and powerful forces hidden within the atom. These early chemical processes mark the beginning of a vast field of research.
+      \nThe path ahead may lead to revolutionary sources of energy, new materials and weapons but comes with significant risks.</discoveredLetterText>
+    <techLevel>Industrial</techLevel>
+    <tab>PM_NuclearResearch</tab>
+    <prerequisites>
+      <li>MultiAnalyzer</li>
+    </prerequisites>
+    <researchViewX>1.0</researchViewX>
+    <researchViewY>2.0</researchViewY>
+    <requiredResearchFacilities>
+      <li>MultiAnalyzer</li>
+    </requiredResearchFacilities>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>PM_UraniumEnrichment</defName>
+    <label>uranium enrichment</label>
+    <description>Mastery of isotope separation with rudimentary mass spectrometers, enabling the production of enriched uranium suitable for reactors. Energy-hungry, but essential for nuclear fuel.
+      \nRequires very skilled personnel.</description>
+    <baseCost>2600</baseCost>
+    <techLevel>Industrial</techLevel>
+    <tab>PM_NuclearResearch</tab>
+    <prerequisites>
+      <li>PM_UraniumProcessing</li>
+      <li>AdvancedFabrication</li> <!-- Its calutron, like the later reactor, RTG and supercomputer, costs advanced components -->
+    </prerequisites>
+    <researchViewX>2.0</researchViewX>
+    <researchViewY>2.0</researchViewY>
+    <requiredResearchFacilities>
+      <li>MultiAnalyzer</li>
+    </requiredResearchFacilities>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>PM_NuclearEnergy</defName>
+    <label>nuclear energy</label>
+    <description>Harnessing the power of nuclear fission for civilian electricity. Unlocks reactors capable of producing vast amounts of energy from enriched uranium, with proper cooling and containment.</description>
+    <baseCost>4000</baseCost>
+    <techLevel>Industrial</techLevel>
+    <tab>PM_NuclearResearch</tab>
+    <prerequisites>
+      <li>PM_UraniumEnrichment</li>
+    </prerequisites>
+    <researchViewX>3.0</researchViewX>
+    <researchViewY>2.0</researchViewY>
+    <requiredResearchFacilities>
+      <li>MultiAnalyzer</li>
+      <!-- <li>PM_Supercomputer</li> -->
+    </requiredResearchFacilities>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>PM_RTG</defName>
+    <label>decay heat power</label>
+    <description>Knowledge of radioisotope thermoelectric generators, devices that convert the residual heat of decaying isotopes into electricity. Compact and long-lasting, needing no refueling, though far less powerful than a full reactor.</description>
+    <baseCost>1500</baseCost>
+    <techLevel>Industrial</techLevel>
+    <tab>PM_NuclearResearch</tab>
+    <prerequisites>
+      <li>PM_UraniumEnrichment</li>
+    </prerequisites>
+    <researchViewX>3.0</researchViewX>
+    <researchViewY>3.0</researchViewY>
+    <requiredResearchFacilities>
+      <li>MultiAnalyzer</li>
+    </requiredResearchFacilities>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>PM_MilitaryApplications</defName>
+    <label>militarized applications</label>
+    <description>Research military applications for depleted uranium recovered from enrichment. Enables fabrication of depleted uranium rounds used by powerful marauder railgun turrets, leveraging high density for superior armor penetration and devastating firepower.</description>
+    <baseCost>3200</baseCost>
+    <techLevel>Industrial</techLevel>
+    <tab>PM_NuclearResearch</tab>
+    <prerequisites>
+      <li>PM_UraniumEnrichment</li>
+      <li>HeavyTurrets</li>
+    </prerequisites>
+    <hiddenPrerequisites>
+      <li>PrecisionRifling</li>
+    </hiddenPrerequisites>
+    <researchViewX>3.0</researchViewX>
+    <researchViewY>1.0</researchViewY>
+    <requiredResearchFacilities>
+      <li>MultiAnalyzer</li>
+    </requiredResearchFacilities>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>PM_NuclearWarhead</defName>
+    <label>tactical nuclear warhead</label>
+    <description>Research into the fabrication of rudimentary tactical nuclear warheads using military-grade uranium, thus bringing devastation to the rim.</description>
+    <baseCost>5000</baseCost>
+    <techLevel>Industrial</techLevel>
+    <tab>PM_NuclearResearch</tab>
+    <prerequisites>
+      <li>PM_MilitaryApplications</li>
+      <li>Fabrication</li>
+    </prerequisites>
+    <researchViewX>4.0</researchViewX>
+    <researchViewY>1.0</researchViewY>
+    <requiredResearchFacilities>
+      <li>MultiAnalyzer</li>
+      <!-- <li>PM_Supercomputer</li> -->
+    </requiredResearchFacilities>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>PM_RadiationProtection</defName>
+    <label>radiation protection</label>
+    <description>Develop advanced protective gear for environmental hazards and medical treatments for radiation exposure, specifically the production of potassium iodide. Essential for safely handling radioactive materials and mitigating the risks of nuclear energy.</description>
+    <baseCost>2000</baseCost>
+    <techLevel>Industrial</techLevel>
+    <tab>PM_NuclearResearch</tab>
+    <prerequisites>
+      <li>PM_UraniumEnrichment</li>
+    </prerequisites>
+    <researchViewX>3.0</researchViewX>
+    <researchViewY>4.0</researchViewY>
+    <requiredResearchFacilities>
+      <li>MultiAnalyzer</li>
+    </requiredResearchFacilities>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+  </ResearchProjectDef>
+
+</Defs>

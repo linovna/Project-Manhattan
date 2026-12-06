@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+    <!-- Arming / disarming a tactical nuclear warhead: a colonist applies the player's order, like flicking a switch.
+         See Source/ProjectManhattan.Common/Detonation (CompDetonateOnHealthThreshold, WarheadArmingJob). -->
+
+    <DesignationDef>
+        <defName>PM_ArmingToggle</defName>
+        <texturePath>Designations/Flick</texturePath>
+        <targetType>Thing</targetType>
+        <designateCancelable>false</designateCancelable> <!-- cancelled through the warhead's own toggle -->
+    </DesignationDef>
+
+    <JobDef>
+        <defName>PM_ToggleWarheadArming</defName>
+        <driverClass>ProjectManhattan.JobDriver_ToggleWarheadArming</driverClass>
+        <reportString>handling TargetA.</reportString> <!-- replaced by "arming" / "disarming" in the job driver -->
+        <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+    </JobDef>
+
+    <WorkGiverDef>
+        <defName>PM_ToggleWarheadArming</defName>
+        <label>arm or disarm nuclear warheads</label>
+        <giverClass>ProjectManhattan.WorkGiver_ToggleWarheadArming</giverClass>
+        <workType>BasicWorker</workType>
+        <verb>arm</verb>
+        <gerund>arming</gerund>
+        <priorityInType>510</priorityInType> <!-- just before flicking switches (500) -->
+    </WorkGiverDef>
+
+</Defs>

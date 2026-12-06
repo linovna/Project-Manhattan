@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <ThingDef ParentName="MakeableDrugPillBase">
+    <defName>PM_PotassiumIodide</defName>
+    <label>potassium iodide</label>
+    <description>&lt;i&gt;&lt;color=#ff007f&gt;Useful against radiation sickness and radiation buildup.&lt;/color&gt;&lt;/i&gt;
+      \nPotassium iodide tablets, issued for emergency use during nuclear incidents. By saturating the thyroid with stable iodine, they help block the absorption of radioactive iodine, reducing the risk of long-term radiation damage.
+      \nThe treatment will slowly reduce the severity of radiation-related health issues, but it is not an instant cure and does not heal tumors or dementia already caused by radiation. Pawns will need to take a daily dose during a few days or even weeks in order to fully recover.</description>
+    <graphicData>
+      <texPath>ProjectManhattan/Things/PotassiumIodide</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+      <drawSize>0.75</drawSize>
+    </graphicData>
+    <rotatable>false</rotatable>
+    <statBases>
+      <WorkToMake>500</WorkToMake>
+      <MarketValue>32</MarketValue>
+      <Mass>0.002</Mass>
+    </statBases>
+    <techLevel>Industrial</techLevel>
+    <ingestible>
+      <drugCategory>Medical</drugCategory>
+      <outcomeDoers>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>PM_PotassiumIodide</hediffDef>
+          <severity>1.0</severity>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+    <recipeMaker>
+      <researchPrerequisite>PM_RadiationProtection</researchPrerequisite>
+      <recipeUsers>
+        <li>DrugLab</li>
+      </recipeUsers>
+    </recipeMaker>
+    <costList>
+      <Neutroamine>2</Neutroamine>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Drug">
+        <listOrder>1000</listOrder>
+        <overdoseSeverityOffset>
+          <min>0.08</min>
+          <max>0.14</max>
+        </overdoseSeverityOffset>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <HediffDef>
+    <defName>PM_PotassiumIodide</defName>
+    <label>Potassium iodide</label>
+    <description>&lt;i&gt;&lt;color=#ff007f&gt;Useful against radiation sickness and radiation buildup.&lt;/color&gt;&lt;/i&gt;
+      \nPotassium iodide tablets, issued for emergency use during nuclear incidents. By saturating the thyroid with stable iodine, they help block the absorption of radioactive iodine, reducing the risk of long-term radiation damage.
+      \nThe treatment will slowly reduce the severity of radiation-related health issues, but it is not an instant cure and does not heal tumors or dementia already caused by radiation. Pawns will need to take a daily dose during a few days or even weeks in order to fully recover.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1,0,0.5)</defaultLabelColor>
+    <scenarioCanAdd>true</scenarioCanAdd>
+    <maxSeverity>1.0</maxSeverity>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks> <!-- 1 day -->
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+      <li Class="ProjectManhattan.HediffCompProperties_TargetedSeverityPerDay">
+        <compClass>ProjectManhattan.HediffComp_ChangeSeverity</compClass>
+        <affectedHediffs>
+          <li>
+            <hediffDef>PM_RadiationExposure</hediffDef>
+            <severityPerDay>-0.06</severityPerDay>
+          </li>
+          <li>
+            <hediffDef>PM_RadiationBuildup</hediffDef>
+            <severityPerDay>-0.04</severityPerDay>
+          </li>
+        </affectedHediffs>
+      </li>
+    </comps>
+ </HediffDef>
+
+</Defs>

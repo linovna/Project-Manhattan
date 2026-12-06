@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+    <!-- Loaded only when Combat Extended AND Combat Extended Guns are active (see LoadFolders.xml).
+         The nuke is then fired by the CE Guns howitzer only (105mm ammo set). -->
+
+    <Operation Class="CombatExtended.PatchOperationSettingsConditional">
+        <settingName>genericAmmo</settingName>
+
+        <!-- ======== Standard ammo system ======== -->
+        <nomatch Class="PatchOperationAdd">
+            <xpath>Defs/CombatExtended.AmmoSetDef[defName="AmmoSet_105mmHowitzerShell"]/ammoTypes</xpath>
+            <value>
+                <PM_Shell_TacticalNuke>PM_Bullet_TacticalNuke</PM_Shell_TacticalNuke>
+            </value>
+        </nomatch>
+
+        <!-- ======== Generic ammo system ========
+             CE's AmmoGeneralizer rebuilds AmmoSet_105mmHowitzerShell (similarTo AmmoSet_ArtilleryShell):
+             each of its ammos is replaced by the ammo of the same ammoClass found in AmmoSet_ArtilleryShell,
+             and the original ammo is hidden (menuHidden) and its "Make" recipe removed from every bench.
+             Adding the nuke itself to the 105mm set would therefore make it disappear entirely.
+             Instead, the 105mm set receives a placeholder of the same ammoClass (Nuke), which the
+             generalizer hides and swaps for the real nuke registered in AmmoSet_ArtilleryShell. -->
+        <match Class="PatchOperationSequence">
+            <operations>
+                <li Class="PatchOperationAdd">
+                    <xpath>Defs/CombatExtended.AmmoSetDef[defName="AmmoSet_105mmHowitzerShell"]/ammoTypes</xpath>
+                    <value>
+                        <PM_Shell_TacticalNuke_GenericLink>PM_Bullet_TacticalNuke</PM_Shell_TacticalNuke_GenericLink>
+                    </value>
+                </li>
+                <li Class="PatchOperationAdd">
+                    <xpath>Defs/CombatExtended.AmmoSetDef[defName="AmmoSet_ArtilleryShell"]/ammoTypes</xpath>
+                    <value>
+                        <PM_Shell_TacticalNuke>PM_Bullet_TacticalNuke</PM_Shell_TacticalNuke>
+                    </value>
+                </li>
+                <li Class="PatchOperationAdd">
+                    <xpath>Defs</xpath>
+                    <value>
+                        <!-- Technical placeholder, never meant to exist in game -->
+                        <ThingDef Class="CombatExtended.AmmoDef" ParentName="HeavyAmmoBase">
+                            <defName>PM_Shell_TacticalNuke_GenericLink</defName>
+                            <label>tactical nuclear warhead (generic ammo link)</label>
+                            <description>Technical placeholder used to link the tactical nuclear warhead to the howitzer when Combat Extended's generic ammo is enabled. It should never exist in game.</description>
+                            <graphicData>
+                                <texPath>ProjectManhattan/Things/TacticalNuke</texPath>
+                                <graphicClass>Graphic_StackCount</graphicClass>
+                            </graphicData>
+                            <statBases>
+                                <Mass>34</Mass>
+                                <Bulk>28</Bulk>
+                            </statBases>
+                            <tradeability>None</tradeability>
+                            <tradeTags Inherit="False" />
+                            <menuHidden>true</menuHidden>
+                            <isMortarAmmo>true</isMortarAmmo>
+                            <ammoClass>Nuke</ammoClass>
+                        </ThingDef>
+                    </value>
+                </li>
+            </operations>
+        </match>
+    </Operation>
+
+</Patch>

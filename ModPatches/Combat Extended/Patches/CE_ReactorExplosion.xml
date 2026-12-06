@@ -1,45 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
-    
-	<!-- ============= Patch reactor explosion ============= -->
-    <Operation Class="PatchOperationReplace">
-        <xpath>Defs/ThingDef[defName="PM_Explosion_Reactor"]/modExtensions/li[@Class="ProjectManhattan.ModExtension_SequentialExplosions"]/compositeExplosions</xpath>
-        <value>
-            <compositeExplosions>
-                <li> <!-- Core explosion -->
-                    <countdown>0</countdown>
-                    <propagationSpeed>0.2</propagationSpeed> <!-- The flash and cloud completly hide the explosion if it's too fast -->
 
-                    <doVisualEffects>true</doVisualEffects>
-                    <doSoundEffects>true</doSoundEffects>
-
-                    <radius>9</radius>
-                    <damageDef>Bomb</damageDef>
-                    <damageAmount>140</damageAmount>
-                    <damageFalloff>false</damageFalloff>
-
-                    <explosionEffect>PM_ReactorExplosion</explosionEffect>
-                    <explosionSound>Explosion_GiantBomb</explosionSound>
-
-                    <postExplosionSpawnThingDef>Filth_Ash</postExplosionSpawnThingDef>
-                    <postExplosionSpawnChance>0.1</postExplosionSpawnChance>
-                    <postExplosionSpawnThingCount>1</postExplosionSpawnThingCount>
-                </li>
-                <li> <!-- Large bruise radius -->
-                    <countdown>6</countdown>
-                    <propagationSpeed>0.2</propagationSpeed>
-
-                    <doVisualEffects>true</doVisualEffects>
-                    <doSoundEffects>false</doSoundEffects>
-
-                    <radius>16</radius>
-                    <damageDef>Bomb</damageDef>
-                    <damageAmount>80</damageAmount>
-                    <damageFalloff>true</damageFalloff>
-                </li>
-            </compositeExplosions>
-        </value>
+    <!-- Reactor explosion: CE damage values, the rest of the explosion is defined in PM_Power.xml -->
+    <Operation Class="PatchOperationSequence">
+        <operations>
+            <li Class="PatchOperationReplace"> <!-- Core explosion -->
+                <xpath>Defs/ThingDef[defName="PM_Explosion_Reactor"]/modExtensions/li[@Class="ProjectManhattan.ModExtension_SequentialExplosions"]/compositeExplosions/li[1]/damageAmount</xpath>
+                <value><damageAmount>140</damageAmount></value>
+            </li>
+            <li Class="PatchOperationReplace"> <!-- Large bruise radius -->
+                <xpath>Defs/ThingDef[defName="PM_Explosion_Reactor"]/modExtensions/li[@Class="ProjectManhattan.ModExtension_SequentialExplosions"]/compositeExplosions/li[2]/damageAmount</xpath>
+                <value><damageAmount>80</damageAmount></value>
+            </li>
+        </operations>
     </Operation>
 
-    
 </Patch>

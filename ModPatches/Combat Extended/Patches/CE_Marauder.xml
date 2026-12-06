@@ -96,12 +96,6 @@
             <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
         </ThingDef>
 
-        <!-- ======== Marauder Turret Minified ======== -->
-        <ThingDef ParentName="MinifiedTurretBase">
-            <defName>MinifiedPM_MarauderTurret</defName>
-            <label>CEPM marauder turret</label>
-        </ThingDef>
-
         <!-- ======== Marauder Turret Gun ======== -->
         <ThingDef ParentName="BaseAutoTurretGun">
             <defName>PM_Gun_MarauderTurret</defName>

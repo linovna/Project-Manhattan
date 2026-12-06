@@ -74,10 +74,6 @@
 			<li Class="CombatExtended.ApparelDefExtension">
 				<isSoftArmor>true</isSoftArmor>
 			</li>
-			<li Class="CombatExtended.ApperalRenderingExtension"> <!-- todo : does not seem to work -->
-				<HideHair>true</HideHair>
-				<HideBeard>true</HideBeard>
-			</li>
 		</value>
 	</Operation>
 

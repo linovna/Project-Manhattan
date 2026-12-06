@@ -1,26 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Patch>
 
-    <Operation Class="PatchOperationFindMod">
-		<mods>
-			<li>Vanilla Armour Expanded</li>
-		</mods>
-        <match Class="PatchOperationSequence">
-        <operations>
+    <!-- Loaded only with Vanilla Armour Expanded (see LoadFolders.xml): its HAZMAT suit and mask are replaced by this mod's. -->
 
-            <li Class="PatchOperationRemove">
-                <xpath>/Defs/ThingDef[defName="VAE_Apparel_HAZMATSuit"]</xpath>
-            </li>
+    <Operation Class="PatchOperationRemove">
+        <xpath>/Defs/ThingDef[defName="VAE_Apparel_HAZMATSuit" or defName="VAE_Headgear_HAZMATMask"]</xpath>
+    </Operation>
 
-            <li Class="PatchOperationRemove">
-                <xpath>/Defs/ThingDef[defName="VAE_Headgear_HAZMATMask"]</xpath>
-            </li>
+    <Operation Class="PatchOperationRemove">
+        <xpath>/Defs/ResearchProjectDef[defName="VAE_HazardProtection"]</xpath>
+    </Operation>
 
-            <li Class="PatchOperationRemove">
-                <xpath>/Defs/ResearchProjectDef[defName="VAE_HazardProtection"]</xpath>
-            </li>
-
-        </operations>
+    <!-- With Vanilla Achievements Expanded, VAE's "craft 6 HAZMAT suits" achievement now counts this mod's suit -->
+    <Operation Class="PatchOperationConditional">
+        <xpath>/Defs/AchievementsExpanded.AchievementDef/tracker[def="VAE_Apparel_HAZMATSuit"]/def</xpath>
+        <match Class="PatchOperationReplace">
+            <xpath>/Defs/AchievementsExpanded.AchievementDef/tracker[def="VAE_Apparel_HAZMATSuit"]/def</xpath>
+            <value>
+                <def>PM_Apparel_HAZMATSuit</def>
+            </value>
         </match>
     </Operation>
 

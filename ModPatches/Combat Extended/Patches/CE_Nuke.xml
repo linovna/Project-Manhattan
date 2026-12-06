@@ -1,45 +1,130 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
 
-    <!-- ============================================ -->
-	<!-- ======== REMOVE CURRENT NON-CE DEFS ======== -->
+    <!-- The nuke projectile and the fizzle keep their base defs (PM_Ammunition.xml): only what differs with CE is
+         patched here (CE projectile class and parent, graphic, damage values). The shell is replaced, it has to be a CE
+         AmmoDef. The nuke is added to an ammo set depending on the active mods (see LoadFolders.xml):
+         - CE only      : ModPatches/Combat Extended Mortar -> 81mm mortar ammo set
+         - CE + CE Guns : ModPatches/Combat Extended Guns   -> 105mm howitzer ammo set -->
+
+    <!-- ======== Shell and recipe: replaced by CE versions ======== -->
 
     <Operation Class="PatchOperationRemove">
         <xpath>Defs/ThingDef[defName="PM_Shell_TacticalNuke"]</xpath>
     </Operation>
 
     <Operation Class="PatchOperationRemove">
-        <xpath>Defs/ThingDef[defName="PM_Bullet_TacticalNuke"]</xpath>
-    </Operation>
-
-    <Operation Class="PatchOperationRemove">
         <xpath>Defs/RecipeDef[defName="PM_Make_TacticalNuke"]</xpath>
     </Operation>
-    
-    
-    
 
-    
-    <!-- ============================================== -->
-	<!-- ============= PATCH CE AMMO SET ============== -->
-    
-    <Operation Class="PatchOperationAdd">
-        <xpath>Defs/CombatExtended.AmmoSetDef[defName="AmmoSet_105mmHowitzerShell"]/ammoTypes</xpath>
+    <!-- ======== Nuke and fizzle projectiles: CE projectile ======== -->
+
+    <Operation Class="PatchOperationAttributeSet">
+        <xpath>Defs/ThingDef[defName="PM_Bullet_TacticalNuke" or defName="PM_Bullet_NukeFizzle"]</xpath>
+        <attribute>ParentName</attribute>
+        <value>Base105mmHowitzerShell</value>
+    </Operation>
+
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="PM_Bullet_TacticalNuke" or defName="PM_Bullet_NukeFizzle"]/graphicData</xpath>
         <value>
-            <PM_Shell_TacticalNuke>PM_Bullet_TacticalNuke</PM_Shell_TacticalNuke>
+            <graphicData>
+                <texPath>Things/Projectile/Cannon/Howitzer/HE</texPath>
+                <graphicClass>Graphic_Single</graphicClass>
+            </graphicData>
         </value>
     </Operation>
 
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="PM_Bullet_TacticalNuke"]/projectile</xpath>
+        <value>
+            <projectile Class="CombatExtended.ProjectilePropertiesCE">
+                <damageDef>Bomb</damageDef>
+                <explosionRadius>40</explosionRadius> <!-- Has no impact other than the UI: lethal radiation radius -->
+                <shellingProps>
+                    <tilesPerTick>0.05</tilesPerTick>
+                </shellingProps>
+            </projectile>
+        </value>
+    </Operation>
 
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="PM_Bullet_NukeFizzle"]/projectile</xpath>
+        <value>
+            <projectile Class="CombatExtended.ProjectilePropertiesCE">
+                <damageDef>Bomb</damageDef>
+                <explosionRadius>30</explosionRadius> <!-- Has no impact other than the UI: radiation sickness radius -->
+            </projectile>
+        </value>
+    </Operation>
 
+    <!-- ======== Nuke: CE damage values (BombSuper has 800 base damage and 320 base armor penetration with CE) ======== -->
 
+    <Operation Class="PatchOperationSequence">
+        <operations>
+            <li Class="PatchOperationReplace"> <!-- Main explosion 1: leaves no survivors -->
+                <xpath>Defs/ThingDef[defName="PM_Bullet_TacticalNuke"]/modExtensions/li[@Class="ProjectManhattan.ModExtension_SequentialExplosions"]/compositeExplosions/li[1]/damageAmount</xpath>
+                <value><damageAmount>1600</damageAmount></value>
+            </li>
+            <li Class="PatchOperationReplace"> <!-- Main explosion 2: survivable with good armor -->
+                <xpath>Defs/ThingDef[defName="PM_Bullet_TacticalNuke"]/modExtensions/li[@Class="ProjectManhattan.ModExtension_SequentialExplosions"]/compositeExplosions/li[2]/damageDef</xpath>
+                <value><damageDef>BombSuper</damageDef></value>
+            </li>
+            <li Class="PatchOperationReplace">
+                <xpath>Defs/ThingDef[defName="PM_Bullet_TacticalNuke"]/modExtensions/li[@Class="ProjectManhattan.ModExtension_SequentialExplosions"]/compositeExplosions/li[2]/damageAmount</xpath>
+                <value><damageAmount>600</damageAmount></value>
+            </li>
+            <li Class="PatchOperationReplace"> <!-- Large bruise radius -->
+                <xpath>Defs/ThingDef[defName="PM_Bullet_TacticalNuke"]/modExtensions/li[@Class="ProjectManhattan.ModExtension_SequentialExplosions"]/compositeExplosions/li[3]/damageAmount</xpath>
+                <value><damageAmount>45</damageAmount></value>
+            </li>
+            <li Class="PatchOperationReplace"> <!-- Stun 1: about 8 s -->
+                <xpath>Defs/ThingDef[defName="PM_Bullet_TacticalNuke"]/modExtensions/li[@Class="ProjectManhattan.ModExtension_SequentialExplosions"]/compositeExplosions/li[4]/damageAmount</xpath>
+                <value><damageAmount>16</damageAmount></value>
+            </li>
+            <li Class="PatchOperationReplace"> <!-- Stun 2 -->
+                <xpath>Defs/ThingDef[defName="PM_Bullet_TacticalNuke"]/modExtensions/li[@Class="ProjectManhattan.ModExtension_SequentialExplosions"]/compositeExplosions/li[5]/damageAmount</xpath>
+                <value><damageAmount>7</damageAmount></value>
+            </li>
+        </operations>
+    </Operation>
 
-	<!-- ============================================== -->
-	<!-- ======== ADD NEW DEFS TAILORED FOR CE ======== -->
+    <!-- ======== Fizzle: the CE nuke scaled down like in PM_Ammunition.xml (60% of the damage; radiation radii are the same as without CE) ======== -->
+
+    <Operation Class="PatchOperationSequence">
+        <operations>
+            <li Class="PatchOperationReplace"> <!-- Main explosion 1 (nuke: BombSuper 1600) -->
+                <xpath>Defs/ThingDef[defName="PM_Bullet_NukeFizzle"]/modExtensions/li[@Class="ProjectManhattan.ModExtension_SequentialExplosions"]/compositeExplosions/li[1]/damageAmount</xpath>
+                <value><damageAmount>960</damageAmount></value>
+            </li>
+            <li Class="PatchOperationReplace"> <!-- Main explosion 2 (nuke: BombSuper 600) -->
+                <xpath>Defs/ThingDef[defName="PM_Bullet_NukeFizzle"]/modExtensions/li[@Class="ProjectManhattan.ModExtension_SequentialExplosions"]/compositeExplosions/li[2]/damageDef</xpath>
+                <value><damageDef>BombSuper</damageDef></value>
+            </li>
+            <li Class="PatchOperationReplace">
+                <xpath>Defs/ThingDef[defName="PM_Bullet_NukeFizzle"]/modExtensions/li[@Class="ProjectManhattan.ModExtension_SequentialExplosions"]/compositeExplosions/li[2]/damageAmount</xpath>
+                <value><damageAmount>360</damageAmount></value>
+            </li>
+            <li Class="PatchOperationReplace"> <!-- Large bruise radius (nuke: Bomb 45) -->
+                <xpath>Defs/ThingDef[defName="PM_Bullet_NukeFizzle"]/modExtensions/li[@Class="ProjectManhattan.ModExtension_SequentialExplosions"]/compositeExplosions/li[3]/damageAmount</xpath>
+                <value><damageAmount>27</damageAmount></value>
+            </li>
+            <li Class="PatchOperationReplace"> <!-- Stun 1 (nuke: Stun 16) -->
+                <xpath>Defs/ThingDef[defName="PM_Bullet_NukeFizzle"]/modExtensions/li[@Class="ProjectManhattan.ModExtension_SequentialExplosions"]/compositeExplosions/li[4]/damageAmount</xpath>
+                <value><damageAmount>10</damageAmount></value>
+            </li>
+            <li Class="PatchOperationReplace"> <!-- Stun 2 (nuke: Stun 7) -->
+                <xpath>Defs/ThingDef[defName="PM_Bullet_NukeFizzle"]/modExtensions/li[@Class="ProjectManhattan.ModExtension_SequentialExplosions"]/compositeExplosions/li[5]/damageAmount</xpath>
+                <value><damageAmount>4</damageAmount></value>
+            </li>
+        </operations>
+    </Operation>
+
+    <!-- ======== New defs tailored for CE ======== -->
 
     <Operation Class="PatchOperationAdd">
-		<xpath>Defs</xpath>
-		<value>
+        <xpath>Defs</xpath>
+        <value>
 
         <!-- ==================== Nuke ammo category ==================== -->
         <CombatExtended.AmmoCategoryDef>
@@ -50,237 +135,67 @@
         </CombatExtended.AmmoCategoryDef>
 
         <!-- ==================== Nuke shell ammo ==================== -->
-        <ThingDef Class="CombatExtended.AmmoDef" ParentName="105mmHowitzerShellBase">
+        <!-- Caliber-neutral: depending on the active mods, it is fired by the mortar or by the howitzer -->
+        <ThingDef Class="CombatExtended.AmmoDef" ParentName="HeavyAmmoBase">
             <defName>PM_Shell_TacticalNuke</defName>
-            <label>105mm tactical nuclear warhead</label>
-            <!-- This description refers to : lethal radiation radius (45), radiation sickness raidus (70), main blast radius (34) -->
-            <description>&lt;i&gt;&lt;color=#ff5959&gt;Evacuation of all personnel within 70 tiles of the impact is recommended for safe operation.&lt;/color&gt;&lt;/i&gt;
+            <label>tactical nuclear warhead</label>
+            <!-- This description refers to : lethal radiation radius (40), radiation sickness radius (62, same without CE), main blast radius (34) -->
+            <description>&lt;i&gt;&lt;color=#ff5959&gt;Evacuation of all personnel within 62 tiles of the impact is recommended for safe operation.&lt;/color&gt;&lt;/i&gt;
                 \nA rudimentary tactical nuclear warhead. Though smaller than strategic devices, its yield is still capable of devastating everything within the blast zone.
                 \nStructures are leveled and living beings incinerated by the combined effects of extreme heat and crushing overpressure. The thermal pulse ignites flammable materials across a wide area, often leaving the surroundings engulfed in fire.
-                \nAs with most low-yield nuclear weapons, the lethal radius from neutron radiation extends beyond the main blast (45 tiles versus 34), and no amount of cover can protect against it, so all personnel should be evactuated from the area before detonation.
+                \nAs with most low-yield nuclear weapons, the lethal radius from neutron radiation extends beyond the main blast (40 tiles versus 34), and no amount of cover can protect against it, so all personnel should be evacuated from the area before detonation.
                 \nIn the aftermath, a radioactive fallout will contaminate the region exposing anyone without proper shelter or protection to ionizing radiation for several days. A radioactive crater remains at ground zero as a grim reminder of the destructive power of nuclear weapons.
-                \nDespite its power, a nuclear detonation requires an extremely precise activation sequence. If the shell is damaged, the chain reaction will not trigger, resulting only in a much smaller fizzle explosion of the conventionnal explosives contained in the device accompanied by radioactive contamination.</description>
+                \nDespite its power, a nuclear detonation requires an extremely precise activation sequence. If the shell is damaged, the chain reaction will not trigger, resulting only in a much smaller fizzle explosion of the conventional explosives contained in the device accompanied by radioactive contamination.</description>
             <stackLimit>5</stackLimit>
             <statBases>
                 <MaxHitPoints>250</MaxHitPoints>
                 <Mass>34</Mass>
                 <Bulk>28</Bulk>
-                <!-- <MarketValue>4000</MarketValue> Game's own materials and labor value estimation puts it at 4755$ -->
+                <!-- No MarketValue: computed from materials and work -->
             </statBases>
             <graphicData>
                 <texPath>ProjectManhattan/Things/TacticalNuke</texPath>
                 <graphicClass>Graphic_StackCount</graphicClass>
             </graphicData>
+            <thingCategories>
+                <li>AmmoShells</li>
+            </thingCategories>
+            <!-- Inherit="False": no CE_AmmoInjector / CE_HeavyAmmo from HeavyAmmoBase, the nuke must not be handed out like regular ammo.
+                 No CE_AutoEnableCrafting tag on purpose: CE would also add the recipe to the machining table.
+                 MakePM_Shell_TacticalNuke stays on the fabrication bench only (see its recipeUsers). -->
+            <tradeTags Inherit="False">
+                <li>CE_AutoEnableTrade</li>
+            </tradeTags>
+            <!-- AmmoBase sets None and CE_AutoEnableTrade only switches it to All once the game is loaded, after the def error
+                 check: PM_Traders.xml's stock generators need it set here ("tradeability doesn't allow traders to sell this thing") -->
+            <tradeability>All</tradeability>
+            <!-- AmmoBase sets both to True and only CE_AmmoInjector-tagged ammo gets them toggled off by CE's AmmoInjector:
+                 without that tag, they must be cleared here, or the warhead is hidden from the dev menus and destroyed when dropped -->
+            <menuHidden>false</menuHidden>
+            <destroyOnDrop>false</destroyOnDrop>
+            <!-- Never dropped to siegers: CE picks siege shells among every ammo their artillery can fire, with no market value cap
+                 (vanilla caps it at 250, which already rules out the nuke's 4000) -->
+            <spawnAsSiegeAmmo>false</spawnAsSiegeAmmo>
+            <!-- Quest rewards, like the base def (PM_Ammunition.xml): its high value keeps it for exceptional rewards only.
+                 Traders: rare stock from PM_Traders.xml only (CE's ammo category stock generators stock nothing) -->
+            <thingSetMakerTags>
+                <li>RewardStandardCore</li>
+            </thingSetMakerTags>
+            <cookOffFlashScale>25</cookOffFlashScale>
+            <cookOffSound>MortarBomb_Explode</cookOffSound>
+            <isMortarAmmo>true</isMortarAmmo>
             <ammoClass>Nuke</ammoClass>
             <comps>
                 <li Class="ProjectManhattan.CompProperties_DetonateOnHealthThreshold">
                     <healthThresholdPercent>0.3</healthThresholdPercent>
                     <detonateProjectile>PM_Bullet_NukeFizzle</detonateProjectile>
+                    <wickTicks>60~120</wickTicks> <!-- burning wick before the fizzle, like vanilla shells -->
+                    <armedDetonateProjectile>PM_Bullet_TacticalNuke</armedDetonateProjectile> <!-- "Arm warhead" gizmo -->
+                    <armingCountdownTicks>2500</armingCountdownTicks> <!-- 1 in-game hour, ~42 s at normal speed -->
                 </li>
             </comps>
         </ThingDef>
 
-        <!-- ==================== Nuke explosion projectile ==================== -->
-        <ThingDef ParentName="Base105mmHowitzerShell">
-            <defName>PM_Bullet_TacticalNuke</defName>
-            <label>105mm tactical nuclear warhead</label>
-            <thingClass>ProjectManhattan.Projectile_SequentialExplosive</thingClass>
-            <graphicData>
-                <texPath>Things/Projectile/Cannon/Howitzer/HE</texPath>
-                <graphicClass>Graphic_Single</graphicClass>
-            </graphicData>
-            <projectile Class="CombatExtended.ProjectilePropertiesCE">
-                <damageDef>Bomb</damageDef>
-                <explosionRadius>45</explosionRadius>
-                <shellingProps>
-                    <tilesPerTick>0.05</tilesPerTick>
-                </shellingProps>
-            </projectile>
-            <modExtensions>
-                <li Class="ProjectManhattan.ModExtension_SequentialExplosions">
-                    <suppressPrimaryExplosion>true</suppressPrimaryExplosion>
-                    <vaporization>
-                        <li>
-                            <radius>20</radius>
-                            <destroyIndestructible>false</destroyIndestructible>
-                        </li>
-                    </vaporization>
-                    <compositeExplosions>
-                        <li> <!-- Main explosion 1 -->
-                            <countdown>2</countdown>
-                            <propagationSpeed>2</propagationSpeed>
-
-                            <doVisualEffects>false</doVisualEffects>
-                            <doSoundEffects>true</doSoundEffects>
-
-                            <radius>27</radius>
-                            <damageDef>BombSuper</damageDef>    <!-- BombSuper has 800 base damage and 320 base armor penetration with CE -->
-                            <damageAmount>1600</damageAmount>   <!-- Leaves no survivors -->
-                            <damageFalloff>true</damageFalloff> <!-- Falls up to 20% of max value -->
-
-                            <explosionEffect>PM_NukeExplosion</explosionEffect>
-                            <explosionSound>Explosion_GiantBomb</explosionSound>
-
-                            <postExplosionSpawnThingDef>Filth_Ash</postExplosionSpawnThingDef>
-                            <postExplosionSpawnChance>0.1</postExplosionSpawnChance>
-                            <postExplosionSpawnThingCount>1</postExplosionSpawnThingCount>
-                        </li>
-                        <li> <!-- Main explosion 2 -->
-                            <countdown>20</countdown>
-                            <propagationSpeed>2</propagationSpeed>
-                            
-                            <doVisualEffects>false</doVisualEffects>
-                            <doSoundEffects>false</doSoundEffects>
-                            
-                            <radius>34</radius> <!-- Radius referred to in the description; if you change this value, update the description accordingly -->
-                            <damageDef>BombSuper</damageDef>
-                            <damageAmount>600</damageAmount> <!-- Survivable with good armor -->
-                            <damageFalloff>true</damageFalloff>
-                            
-                            <postExplosionSpawnThingDef>Filth_Ash</postExplosionSpawnThingDef>
-                            <postExplosionSpawnChance>0.4</postExplosionSpawnChance>
-                            <postExplosionSpawnThingCount>1</postExplosionSpawnThingCount>
-                        </li>
-                        <li> <!-- Large bruise radius -->
-                            <countdown>36</countdown>
-                            <propagationSpeed>1</propagationSpeed>
-                            
-                            <doVisualEffects>true</doVisualEffects>
-                            <doSoundEffects>false</doSoundEffects>
-                            
-                            <radius>68</radius>
-                            <damageDef>Bomb</damageDef>
-                            <damageAmount>45</damageAmount>
-                            <damageFalloff>true</damageFalloff>
-
-                            <preExplosionSpawnSingleThingDef>PM_RadioactiveCraterHuge</preExplosionSpawnSingleThingDef>
-                        </li>
-                        <li> <!-- Stun 1 -->
-                            <countdown>36</countdown>
-                            <propagationSpeed>1.0</propagationSpeed>
-
-                            <doVisualEffects>false</doVisualEffects>
-                            <doSoundEffects>false</doSoundEffects>
-
-                            <radius>46</radius>
-                            <damageDef>Stun</damageDef>
-                            <damageAmount>16</damageAmount> <!-- About 8s -->
-                            <chanceToStartFire>0.6</chanceToStartFire>
-                        </li>
-                        <li> <!-- Stun 2 -->
-                            <countdown>40</countdown>
-                            <propagationSpeed>1.0</propagationSpeed>
-
-                            <doVisualEffects>false</doVisualEffects>
-                            <doSoundEffects>false</doSoundEffects>
-
-                            <damageDef>Stun</damageDef>
-                            <radius>68</radius>
-                            <damageDef>Stun</damageDef>
-                            <damageAmount>7</damageAmount>
-                            <chanceToStartFire>0.2</chanceToStartFire>
-                        </li>
-                    </compositeExplosions>
-                    <hediffApplications>
-                        <li> <!-- Fatal Radiation-->
-                            <countdown>0</countdown>
-                            <radius>45</radius> <!-- Radius referred to in the description; if you change this value, update the description accordingly -->
-                            <hediffDef>PM_FatalRadiationExposure</hediffDef>
-                            <severityFalloff>true</severityFalloff>
-                            <maxSeverity>1.0</maxSeverity>
-                            <minSeverity>0.1</minSeverity>
-                            <minFullSeverityRadius>15</minFullSeverityRadius>
-                            <useToxicResistance>true</useToxicResistance>
-                            <affectsMechanoids>true</affectsMechanoids>
-                        </li>
-                        <li> <!-- Radiation Sickness -->
-                            <countdown>0</countdown>
-                            <radius>68</radius> <!-- Radius referred to in the description; if you change this value, update the description accordingly -->
-                            <hediffDef>PM_RadiationExposure</hediffDef>
-                            <severityFalloff>true</severityFalloff>
-                            <maxSeverity>0.8</maxSeverity>
-                            <minSeverity>0.1</minSeverity>
-                            <minFullSeverityRadius>45</minFullSeverityRadius>
-                            <useToxicResistance>true</useToxicResistance>
-                            <affectsMechanoids>false</affectsMechanoids>
-                        </li>
-                    </hediffApplications>
-                    <gameConditionApplications>
-                        <li>
-                            <countdown>1400</countdown>
-                            <gameConditionDef>PM_RadioactiveFallout</gameConditionDef>
-                            <durationMin>150000</durationMin> <!-- 2.5 days -->
-                            <durationMax>600000</durationMax> <!-- 10  days -->
-                            <chancePercent>100</chancePercent>
-                        </li>
-                    </gameConditionApplications>
-                    <letterApplications>
-                        <li>
-                            <countdown>1400</countdown>
-                            <letterTitle>ProjectManhattan.FalloutLetterLabel</letterTitle>
-                            <letterText>ProjectManhattan.FalloutLetterText</letterText>
-                            <letterType>ThreatSmall</letterType>
-                        </li>
-                    </letterApplications>
-                </li>
-            </modExtensions>
-        </ThingDef>
-
-        <!-- ==================== Fizzle reaction projectile ==================== -->
-        <ThingDef ParentName="Base105mmHowitzerShell">
-            <defName>PM_Bullet_NukeFizzle</defName>
-            <label>nuclear warhead fizzle</label>
-            <thingClass>ProjectManhattan.Projectile_SequentialExplosive</thingClass>
-            <graphicData>
-                <texPath>Things/Projectile/Cannon/Howitzer/HE</texPath>
-                <graphicClass>Graphic_Single</graphicClass>
-            </graphicData>
-            <!-- similiar to a 105mm HE Shell -->
-            <projectile Class="CombatExtended.ProjectilePropertiesCE">
-                <damageDef>Bomb</damageDef>
-                <damageAmountBase>217</damageAmountBase>
-                <explosionRadius>4</explosionRadius>
-                <soundExplode>MortarBomb_Explode</soundExplode>
-                <applyDamageToExplosionCellsNeighbors>true</applyDamageToExplosionCellsNeighbors>
-                <preExplosionSpawnSingleThingDef>Filth_BlastMark</preExplosionSpawnSingleThingDef>
-            </projectile>
-            <comps>
-                <li Class="CombatExtended.CompProperties_Fragments">
-                    <fragments>
-                        <Fragment_Large>30</Fragment_Large>
-                        <Fragment_Small>33</Fragment_Small>
-                    </fragments>
-                </li>
-            </comps>
-            <modExtensions>
-                <li Class="ProjectManhattan.ModExtension_SequentialExplosions">
-                    <suppressPrimaryExplosion>false</suppressPrimaryExplosion>
-                    <hediffApplications>
-                        <li> <!-- Radiation Sickness -->
-                            <countdown>0</countdown>
-                            <radius>15</radius>
-                            <hediffDef>PM_RadiationExposure</hediffDef>
-                            <severityFalloff>true</severityFalloff>
-                            <maxSeverity>0.8</maxSeverity>
-                            <minSeverity>0.1</minSeverity>
-                            <minFullSeverityRadius>0</minFullSeverityRadius>
-                            <useToxicResistance>true</useToxicResistance>
-                            <affectsMechanoids>false</affectsMechanoids>
-                        </li>
-                    </hediffApplications>
-                    <letterApplications>
-                        <li>
-                            <countdown>0</countdown>
-                            <letterTitle>ProjectManhattan.FizzleLetterLabel</letterTitle>
-                            <letterText>ProjectManhattan.FizzleLetterText</letterText>
-                            <letterType>ThreatSmall</letterType>
-                        </li>
-                    </letterApplications>
-                </li>
-            </modExtensions>
-        </ThingDef>
-
-        
         <!-- ==================== Recipes ==================== -->
         <RecipeDef>
             <defName>MakePM_Shell_TacticalNuke</defName>
@@ -341,6 +256,6 @@
         </RecipeDef>
 
         </value>
-	</Operation>
-    
+    </Operation>
+
 </Patch>
