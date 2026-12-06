@@ -13,6 +13,7 @@ namespace ProjectManhattan
 
         public static ThingDef PM_RTG;
         public static ThingDef PM_Reactor;
+        public static ThingDef PM_DamagedReactor;
 
         public static DesignationDef PM_ArmingToggle;
         public static JobDef PM_ToggleWarheadArming;

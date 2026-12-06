@@ -25,26 +25,39 @@ namespace ProjectManhattan
         /// <summary>Tale recorded on the leak's victim (Tale_SinglePawn).</summary>
         private const string VictimTaleDefName = "PM_RadiationBuildup";
 
-        /// <summary>Whether the map has a working RTG or reactor (not broken down, switched on and, for the reactor, fueled).</summary>
-        public static bool HasRadioactiveBuilding(Map map)
+        /// <summary>Buildings a leak can come from.</summary>
+        private static IEnumerable<ThingDef> SourceDefs
         {
-            return AnyWorking(map.listerThings.ThingsOfDef(PM_DefOf.PM_RTG))
-                || AnyWorking(map.listerThings.ThingsOfDef(PM_DefOf.PM_Reactor));
+            get
+            {
+                yield return PM_DefOf.PM_RTG;
+                yield return PM_DefOf.PM_Reactor;
+                yield return PM_DefOf.PM_DamagedReactor;
+            }
         }
 
-        private static bool AnyWorking(List<Thing> buildings)
+        /// <summary>
+        /// Whether the map has an active radioactive building: a working RTG or reactor (not broken down, switched on and,
+        /// for the reactor, fueled), or a reactor wreck (always active).
+        /// </summary>
+        public static bool HasRadioactiveBuilding(Map map)
         {
-            for (int i = 0; i < buildings.Count; i++)
+            foreach (ThingDef def in SourceDefs)
             {
-                if (IsWorking(buildings[i]))
+                List<Thing> buildings = map.listerThings.ThingsOfDef(def);
+                for (int i = 0; i < buildings.Count; i++)
                 {
-                    return true;
+                    if (IsActive(buildings[i]))
+                    {
+                        return true;
+                    }
                 }
             }
             return false;
         }
 
-        private static bool IsWorking(Thing building)
+        /// <summary>The wreck has no breakdown, switch or fuel: active as long as it is spawned.</summary>
+        private static bool IsActive(Thing building)
         {
             if (!building.Spawned || building.IsBrokenDown() || !FlickUtility.WantsToBeOn(building))
             {
@@ -73,7 +86,7 @@ namespace ProjectManhattan
         }
 
         /// <summary>
-        /// Irradiates one of the player's pawns, preferably one working near an RTG or a reactor, and sends a letter.
+        /// Irradiates one of the player's pawns, preferably one near an active radioactive building, and sends a letter.
         /// </summary>
         public static bool TriggerRadioactiveIncident(Map map)
         {
@@ -131,17 +144,15 @@ namespace ProjectManhattan
 
         private static bool IsNearRadioactiveBuilding(Pawn pawn, Map map)
         {
-            return IsNear(pawn, map.listerThings.ThingsOfDef(PM_DefOf.PM_RTG))
-                || IsNear(pawn, map.listerThings.ThingsOfDef(PM_DefOf.PM_Reactor));
-        }
-
-        private static bool IsNear(Pawn pawn, List<Thing> sources)
-        {
-            for (int i = 0; i < sources.Count; i++)
+            foreach (ThingDef def in SourceDefs)
             {
-                if (IsWorking(sources[i]) && pawn.Position.InHorDistOf(sources[i].Position, LeakRadius))
+                List<Thing> sources = map.listerThings.ThingsOfDef(def);
+                for (int i = 0; i < sources.Count; i++)
                 {
-                    return true;
+                    if (IsActive(sources[i]) && pawn.Position.InHorDistOf(sources[i].Position, LeakRadius))
+                    {
+                        return true;
+                    }
                 }
             }
             return false;
