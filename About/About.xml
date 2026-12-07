@@ -4,7 +4,7 @@
 	<name>Project Manhattan</name>
 	<author>Seromas</author>
 	<packageId>seromas.ProjectManhattan</packageId>
-	<modVersion>2.1.0</modVersion>
+	<modVersion>2.1.1</modVersion>
 	<supportedVersions>
 		<li>1.6</li>
 		<li>1.7</li>
@@ -12,14 +12,14 @@
 	<description>Project Manhattan brings the atom to the Rim — with all the promise and all the horror that comes with it.
 		\nBuild and operate automated nuclear reactors to power large colonies with stable, high-output electricity. Process and enrich uranium to produce reactor fuel, deploy RTGs for long-lasting passive power, and manage a complete radiation system including exposure, contamination, shielding, and sickness.
 		\nDevelop defenses using depleted uranium munitions and tactical nuclear warheads to vaporize enemies at the cost of great environmental and health hazards.
-		\nNuclear energy is powerful and efficient — but it comes with its own risks. Radiation leaks and reactor overheating leading to complete meltdowns can be a colony's nightmare if not properly managed.
+		\nNuclear energy is powerful and efficient — but it comes with its own risks. A reactor must be cooled through the room it stands in: overheating or heavy damage leads to a complete meltdown that leaves an irradiating corium wreck behind, and radiation leaks can be a colony's nightmare if not properly managed.
 		
 		\n\nCREDITS
 		\nThis mod reuses or adapts work from the following authors. All rights to their work remain theirs.
-		\n- Dubs Rimatomics (Dubwise): nuclear mushroom cloud (smoke and flash textures, and the original rendering code this mod's cloud is built on; heavily tweaked and optimized here: GPU-instanced rendering, burning fireball cooling down to embers, irregular cap, ground dust and wind drift); nuclear fallout game condition (original version, since rewritten); Marauder turret textures (recolored) and sounds; weapon base textures; uranium processing plant texture.
-		\n- Fortification Industrial - Nuclear Dawn (AOBA): calutron, nuclear reactor, RTG, uranium and nuclear container textures; original defs and centrifuge code these buildings were built from.
+		\n- Dubs Rimatomics (Dubwise): nuclear mushroom cloud (smoke and flash textures, the rendering code has been heavily tweaked and optimized); nuclear fallout game condition (since rewritten); Marauder turret textures and sounds; uranium processing plant texture.
+		\n- Fortification Industrial - Nuclear Dawn (AOBA): calutron, nuclear reactor, RTG and nuclear container textures.
 		\n- Fortifications - Industrial (AOBA): supercomputer texture (ENIAC).
-		\n- Vanilla Armour Expanded (Oskar Potocki): HAZMAT suit and mask textures (mask modified), licensed CC BY-NC-ND 4.0.
+		\n- Vanilla Armour Expanded (Oskar Potocki): HAZMAT suit and mask textures, licensed CC BY-NC-ND 4.0.
 		\n- +Rimmod: Medical Supplies (g15051978): iodine pills textures.
 		\n- Fortified Features Framework (AOBA): calutron autonomous work (dependency).
 		\n- Vanilla Expanded Framework (Oskar Potocki and the Vanilla Expanded team): building swap on reactor meltdown (dependency); its AoE hediff giver inspired this mod's radiation area effect.</description>

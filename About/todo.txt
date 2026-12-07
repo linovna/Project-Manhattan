@@ -10,9 +10,6 @@ Refaire l'icone du mod et sa preview image
 
 /Ajouter painkillers, ou autre drug pour exploiter les superbes textures de +medical supplies.
 
-/Améliorer les textures d'items, et toutes les passer en 128x128.
-
-Il faut encore tester et éprouver la temp de meltdown du réacteur et la quantité de heatPushed pour équilibrer difficulté a garder la piece a temperature ambiante/faiblesse face aux feux et raids pouvant détruire les climatiseurs/danger du réacteur
 Le taux d'irradion du damaged reactor et temps de travail pour déblayer sont aussi a paufiner.
 
 3 options pour désactiver chaque hediff de radiation
@@ -25,7 +22,7 @@ Compatibilité avec les howitzer de Fortified Feature - Industrial
 
 Plutot utiliser le heavy howitzer de fortified features pour tirer la nuke ?
 
-Voler le système et le look des VLS (vertical launch systems) du super mod "InterRim Ballistic Missile" (IRBM) ?
+Récupérer le système et le look des VLS (vertical launch systems) du super mod "InterRim Ballistic Missile" (IRBM) ?
 
 -------------------------------------------------------------------------------------
 
