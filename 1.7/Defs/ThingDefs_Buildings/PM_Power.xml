@@ -274,8 +274,8 @@
                 <hediff>PM_RadiationBuildup</hediff>
 
                 <checkInterval>250</checkInterval> <!-- In ticks (tickerType Normal) -->
-                <severityStart>0.06</severityStart>
-                <severityIncrement>0.06</severityIncrement>
+                <severityStart>0.045</severityStart>
+                <severityIncrement>0.045</severityIncrement>
 				<useToxicResistance>true</useToxicResistance>
 
 				<sameRoofedRoomOnly>true</sameRoofedRoomOnly>
