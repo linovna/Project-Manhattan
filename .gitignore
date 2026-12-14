@@ -22,3 +22,6 @@
 
 # User-specific IDE files
 *.csproj.user
+
+# Editor settings
+.vscode/
